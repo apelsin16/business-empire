@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1df2e3bab3f8504d97f9729736bd279, type: 3}
+  m_Name: Branch_IT
+  m_EditorClassIdentifier: 
+  branchNameKey: branch_it
+  branchIcon: "\U0001F69B"
+  businesses:
+  - {fileID: 11400000, guid: 0d0ce1634d1c1084da7a5903a87b34a3, type: 2}
+  - {fileID: 11400000, guid: 9cad58cba19910a45bf9815e6a1f7b47, type: 2}
+  - {fileID: 11400000, guid: 3d10d696dcb7ae0478d6037f14143929, type: 2}
+  - {fileID: 11400000, guid: 35db92ec7cded40408f44854e104c0e7, type: 2}
