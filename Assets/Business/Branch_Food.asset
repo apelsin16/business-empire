@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1df2e3bab3f8504d97f9729736bd279, type: 3}
   m_Name: Branch_Food
   m_EditorClassIdentifier: 
-  branchNameKey: 
-  branchIcon: 
-  businesses: []
+  branchNameKey: branch_food
+  branchIcon: "\U0001F354"
+  businesses:
+  - {fileID: 11400000, guid: a7a7f6bb04dbfa14d8952d8490884ad7, type: 2}
+  - {fileID: 11400000, guid: 1d6d4753cfcbb8e4888f8a62b8bde558, type: 2}
+  - {fileID: 11400000, guid: 8183e9fd1f4577e4aa4687f3be0e3590, type: 2}
+  - {fileID: 11400000, guid: ab51b7b2ad5520f4b83ea5dd424dadd2, type: 2}

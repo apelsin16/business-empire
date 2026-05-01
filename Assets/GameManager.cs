@@ -1,32 +1,27 @@
-using TMPro;
+using System;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    // Загальний баланс більше не використовується для бізнесів
-    // Кожна гілка має свій рахунок (Branch.branchMoney)
-    // Цей баланс — "особистий рахунок" гравця (для Forbes і особистих покупок)
     public double personalMoney = 0;
+    public int diamonds = 0;
+    public int forbesRank = 999;
 
-    public TMP_Text totalAssetsText; // показує суму всіх активів для Forbes
-    public Branch[] branches;        // всі гілки гри
+    public Branch[] branches;
+    public Branch currentBranch;
+
+    // Події — UI підписується і оновлюється тільки при змінах
+    public event Action OnMoneyChanged;
+    public event Action OnDiamondsChanged;
+    public event Action OnBranchChanged;
 
     void Awake()
     {
         Instance = this;
-    }
-
-    void Update()
-    {
-        if (totalAssetsText != null)
-        {
-            string balanceLabel = LocalizationSettings.StringDatabase
-                .GetLocalizedString("GameStrings", "balance");
-            totalAssetsText.text = $"{balanceLabel}: {GetTotalAssets():F0}\u20B4";
-        }
+        if (branches != null && branches.Length > 0)
+            currentBranch = branches[0];
     }
 
     // Сума всіх рахунків гілок + особистий (для Forbes)
@@ -40,10 +35,27 @@ public class GameManager : MonoBehaviour
         return total;
     }
 
-    // Залишаємо для зворотної сумісності зі старим кодом
+    // Дохід за один тап — сума базових доходів всіх бізнесів поточної гілки
+    public double GetIncomePerTap()
+    {
+        if (currentBranch == null || currentBranch.data == null) return 0;
+        double total = 0;
+        foreach (var bData in currentBranch.data.businesses)
+            if (bData != null) total += bData.baseIncome;
+        return total;
+    }
+
+    public void SetCurrentBranch(Branch branch)
+    {
+        currentBranch = branch;
+        OnBranchChanged?.Invoke();
+        OnMoneyChanged?.Invoke(); // каса нової гілки
+    }
+
     public void AddMoney(double amount)
     {
         personalMoney += amount;
+        OnMoneyChanged?.Invoke();
     }
 
     public bool SpendMoney(double amount)
@@ -51,6 +63,24 @@ public class GameManager : MonoBehaviour
         if (personalMoney >= amount)
         {
             personalMoney -= amount;
+            OnMoneyChanged?.Invoke();
+            return true;
+        }
+        return false;
+    }
+
+    public void AddDiamonds(int amount)
+    {
+        diamonds += amount;
+        OnDiamondsChanged?.Invoke();
+    }
+
+    public bool SpendDiamonds(int amount)
+    {
+        if (diamonds >= amount)
+        {
+            diamonds -= amount;
+            OnDiamondsChanged?.Invoke();
             return true;
         }
         return false;

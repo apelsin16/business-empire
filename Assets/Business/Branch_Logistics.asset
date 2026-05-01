@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1df2e3bab3f8504d97f9729736bd279, type: 3}
   m_Name: Branch_Logistics
   m_EditorClassIdentifier: 
-  branchNameKey: 
-  branchIcon: 
-  businesses: []
+  branchNameKey: branch_logistics
+  branchIcon: "\U0001F69B"
+  businesses:
+  - {fileID: 11400000, guid: fea4e5f8e06ba8546a62f56918296f34, type: 2}
+  - {fileID: 11400000, guid: 724a8d7235bc5414bb367dedea5535ea, type: 2}
+  - {fileID: 11400000, guid: 222459535a5f3ba40a85db9902d7af10, type: 2}
+  - {fileID: 11400000, guid: c556624e453e5444a99ba5d5028cf3bd, type: 2}

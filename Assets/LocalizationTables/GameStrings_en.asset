@@ -17,7 +17,43 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: aaf73ee31fa344745b7e8e2003808813, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 731347148800
+    m_Localized: Balance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5159873667072
+    m_Localized: Collect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5414862184448
+    m_Localized: Upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5950780989440
+    m_Localized: Income
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6283557068800
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6471524802560
+    m_Localized: Unlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6912434233344
+    m_Localized: Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7231134228480
+    m_Localized: IT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7561230147584
+    m_Localized: Logistics
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

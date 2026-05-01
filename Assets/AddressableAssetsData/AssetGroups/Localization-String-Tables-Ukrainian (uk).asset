@@ -16,7 +16,13 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 7503a59dc659ee24a93e5637d62e104e
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: e64697f78a7140644846238ed19fff40
+    m_Address: GameStrings_uk
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-uk
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2e053ad1516869b4084ca06c0548a38a, type: 2}
   m_SchemaSet:

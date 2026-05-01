@@ -16,13 +16,16 @@ public class Business : MonoBehaviour
 
     private int level = 1;
     private float timer = 0f;
-    private Branch branch; // посилання на батьківську гілку
+    private Branch _branch;
+
+    void Awake()
+    {
+        // Кешуємо один раз — не шукаємо щоразу в Update
+        _branch = GetComponentInParent<Branch>();
+    }
 
     void Start()
     {
-        // Знаходимо батьківську гілку
-        branch = GetComponentInParent<Branch>();
-
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         UpdateUI();
     }
@@ -51,8 +54,8 @@ public class Business : MonoBehaviour
     {
         double income = data.baseIncome * level;
         // Гроші йдуть на рахунок гілки, а не загальний
-        if (branch != null)
-            branch.AddMoney(income);
+        if (_branch != null)
+            _branch.AddMoney(income);
         else
             GameManager.Instance.AddMoney(income);
     }
@@ -61,8 +64,8 @@ public class Business : MonoBehaviour
     {
         double cost = data.upgradeCost * level;
         // Витрати з рахунку гілки
-        bool success = (branch != null)
-            ? branch.SpendMoney(cost)
+        bool success = (_branch != null)
+            ? _branch.SpendMoney(cost)
             : GameManager.Instance.SpendMoney(cost);
 
         if (success)

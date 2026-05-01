@@ -20,6 +20,8 @@ public class Branch : MonoBehaviour
     public void AddMoney(double amount)
     {
         branchMoney += amount;
+        // Сповіщаємо UI що гроші змінились
+        GameManager.Instance?.OnMoneyChanged?.Invoke();
     }
 
     // Витратити гроші з рахунку гілки
@@ -28,6 +30,7 @@ public class Branch : MonoBehaviour
         if (branchMoney >= amount)
         {
             branchMoney -= amount;
+            GameManager.Instance?.OnMoneyChanged?.Invoke();
             return true;
         }
         return false;
