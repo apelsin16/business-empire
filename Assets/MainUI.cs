@@ -12,6 +12,7 @@ public class MainUI : MonoBehaviour
 
     void Start()
     {
+        Application.targetFrameRate = 60; // на телефоні Unity сама тримає лише 30
         Build(BUSINESS_SCREEN);
         LaunchScreenUI.Create(transform);
     }
