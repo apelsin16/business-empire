@@ -12,6 +12,7 @@ public class BusinessCard : MonoBehaviour
     public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
     private const float UNLOCK_WIDTH  = 290f;
+    private const float BUTTONS       = 3f;
 
     private Branch _branch;
     private BusinessState _state;
@@ -28,6 +29,7 @@ public class BusinessCard : MonoBehaviour
     private TMP_Text _note;
     private GameButton _collect;
     private GameButton _upgrade;
+    private GameButton _expand;
 
     // Закритий бізнес
     private GameObject _locked;
@@ -83,9 +85,11 @@ public class BusinessCard : MonoBehaviour
         _collect = UIFactory.Button(root, () => _branch.Collect(_state));
         _collect.SetStyle(Theme.Earn);
         _collect.SetFont(Theme.Bold, 36);
-        PlaceHalf(_collect, 0);
+        PlaceButton(_collect, 0);
         _upgrade = UIFactory.Button(root, Upgrade);
-        PlaceHalf(_upgrade, 1);
+        PlaceButton(_upgrade, 1);
+        _expand = UIFactory.Button(root, () => _branch.ExpandTill(_state));
+        PlaceButton(_expand, 2);
         return root.gameObject;
     }
 
@@ -172,13 +176,17 @@ public class BusinessCard : MonoBehaviour
         UIFactory.ShrinkToFit(_note, 20);
     }
 
-    static void PlaceHalf(GameButton button, int half)
+    // Три однакові кнопки в ряд під касою
+    static void PlaceButton(GameButton button, int index)
     {
-        const float gap = 11f;
+        const float gap = 16f;
+        const float shift = (SIDE * 2 - gap) / BUTTONS; // вирівнює ширину: краї ширші за проміжки
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, 458, 106, half == 0 ? SIDE : gap, half == 0 ? gap : SIDE);
-        rect.anchorMin = new Vector2(half * 0.5f, 1);
-        rect.anchorMax = new Vector2(half * 0.5f + 0.5f, 1);
+        UIFactory.Top(rect, 458, 106);
+        rect.anchorMin = new Vector2(index / BUTTONS, 1);
+        rect.anchorMax = new Vector2((index + 1) / BUTTONS, 1);
+        rect.offsetMin = new Vector2(SIDE - shift * index, rect.offsetMin.y);
+        rect.offsetMax = new Vector2(shift * (BUTTONS - index - 1) - SIDE, rect.offsetMax.y);
     }
 
     GameObject BuildLocked()
@@ -232,6 +240,8 @@ public class BusinessCard : MonoBehaviour
         UIFactory.SetLabel(_collect, Loc.T(_state.hasManager ? "manager" : "collect"));
         UIFactory.SetLabel(_upgrade, $"{Loc.T("upgrade")}\n{Loc.Money(_state.UpgradeCost)}");
         _upgrade.interactable = _branch.branchMoney >= _state.UpgradeCost;
+        UIFactory.SetLabel(_expand, $"{Loc.T("till_expand")}\n{Loc.Money(_state.TillCost)}");
+        _expand.interactable = _branch.branchMoney >= _state.TillCost;
 
         int next = Improvements.Next(_state.level);
         _improvement.text = next < Improvements.Levels.Length
@@ -246,7 +256,7 @@ public class BusinessCard : MonoBehaviour
     void RefreshCash()
     {
         _shownCash = _state.cashRegister;
-        double max = _state.data.cashRegisterMax;
+        double max = _state.CashMax;
         _cash.text = $"{HeaderUI.FormatMoney(_state.cashRegister)} / {Loc.Money(max)}";
         UIFactory.SetFill(_cashFill, max > 0 ? _state.cashRegister / max : 0);
         _collect.interactable = _state.cashRegister > 0 && !_state.IsCashFrozen;
