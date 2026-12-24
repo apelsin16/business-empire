@@ -48,8 +48,8 @@ public class FinancesScreenUI : MonoBehaviour
         }
 
         var direction = UIFactory.Row(_content, 130);
-        _fromButton = UIFactory.Button(direction, () => { _from = Next(_from, _to); Refresh(); });
-        _toButton   = UIFactory.Button(direction, () => { _to = Next(_to, _from); Refresh(); });
+        _fromButton = UIFactory.Button(direction, () => Switch(ref _from, ref _to));
+        _toButton   = UIFactory.Button(direction, () => Switch(ref _to, ref _from));
 
         _fromButton.SetStyle(Theme.Quiet);
         _toButton.SetStyle(Theme.Quiet);
@@ -80,12 +80,13 @@ public class FinancesScreenUI : MonoBehaviour
         if (GameManager.Instance != null) GameManager.Instance.OnMoneyChanged -= Refresh;
     }
 
-    // Наступна гілка по колу, крім тієї, що вибрана з іншого боку
-    int Next(int index, int other)
+    // Наступна гілка по колу. Якщо її вже вибрано з іншого боку, сторони міняються місцями
+    void Switch(ref int side, ref int other)
     {
-        do index = (index + 1) % _branches.Length;
-        while (index == other);
-        return index;
+        int previous = side;
+        side = (side + 1) % _branches.Length;
+        if (side == other) other = previous;
+        Refresh();
     }
 
     void Refresh()
