@@ -22,6 +22,8 @@ public class BottomNavUI : MonoBehaviour
     public Color activeColor = new Color(0.13f, 0.59f, 0.95f);   // синій
     public Color inactiveColor = new Color(0.6f, 0.6f, 0.6f);     // сірий текст
 
+    private const float BAR_HEIGHT = 100f;
+
     private Button[] allButtons;
     private GameObject[] allScreens;
 
@@ -30,11 +32,32 @@ public class BottomNavUI : MonoBehaviour
         allButtons = new Button[] { navBusiness, navManagers, navFinances, navForbes, navProfile };
         allScreens = new GameObject[] { businessScreen, managersScreen, financesScreen, forbesScreen, profileScreen };
 
+        ExtendToScreenEdge();
         AddScreen<ManagersScreenUI>(managersScreen);
         AddScreen<FinancesScreenUI>(financesScreen);
 
         // Показуємо перший екран за замовчуванням
         ShowScreen(0);
+    }
+
+    // Кнопки тягнуться до самого низу екрана, а написи лишаються в безпечній зоні
+    void ExtendToScreenEdge()
+    {
+        var safeArea = (RectTransform)transform.parent;
+        var screen   = (RectTransform)GetComponentInParent<Canvas>().rootCanvas.transform;
+        float inset  = safeArea.anchorMin.y * screen.rect.height;
+
+        var bar = (RectTransform)transform;
+        bar.sizeDelta        = new Vector2(bar.sizeDelta.x, BAR_HEIGHT + inset);
+        bar.anchoredPosition = new Vector2(bar.anchoredPosition.x, (BAR_HEIGHT - inset) / 2);
+
+        foreach (var button in allButtons)
+        {
+            var label = button != null ? button.GetComponentInChildren<TMP_Text>() : null;
+            if (label == null) continue;
+            UIFactory.Stretch(label.rectTransform);
+            label.rectTransform.offsetMin = new Vector2(0, inset);
+        }
     }
 
     // Вміст екрана будується кодом; займає те саме місце, що й екран бізнесів
