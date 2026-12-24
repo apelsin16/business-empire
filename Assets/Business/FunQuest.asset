@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
+  m_Name: FunQuest
+  m_EditorClassIdentifier: 
+  businessName: fun_quest
+  baseIncome: 44
+  upgradeCost: 340
+  cycleTime: 18
+  unlockCost: 0
+  cashRegisterMax: 2200
+  managerHireCost: 13000
+  collectionCostPercent: 0.05
+  icon: {fileID: 21300000, guid: d8318202c9fb03c792edb2effb3d506a, type: 3}
+  levelSprites:
+  - {fileID: 21300000, guid: 282be0866c7d1e3bb0a5afafdc25cc2b, type: 3}
+  - {fileID: 21300000, guid: 9fe448f1a44ec37d0d1571f7ac36c354, type: 3}
