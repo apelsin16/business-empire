@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: BeautySpaHotelChain
   m_EditorClassIdentifier: 
   businessName: beauty_spa_hotel_chain
-  baseIncome: 200000
-  upgradeCost: 1000000
-  cycleTime: 5
-  unlockCost: 25000000
-  cashRegisterMax: 25000000
-  managerHireCost: 30000000
+  baseIncome: 800000
+  upgradeCost: 5000000
+  cycleTime: 20
+  unlockCost: 30000000
+  cashRegisterMax: 32000000
+  managerHireCost: 160000000
   collectionCostPercent: 0.05
-  icon: {fileID: 0}
-  levelSprites: []
+  icon: {fileID: 21300000, guid: 1b5ffb5f43a5dcc748fe381a091493b4, type: 3}
+  levelSprites:
+  - {fileID: 21300000, guid: 529c7fca21ebf60edd00a5f930dbd1bf, type: 3}
+  - {fileID: 21300000, guid: 87d3534b3dbaff29f2cf82c7ad23f645, type: 3}

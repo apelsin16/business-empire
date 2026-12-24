@@ -11,9 +11,9 @@ public class Branch : MonoBehaviour
     public double branchMoney = 0;
     [HideInInspector] public bool isUnlocked = false;
 
-    // Стартова гілка (ціна 0) відкрита завжди, решту треба купити.
+    // Першу гілку гравець обирає на старті, решту купує.
     // Закрита гілка не заробляє і не бере участі в синергіях, подіях та переказах
-    public bool IsOpen => isUnlocked || data == null || data.unlockCost <= 0;
+    public bool IsOpen => isUnlocked;
 
     private List<BusinessState> _businesses;
 
@@ -142,9 +142,9 @@ public class Branch : MonoBehaviour
     // ---- Відкриття гілки ----
 
     // Платить інша, вже відкрита гілка. Це покупка, а не переказ, тому без податку
-    public bool Open(Branch payer)
+    public bool Open(Branch payer, double cost)
     {
-        if (IsOpen || payer == null || !payer.IsOpen || !payer.SpendMoney(data.unlockCost)) return false;
+        if (IsOpen || payer == null || !payer.IsOpen || !payer.SpendMoney(cost)) return false;
         isUnlocked = true;
         GameManager.Instance?.NotifyLevelsChanged();
         return true;

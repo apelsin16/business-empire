@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: AgroHolding
   m_EditorClassIdentifier: 
   businessName: agro_holding
-  baseIncome: 300000
-  upgradeCost: 1500000
-  cycleTime: 300
-  unlockCost: 5000000
-  cashRegisterMax: 7000000
-  managerHireCost: 20000000
+  baseIncome: 120000
+  upgradeCost: 350000
+  cycleTime: 120
+  unlockCost: 2500000
+  cashRegisterMax: 3500000
+  managerHireCost: 10000000
   collectionCostPercent: 0.05
-  icon: {fileID: 0}
-  levelSprites: []
+  icon: {fileID: 21300000, guid: 2a1c8b7046237bfac4cad201d2efb1bc, type: 3}
+  levelSprites:
+  - {fileID: 21300000, guid: 471b2712e0d8419f0e0573289f66988e, type: 3}
+  - {fileID: 21300000, guid: 681e928193e791127c8a58c83db571e1, type: 3}

@@ -247,7 +247,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000196608
-    m_Localized: "+{0}% Food income"
+    m_Localized: "+{0}% income: {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000200704
@@ -524,6 +524,90 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000000479232
     m_Localized: "Transfer between branches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000483328
+    m_Localized: "Fuel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000487424
+    m_Localized: "Hotels"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000491520
+    m_Localized: "Production"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000495616
+    m_Localized: "Gas station"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000499712
+    m_Localized: "Gas station chain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000503808
+    m_Localized: "Oil refinery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000507904
+    m_Localized: "Oil company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000512000
+    m_Localized: "Short-stay apartment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000516096
+    m_Localized: "Mini hotel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000520192
+    m_Localized: "4-star hotel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000524288
+    m_Localized: "Hotel chain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000528384
+    m_Localized: "Workshop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000532480
+    m_Localized: "Production floor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000536576
+    m_Localized: "Factory"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000540672
+    m_Localized: "Holding"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000544768
+    m_Localized: "Grandma's inheritance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000548864
+    m_Localized: "Your grandmother left you {0}. You decided not to spend it but to invest in a business of your own."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000552960
+    m_Localized: "Which business suits you best?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000557056
+    m_Localized: "{0}, pays every {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000561152
+    m_Localized: "Choose"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000565248
+    m_Localized: "The easiest start is at the top, the hardest at the bottom."
     m_Metadata:
       m_Items: []
   references:

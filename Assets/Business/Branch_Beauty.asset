@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   branchNameKey: branch_beauty
   branchIcon: 
-  unlockCost: 1000
-  unlockStoryKey: 
   businesses:
   - {fileID: 11400000, guid: beff9feea4eb0ce4181844c816ea7f3f, type: 2}
   - {fileID: 11400000, guid: c52ff4ce4fae4b543915797b565d9f5c, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 99015ab5dedfae246ac7db0b42ad9ba3, type: 2}
+  - {fileID: 11400000, guid: 76062718665930d46b501a35da44fb96, type: 2}

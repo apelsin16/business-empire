@@ -12,6 +12,26 @@ public class GameManager : MonoBehaviour
     public Branch[] branches;
     public Branch currentBranch;
 
+    // Бабусин спадок: перші гроші обраної гілки
+    public const double INHERITANCE = 10000;
+
+    // Друга гілка коштує 100K, кожна наступна вдесятеро дорожча — хоч би яку відкривали
+    private const double SECOND_BRANCH_COST = 100000;
+    private const double BRANCH_COST_GROWTH = 10;
+
+    public double NextBranchCost => SECOND_BRANCH_COST * Math.Pow(BRANCH_COST_GROWTH, OpenBranchCount - 1);
+
+    public int OpenBranchCount
+    {
+        get
+        {
+            int count = 0;
+            foreach (var branch in branches)
+                if (branch != null && branch.IsOpen) count++;
+            return count;
+        }
+    }
+
     public Synergies Synergies { get; private set; }
     public GameEvents Events { get; private set; }
 
@@ -36,13 +56,13 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        if (branches != null && branches.Length > 0)
-            currentBranch = branches[0];
 
         // До Start інших скриптів, щоб UI одразу побачив завантажені дані
         Synergies = new Synergies(branches);
         Events    = new GameEvents(branches, Synergies);
-        ApplyOffline(SaveSystem.Load());
+        double away = SaveSystem.Load();
+        currentBranch = Array.Find(branches, b => b != null && b.IsOpen); // null у новій грі
+        ApplyOffline(away);
         RefreshBonuses(Now);
     }
 
@@ -202,10 +222,21 @@ public class GameManager : MonoBehaviour
         OnEventsChanged();
     }
 
+    // Початок гри: гравець вкладає спадок в обрану гілку
+    public void StartWith(Branch branch)
+    {
+        if (OpenBranchCount > 0) return;
+        branch.isUnlocked  = true;
+        branch.branchMoney = INHERITANCE;
+        SetCurrentBranch(branch);
+        NotifyLevelsChanged();
+        SaveSystem.Save();
+    }
+
     // Гроші вже списано, тож зберігаємо одразу
     public bool OpenBranch(Branch branch)
     {
-        if (!branch.Open(currentBranch)) return false;
+        if (!branch.Open(currentBranch, NextBranchCost)) return false;
         SaveSystem.Save();
         return true;
     }
