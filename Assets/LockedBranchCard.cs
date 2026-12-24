@@ -55,13 +55,13 @@ public class LockedBranchCard : MonoBehaviour
         });
         UIFactory.Top((RectTransform)_open.transform, 438, 118, SIDE, SIDE);
         _open.SetFont(Theme.Bold, 38);
-        UIFactory.SetLabel(_open, Loc.T("branch_open", Loc.Money(_branch.data.unlockCost)));
+        UIFactory.SetLabel(_open, Loc.T("branch_open", Loc.Money(GameManager.Instance.NextBranchCost)));
     }
 
     void Refresh()
     {
         var payer = GameManager.Instance.currentBranch;
         _payer.text = Loc.T("protection_payer", payer.GetLocalizedName(), Loc.Money(payer.branchMoney));
-        _open.interactable = payer.branchMoney >= _branch.data.unlockCost;
+        _open.interactable = payer.branchMoney >= GameManager.Instance.NextBranchCost;
     }
 }

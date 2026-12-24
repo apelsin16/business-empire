@@ -10,11 +10,15 @@ public class BranchUI : MonoBehaviour
     private const float TAP_HEIGHT  = 178f;
     private const float SIDE        = 27f;
 
+    private const float TAB_MIN_WIDTH = 210f;
+    private const float TAB_PADDING   = 110f; // з місцем для замка в кутку
+
     private Branch[] _branches;
     private readonly List<Image> _tabs = new List<Image>();
     private readonly List<TMP_Text> _tabLabels = new List<TMP_Text>();
     private readonly List<GameObject> _locks = new List<GameObject>();
     private readonly List<GameObject> _cards = new List<GameObject>();
+    private ScrollRect _tabScroll;
     private RectTransform _list;
     private Transform _synergies;
 
@@ -33,14 +37,38 @@ public class BranchUI : MonoBehaviour
         var tapPanel = UIFactory.Create("TapPanel", transform, typeof(Image), typeof(TapController));
         UIFactory.Bottom(tapPanel, 0, TAP_HEIGHT);
 
-        ShowBranch(0);
+        int current = System.Array.IndexOf(_branches, GameManager.Instance.currentBranch);
+        ShowBranch(current);
+        ScrollToTab(current);
+    }
+
+    // Вкладок більше, ніж вміщається: показуємо відкриту посередині
+    void ScrollToTab(int index)
+    {
+        var bar = _tabScroll.content;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(bar);
+        float width = _tabScroll.viewport.rect.width;
+        float x     = _tabs[index].rectTransform.localPosition.x - width / 2;
+        bar.anchoredPosition = new Vector2(-Mathf.Clamp(x, 0, Mathf.Max(0, bar.rect.width - width)), 0);
     }
 
     void BuildTabs()
     {
-        var bar = UIFactory.Create("Tabs", transform, typeof(Image), typeof(HorizontalLayoutGroup));
-        UIFactory.Top(bar, 0, TABS_HEIGHT);
-        bar.GetComponent<Image>().color = Theme.Ink;
+        var view = UIFactory.Create("Tabs", transform, typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+        UIFactory.Top(view, 0, TABS_HEIGHT);
+        view.GetComponent<Image>().color = Theme.Ink;
+
+        var bar = UIFactory.Create("Content", view, typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
+        bar.anchorMin = Vector2.zero;
+        bar.anchorMax = new Vector2(0, 1);
+        bar.pivot     = new Vector2(0, 0.5f);
+        bar.sizeDelta = Vector2.zero;
+        bar.GetComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+        _tabScroll = view.GetComponent<ScrollRect>();
+        _tabScroll.viewport = view;
+        _tabScroll.content  = bar;
+        _tabScroll.vertical = false;
+
         var layout = bar.GetComponent<HorizontalLayoutGroup>();
         layout.padding = new RectOffset((int)SIDE, (int)SIDE, 0, 0);
         layout.spacing = 14;
@@ -49,8 +77,6 @@ public class BranchUI : MonoBehaviour
         {
             int index = i;
             var tab = UIFactory.Create("Tab", bar, typeof(Image), typeof(Button), typeof(LayoutElement));
-            tab.GetComponent<LayoutElement>().flexibleWidth = 1;
-            tab.GetComponent<LayoutElement>().preferredWidth = 0;
             tab.GetComponent<Button>().onClick.AddListener(() => ShowBranch(index));
             var image = tab.GetComponent<Image>();
             UIFactory.Round(image, Theme.Tab, 32, true);
@@ -59,7 +85,10 @@ public class BranchUI : MonoBehaviour
             var label = UIFactory.Title(tab, 36);
             UIFactory.Stretch(label.rectTransform);
             label.alignment = TextAlignmentOptions.Center;
+            label.enableWordWrapping = false;
             label.text = _branches[i].GetLocalizedName();
+            tab.GetComponent<LayoutElement>().preferredWidth =
+                Mathf.Max(TAB_MIN_WIDTH, label.GetPreferredValues().x + TAB_PADDING);
             _tabLabels.Add(label);
 
             var icon = UIFactory.Create("Lock", tab, typeof(Image));

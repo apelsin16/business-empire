@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: CarFactory
   m_EditorClassIdentifier: 
   businessName: car_factory
-  baseIncome: 15000
-  upgradeCost: 75000
-  cycleTime: 20
-  unlockCost: 0
-  cashRegisterMax: 500
-  managerHireCost: 1000
+  baseIncome: 400000
+  upgradeCost: 2400000
+  cycleTime: 12
+  unlockCost: 20000000
+  cashRegisterMax: 16000000
+  managerHireCost: 75000000
   collectionCostPercent: 0.05
-  icon: {fileID: 0}
-  levelSprites: []
+  icon: {fileID: 21300000, guid: 929d8a5d74f94da1be272df3d64754ec, type: 3}
+  levelSprites:
+  - {fileID: 21300000, guid: e1543accc01910a6e476287c6d125417, type: 3}
+  - {fileID: 21300000, guid: e546622d058dd73b88ce2a25ae61b2a4, type: 3}

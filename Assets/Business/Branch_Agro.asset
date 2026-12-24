@@ -14,8 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   branchNameKey: branch_agro
   branchIcon: 
-  unlockCost: 1000
-  unlockStoryKey: 
   businesses:
   - {fileID: 11400000, guid: 682c9d63bf0a0a04ba42a4bc2454af23, type: 2}
   - {fileID: 11400000, guid: cf7f80555060f064a8d40c7c9511e43f, type: 2}

@@ -87,6 +87,7 @@ public class HeaderUI : MonoBehaviour
 
     public static string FormatMoney(double amount)
     {
+        if (amount >= 1_000_000_000_000) return $"{amount / 1_000_000_000_000:F1}T";
         if (amount >= 1_000_000_000) return $"{amount / 1_000_000_000:F1}B";
         if (amount >= 1_000_000)     return $"{amount / 1_000_000:F1}M";
         if (amount >= 1_000)         return $"{amount / 1_000:F1}K";

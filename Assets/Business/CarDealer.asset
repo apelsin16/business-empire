@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: CarDealer
   m_EditorClassIdentifier: 
   businessName: car_dealer
-  baseIncome: 1500
-  upgradeCost: 7500
+  baseIncome: 13000
+  upgradeCost: 78000
   cycleTime: 12
-  unlockCost: 0
-  cashRegisterMax: 500
-  managerHireCost: 1000
+  unlockCost: 400000
+  cashRegisterMax: 520000
+  managerHireCost: 2300000
   collectionCostPercent: 0.05
-  icon: {fileID: 0}
-  levelSprites: []
+  icon: {fileID: 21300000, guid: 60f96d5cba91b22617aacbd03cbd81a4, type: 3}
+  levelSprites:
+  - {fileID: 21300000, guid: d5b3e138da91e488f4ea95ffe7450b61, type: 3}
+  - {fileID: 21300000, guid: 8cb5025e3e5b397fb0fea9b137eb95a9, type: 3}

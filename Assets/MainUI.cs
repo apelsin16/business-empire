@@ -15,6 +15,12 @@ public class MainUI : MonoBehaviour
         background.offsetMax = new Vector2(BLEED, BLEED);
         background.GetComponent<Image>().color = Theme.Sky;
 
+        if (GameManager.Instance.OpenBranchCount > 0) BuildGame();
+        else StartScreenUI.Create(transform, BuildGame);
+    }
+
+    void BuildGame()
+    {
         var header = UIFactory.Create("Header", transform);
         UIFactory.Top(header, 0, HeaderUI.HEIGHT);
         header.gameObject.AddComponent<HeaderUI>();

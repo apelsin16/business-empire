@@ -54,14 +54,14 @@ public class SynergiesUI : MonoBehaviour
         for (int i = 0; i < _bonuses.Length; i++)
         {
             var synergy = Synergies.All[i];
-            var source  = synergies.FindBranch(synergy.sourceBranch);
-            if (source == null) continue;
-
             bool active = synergies.IsActive(synergy);
-            _bonuses[i].text  = Loc.T(synergy.textKey, synergy.value * 100);
-            _progress[i].text = $"{source.GetLocalizedName()} " +
-                (active ? Loc.T("synergy_active") : $"{source.Level}/{synergy.requiredLevel}");
+            _bonuses[i].text  = Loc.T(synergy.textKey, synergy.value * 100, Names(synergy.targetBranches));
+            _progress[i].text = $"{Names(synergy.sourceBranches)} " +
+                (active ? Loc.T("synergy_active") : $"{synergies.GetSourceLevel(synergy)}/{synergy.requiredLevel}");
             _bonuses[i].color = _progress[i].color = active ? Theme.Positive : Theme.Ink;
         }
     }
+
+    static string Names(string[] branchKeys) =>
+        string.Join(", ", System.Array.ConvertAll(branchKeys, key => Loc.T(key)));
 }

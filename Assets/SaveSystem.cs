@@ -6,11 +6,18 @@ using UnityEngine;
 // а не за індексом, тож нові гілки можна додавати, не ламаючи старі збереження.
 public static class SaveSystem
 {
-    private const string KEY_SAVE = "save_v1";
+    private const string KEY_SAVE   = "save_v1";
+    private const string KEY_BACKUP = "save_v1_backup";
+
+    // 1 — першу гілку обирає гравець. До того (0) всі починали з Їжі, і в збереженні
+    // вона не позначена як відкрита
+    private const int VERSION = 1;
+    private const string OLD_START_BRANCH = "branch_food";
 
     [Serializable]
     private class SaveData
     {
+        public int version;
         public long savedAtUnix;
         public double personalMoney;
         public int diamonds;
@@ -45,6 +52,7 @@ public static class SaveSystem
 
         var save = new SaveData
         {
+            version       = VERSION,
             savedAtUnix   = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
             personalMoney = gm.personalMoney,
             diamonds      = gm.diamonds,
@@ -100,7 +108,8 @@ public static class SaveSystem
             if (branchSave == null) continue;
 
             branch.branchMoney = branchSave.money;
-            branch.isUnlocked  = branchSave.unlocked;
+            branch.isUnlocked  = branchSave.unlocked
+                || save.version == 0 && branchSave.key == OLD_START_BRANCH;
             foreach (var b in branch.Businesses)
             {
                 var businessSave = branchSave.businesses.Find(s => s.key == b.data.businessName);
@@ -116,5 +125,22 @@ public static class SaveSystem
         return Math.Max(0, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - save.savedAtUnix);
     }
 
-    public static void DeleteAll() => PlayerPrefs.DeleteKey(KEY_SAVE);
+    // ---- Для меню перевірки: почати спочатку, не втративши прогрес ----
+
+    public static bool HasBackup => PlayerPrefs.HasKey(KEY_BACKUP);
+
+    // Копію робимо лише раз, щоб повторний початок не затер справжній прогрес
+    public static void StartOver()
+    {
+        if (!HasBackup) PlayerPrefs.SetString(KEY_BACKUP, PlayerPrefs.GetString(KEY_SAVE));
+        PlayerPrefs.SetString(KEY_SAVE, ""); // порожнє = нова гра
+        PlayerPrefs.Save();
+    }
+
+    public static void RestoreBackup()
+    {
+        PlayerPrefs.SetString(KEY_SAVE, PlayerPrefs.GetString(KEY_BACKUP));
+        PlayerPrefs.DeleteKey(KEY_BACKUP);
+        PlayerPrefs.Save();
+    }
 }

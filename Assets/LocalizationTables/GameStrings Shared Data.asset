@@ -244,7 +244,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000196608
-    m_Key: synergy_food_income
+    m_Key: synergy_income
     m_Metadata:
       m_Items: []
   - m_Id: 9000000200704
@@ -521,6 +521,90 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000000479232
     m_Key: transfer_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000483328
+    m_Key: branch_fuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000487424
+    m_Key: branch_hotels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000491520
+    m_Key: branch_production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000495616
+    m_Key: fuel_station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000499712
+    m_Key: fuel_network
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000503808
+    m_Key: fuel_refinery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000507904
+    m_Key: fuel_oil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000512000
+    m_Key: hotel_apartment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000516096
+    m_Key: hotel_mini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000520192
+    m_Key: hotel_four_star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000524288
+    m_Key: hotel_chain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000528384
+    m_Key: prod_workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000532480
+    m_Key: prod_shop_floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000536576
+    m_Key: prod_factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000540672
+    m_Key: prod_holding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000544768
+    m_Key: start_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000548864
+    m_Key: start_story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000552960
+    m_Key: start_question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000557056
+    m_Key: start_first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000561152
+    m_Key: start_choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000565248
+    m_Key: start_hint
     m_Metadata:
       m_Items: []
   m_Metadata:
