@@ -16,13 +16,22 @@ public static class EventsMenu
     [MenuItem(ROOT + "Кращий бізнес району")] static void Award()   => Trigger("award");
     [MenuItem(ROOT + "Вигідний постачальник")] static void Supplier() => Trigger("supplier");
 
+    [MenuItem("Business Empire/Зняти весь захист")]
+    static void ClearProtections()
+    {
+        if (IsPlaying()) GameManager.Instance.ClearProtections();
+    }
+
+    static bool IsPlaying()
+    {
+        if (Application.isPlaying && GameManager.Instance != null) return true;
+        EditorUtility.DisplayDialog("Події", "Спершу натисніть Play.", "OK");
+        return false;
+    }
+
     static void Trigger(string id)
     {
-        if (!Application.isPlaying || GameManager.Instance == null)
-        {
-            EditorUtility.DisplayDialog("Події", "Спершу натисніть Play.", "OK");
-            return;
-        }
+        if (!IsPlaying()) return;
         if (!GameManager.Instance.TriggerEvent(id))
             EditorUtility.DisplayDialog("Події",
                 "Зараз не вийде: вікно події вже відкрите або немає бізнесу, на який вона ще не діє.", "OK");

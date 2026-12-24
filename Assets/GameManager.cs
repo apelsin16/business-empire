@@ -195,6 +195,13 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
+    // Для меню перевірки: без захисту видно вікна зі штрафом
+    public void ClearProtections()
+    {
+        Events.State.protections.Clear();
+        OnEventsChanged();
+    }
+
     public void SetCurrentBranch(Branch branch)
     {
         currentBranch = branch;
