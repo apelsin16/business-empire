@@ -658,6 +658,790 @@ MonoBehaviour:
     m_Localized: "Show"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000618496
+    m_Localized: "Improvements"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000622592
+    m_Localized: "Next, level {0}: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000626688
+    m_Localized: "All improvements done"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000630784
+    m_Localized: "Close"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000634880
+    m_Localized: "New grill: we cook faster and serve more"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000638976
+    m_Localized: "Second seller: the queue moves twice as fast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000643072
+    m_Localized: "Signature sauce: customers come back more often"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000647168
+    m_Localized: "New sign: more walk-in customers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000651264
+    m_Localized: "New coffee machine: better coffee, bigger bills"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000655360
+    m_Localized: "Summer terrace: 30% more seats"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000659456
+    m_Localized: "Team building: better service, fewer mistakes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000663552
+    m_Localized: "Chef's menu: premium dishes, a new kind of guest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000667648
+    m_Localized: "Renovated hall: more tables, a modern interior"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000671744
+    m_Localized: "Private booths: corporate bookings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000675840
+    m_Localized: "Own bar: extra income from drinks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000679936
+    m_Localized: "Quality star: press coverage, booked a week ahead"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000684032
+    m_Localized: "Second restaurant: we now cover two districts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000688128
+    m_Localized: "Central kitchen: lower food costs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000692224
+    m_Localized: "Franchise: partners pay royalties"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000696320
+    m_Localized: "National brand: TV ads, known across the country"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000700416
+    m_Localized: "Fresh fruit: customers drop in every day"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000704512
+    m_Localized: "Fridge: we sell cold drinks and ice cream"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000708608
+    m_Localized: "Card terminal: nobody leaves empty-handed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000712704
+    m_Localized: "String lights: open until late evening"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000716800
+    m_Localized: "New shelves: twice as many goods"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000720896
+    m_Localized: "Fresh pastry: the smell brings people in"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000724992
+    m_Localized: "Loyalty card: the neighbours shop only here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000729088
+    m_Localized: "Home delivery: orders from the whole district"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000733184
+    m_Localized: "Self-checkout: the queues are gone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000737280
+    m_Localized: "Own bakery: hot bread every hour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000741376
+    m_Localized: "Big car park: families come for the weekly shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000745472
+    m_Localized: "Open 24/7: night shoppers are ours too"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000749568
+    m_Localized: "Distribution centre: shelves are never empty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000753664
+    m_Localized: "Own brand: cheaper for shoppers, better for us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000757760
+    m_Localized: "Mobile app: discounts right on the phone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000761856
+    m_Localized: "A store in every city: the whole country knows us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000765952
+    m_Localized: "Coffee to go: drivers stop more often"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000770048
+    m_Localized: "New pumps: several cars at once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000774144
+    m_Localized: "Tyre inflation: a small thing people return for"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000778240
+    m_Localized: "Price board: visible from far away"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000782336
+    m_Localized: "Fuel cards: companies fill whole fleets here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000786432
+    m_Localized: "Own tanker: fuel arrives on time"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000790528
+    m_Localized: "EV chargers: new customers on the highway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000794624
+    m_Localized: "A caf\xE9 at every station: more than fuel pays"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000798720
+    m_Localized: "New unit: more petrol from the same crude"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000802816
+    m_Localized: "Quality lab: fuel to the European standard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000806912
+    m_Localized: "Extra tanks: reserves for a shortage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000811008
+    m_Localized: "Waste processing: we sell even the leftovers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000815104
+    m_Localized: "Geological survey: we know where to drill"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000819200
+    m_Localized: "New well: production is up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000823296
+    m_Localized: "Own pipeline: no more trucking"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000827392
+    m_Localized: "Export contracts: we sell abroad"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000831488
+    m_Localized: "New balancer: wheels are ready faster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000835584
+    m_Localized: "Tyre storage: customers return every season"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000839680
+    m_Localized: "Online booking: no queue before the first snow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000843776
+    m_Localized: "Mobile team: we change tyres at the roadside"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000847872
+    m_Localized: "Second lift: two cars at once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000851968
+    m_Localized: "Computer diagnostics: faults found in minutes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000856064
+    m_Localized: "Parts store: repairs without waiting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000860160
+    m_Localized: "Work guarantee: owners of costly cars trust us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000864256
+    m_Localized: "Test drive: once behind the wheel, few want out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000868352
+    m_Localized: "Car loans: more people can afford a new car"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000872448
+    m_Localized: "Trade-in: old cars count towards new ones"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000876544
+    m_Localized: "Official dealer: new models reach us first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000880640
+    m_Localized: "Assembly robots: cars roll off faster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000884736
+    m_Localized: "Own design bureau: our first model"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000888832
+    m_Localized: "Five-star crash test: families trust our safety"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000892928
+    m_Localized: "Electric car: orders for a year ahead"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000897024
+    m_Localized: "Navigator: fewer kilometres, more trips"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000901120
+    m_Localized: "A loader on the team: loading twice as fast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000905216
+    m_Localized: "Online ads: orders every day"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000909312
+    m_Localized: "Regular client: a furniture shop ships only with us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000913408
+    m_Localized: "Tarp and tail lift: we take any cargo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000917504
+    m_Localized: "Second driver: no overnight stops"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000921600
+    m_Localized: "Refrigeration: we carry fresh food"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000925696
+    m_Localized: "Intercity runs: longer routes, bigger orders"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000929792
+    m_Localized: "Dispatch centre: no truck runs empty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000933888
+    m_Localized: "Own warehouse: we store and sort ourselves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000937984
+    m_Localized: "Cargo tracking: clients see parcels on a map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000942080
+    m_Localized: "Business contracts: work for a year ahead"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000946176
+    m_Localized: "Sorting centre: thousands of parcels an hour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000950272
+    m_Localized: "Parcel lockers: pick-up around the clock"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000954368
+    m_Localized: "Customs terminal: imports without delays"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000958464
+    m_Localized: "International network: deliveries across Europe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000962560
+    m_Localized: "New puzzles: players come back again"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000966656
+    m_Localized: "Live actor: real goosebumps"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000970752
+    m_Localized: "Second room: two teams at once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000974848
+    m_Localized: "Birthday parties: weekends booked for a month"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000978944
+    m_Localized: "Popcorn bar: we earn before the film starts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000983040
+    m_Localized: "Comfy seats: viewers choose us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000987136
+    m_Localized: "Surround sound: full halls at premieres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000991232
+    m_Localized: "Night shows: the hall is busy till morning"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000995328
+    m_Localized: "Pro lighting: a show people talk about"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000999424
+    m_Localized: "New sound: artists ask to play here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001003520
+    m_Localized: "Fan zone: twice as many tickets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001007616
+    m_Localized: "Star tour: tickets sell out in an hour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001011712
+    m_Localized: "New carousel: the children's favourite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001015808
+    m_Localized: "Roller coaster: a queue for adrenaline"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001019904
+    m_Localized: "Family ticket: everyone comes together"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001024000
+    m_Localized: "Evening show: guests stay until closing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001028096
+    m_Localized: "New chairs: comfy for clients, quick for barbers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001032192
+    m_Localized: "Second barber: half the waiting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001036288
+    m_Localized: "Beard care: a new service, new clients"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001040384
+    m_Localized: "Online booking: no empty slots left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001044480
+    m_Localized: "Massage room: hours of real rest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001048576
+    m_Localized: "Aroma oils: clients take the mood home"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001052672
+    m_Localized: "Whirlpool bath: our most popular treatment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001056768
+    m_Localized: "Gift cards: friends give us as a present"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001060864
+    m_Localized: "Outdoor pool: guests come for the weekend"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001064960
+    m_Localized: "Thermal zone: sauna, hammam and salt room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001069056
+    m_Localized: "Healthy menu: rest begins at breakfast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001073152
+    m_Localized: "Week-long programmes: guests stay longer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001077248
+    m_Localized: "Carpathian hotel: rest with a view"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001081344
+    m_Localized: "Own cosmetics: we sell care for the home"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001085440
+    m_Localized: "Club card: one for all the hotels"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001089536
+    m_Localized: "International award: guests from all over the world"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001093632
+    m_Localized: "Blood pressure checks: people drop in daily"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001097728
+    m_Localized: "One-hour orders: rare medicines too"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001101824
+    m_Localized: "Children's section: all for babies in one place"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001105920
+    m_Localized: "Night window: help around the clock"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001110016
+    m_Localized: "New chair: patients are no longer afraid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001114112
+    m_Localized: "On-site X-ray: treatment in one visit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001118208
+    m_Localized: "Children's dentist: whole families come"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001122304
+    m_Localized: "Implants: difficult cases come to us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001126400
+    m_Localized: "Own laboratory: same-day results"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001130496
+    m_Localized: "Ultrasound: exact diagnosis without queues"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001134592
+    m_Localized: "Family doctor: patients stay for years"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001138688
+    m_Localized: "Day hospital: treated and home by evening"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001142784
+    m_Localized: "Shared patient record: history in every clinic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001146880
+    m_Localized: "Ambulance service: there within minutes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001150976
+    m_Localized: "Surgery centre: complex operations close to home"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001155072
+    m_Localized: "Telemedicine: a doctor online anywhere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001159168
+    m_Localized: "New tools: work goes faster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001163264
+    m_Localized: "Apprentice: we take twice the orders"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001167360
+    m_Localized: "Machine tool: parts come out perfect"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001171456
+    m_Localized: "Social media page: orders from other cities"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001175552
+    m_Localized: "Conveyor: no more carrying parts by hand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001179648
+    m_Localized: "Second shift: the floor works at night too"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001183744
+    m_Localized: "Robot arm: precise to the millimetre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001187840
+    m_Localized: "Quality control: hardly any defects"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001191936
+    m_Localized: "New line: we make one more product"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001196032
+    m_Localized: "Solar panels: power bills are down"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001200128
+    m_Localized: "Training centre: we train our own experts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001204224
+    m_Localized: "Export: our goods go abroad"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001208320
+    m_Localized: "Joint purchasing: cheaper materials for all plants"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001212416
+    m_Localized: "Research centre: our own patents"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001216512
+    m_Localized: "Smart production: everything on one screen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001220608
+    m_Localized: "Global brand: \"Made in Ukraine\" is known everywhere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001224704
+    m_Localized: "Good photos: twice as many bookings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001228800
+    m_Localized: "New mattress: reviews praise the sleep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001232896
+    m_Localized: "Fast internet: guests come to work"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001236992
+    m_Localized: "Rating 9.8: we are recommended first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001241088
+    m_Localized: "Home breakfasts: guests return for the pancakes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001245184
+    m_Localized: "Cosy yard: evenings on the terrace"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001249280
+    m_Localized: "New wing: more rooms"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001253376
+    m_Localized: "Tours: we show the city ourselves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001257472
+    m_Localized: "Conference hall: whole companies check in"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001261568
+    m_Localized: "Rooftop restaurant: a view worth paying for"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001265664
+    m_Localized: "Gym and pool: guests stay longer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001269760
+    m_Localized: "Concierge: any wish within minutes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001273856
+    m_Localized: "Hotel in Lviv: the first city of the chain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001277952
+    m_Localized: "Loyalty programme: every tenth night is free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001282048
+    m_Localized: "One booking: all hotels in one app"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001286144
+    m_Localized: "Hotels abroad: our flag in European capitals"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001290240
+    m_Localized: "Second monitor: code and tasks side by side"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001294336
+    m_Localized: "Strong portfolio: clients write first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001298432
+    m_Localized: "Foreign client: pays in hard currency"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001302528
+    m_Localized: "Partner: we take on big projects"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001306624
+    m_Localized: "First version: a hundred loyal users"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001310720
+    m_Localized: "Investor: money for a year of development"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001314816
+    m_Localized: "An office, not a kitchen: the team is together"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001318912
+    m_Localized: "A million downloads: we are in the news"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001323008
+    m_Localized: "Testing team: bugs never reach clients"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001327104
+    m_Localized: "Own academy: we train our own developers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001331200
+    m_Localized: "Long contracts: work for years ahead"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001335296
+    m_Localized: "Office in Europe: clients round the corner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001339392
+    m_Localized: "Own data centre: the servers never sleep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001343488
+    m_Localized: "Artificial intelligence: machines do the routine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001347584
+    m_Localized: "Stock listing: the shares are rising"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001351680
+    m_Localized: "A product for a billion: opened every morning"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001355776
+    m_Localized: "Greenhouse: a harvest even in spring"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001359872
+    m_Localized: "Drip irrigation: the hoe can rest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001363968
+    m_Localized: "Home preserves: grandma's recipes sell well"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001368064
+    m_Localized: "Market stall: regular buyers every Saturday"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001372160
+    m_Localized: "New tractor: a field in a day"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001376256
+    m_Localized: "Dairy: fresh milk every morning"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001380352
+    m_Localized: "Own mill: we sell flour, not grain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001384448
+    m_Localized: "Eco certificate: the best restaurants buy from us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001388544
+    m_Localized: "Grain elevator: we sell when the price is best"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001392640
+    m_Localized: "Drones over the fields: we see every hectare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001396736
+    m_Localized: "Modern combines: a harvest without losses"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001400832
+    m_Localized: "Own processing: oil under our own label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001404928
+    m_Localized: "Port terminal: grain goes by sea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001409024
+    m_Localized: "Breeding centre: varieties nobody else has"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001413120
+    m_Localized: "Satellite monitoring: fields seen from space"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001417216
+    m_Localized: "Feeding the world: contracts on every continent"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

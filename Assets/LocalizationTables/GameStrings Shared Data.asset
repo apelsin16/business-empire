@@ -655,6 +655,790 @@ MonoBehaviour:
     m_Key: branch_show
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000618496
+    m_Key: improvements_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000622592
+    m_Key: improvement_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000626688
+    m_Key: improvements_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000630784
+    m_Key: close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000634880
+    m_Key: trade_kiosk_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000638976
+    m_Key: trade_kiosk_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000643072
+    m_Key: trade_kiosk_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000647168
+    m_Key: trade_kiosk_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000651264
+    m_Key: food_cafe_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000655360
+    m_Key: food_cafe_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000659456
+    m_Key: food_cafe_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000663552
+    m_Key: food_cafe_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000667648
+    m_Key: food_restaurant_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000671744
+    m_Key: food_restaurant_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000675840
+    m_Key: food_restaurant_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000679936
+    m_Key: food_restaurant_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000684032
+    m_Key: food_restaurant_chain_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000688128
+    m_Key: food_restaurant_chain_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000692224
+    m_Key: food_restaurant_chain_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000696320
+    m_Key: food_restaurant_chain_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000700416
+    m_Key: trade_stall_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000704512
+    m_Key: trade_stall_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000708608
+    m_Key: trade_stall_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000712704
+    m_Key: trade_stall_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000716800
+    m_Key: trade_shop_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000720896
+    m_Key: trade_shop_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000724992
+    m_Key: trade_shop_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000729088
+    m_Key: trade_shop_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000733184
+    m_Key: trade_supermarkt_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000737280
+    m_Key: trade_supermarkt_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000741376
+    m_Key: trade_supermarkt_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000745472
+    m_Key: trade_supermarkt_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000749568
+    m_Key: trade_supermarkt_chain_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000753664
+    m_Key: trade_supermarkt_chain_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000757760
+    m_Key: trade_supermarkt_chain_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000761856
+    m_Key: trade_supermarkt_chain_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000765952
+    m_Key: fuel_station_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000770048
+    m_Key: fuel_station_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000774144
+    m_Key: fuel_station_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000778240
+    m_Key: fuel_station_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000782336
+    m_Key: fuel_network_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000786432
+    m_Key: fuel_network_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000790528
+    m_Key: fuel_network_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000794624
+    m_Key: fuel_network_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000798720
+    m_Key: fuel_refinery_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000802816
+    m_Key: fuel_refinery_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000806912
+    m_Key: fuel_refinery_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000811008
+    m_Key: fuel_refinery_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000815104
+    m_Key: fuel_oil_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000819200
+    m_Key: fuel_oil_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000823296
+    m_Key: fuel_oil_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000827392
+    m_Key: fuel_oil_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000831488
+    m_Key: car_tire_service_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000835584
+    m_Key: car_tire_service_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000839680
+    m_Key: car_tire_service_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000843776
+    m_Key: car_tire_service_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000847872
+    m_Key: car_service_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000851968
+    m_Key: car_service_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000856064
+    m_Key: car_service_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000860160
+    m_Key: car_service_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000864256
+    m_Key: car_dealer_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000868352
+    m_Key: car_dealer_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000872448
+    m_Key: car_dealer_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000876544
+    m_Key: car_dealer_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000880640
+    m_Key: car_factory_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000884736
+    m_Key: car_factory_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000888832
+    m_Key: car_factory_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000892928
+    m_Key: car_factory_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000897024
+    m_Key: logistic_pickup_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000901120
+    m_Key: logistic_pickup_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000905216
+    m_Key: logistic_pickup_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000909312
+    m_Key: logistic_pickup_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000913408
+    m_Key: logistic_truck_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000917504
+    m_Key: logistic_truck_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000921600
+    m_Key: logistic_truck_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000925696
+    m_Key: logistic_truck_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000929792
+    m_Key: logistic_company_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000933888
+    m_Key: logistic_company_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000937984
+    m_Key: logistic_company_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000942080
+    m_Key: logistic_company_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000946176
+    m_Key: logistic_corporation_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000950272
+    m_Key: logistic_corporation_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000954368
+    m_Key: logistic_corporation_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000958464
+    m_Key: logistic_corporation_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000962560
+    m_Key: fun_quest_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000966656
+    m_Key: fun_quest_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000970752
+    m_Key: fun_quest_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000974848
+    m_Key: fun_quest_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000978944
+    m_Key: fun_cinema_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000983040
+    m_Key: fun_cinema_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000987136
+    m_Key: fun_cinema_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000991232
+    m_Key: fun_cinema_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000995328
+    m_Key: fun_concert_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000999424
+    m_Key: fun_concert_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001003520
+    m_Key: fun_concert_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001007616
+    m_Key: fun_concert_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001011712
+    m_Key: fun_park_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001015808
+    m_Key: fun_park_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001019904
+    m_Key: fun_park_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001024000
+    m_Key: fun_park_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001028096
+    m_Key: beauty_barbershop_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001032192
+    m_Key: beauty_barbershop_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001036288
+    m_Key: beauty_barbershop_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001040384
+    m_Key: beauty_barbershop_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001044480
+    m_Key: beauty_spa_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001048576
+    m_Key: beauty_spa_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001052672
+    m_Key: beauty_spa_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001056768
+    m_Key: beauty_spa_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001060864
+    m_Key: beauty_spa_hotel_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001064960
+    m_Key: beauty_spa_hotel_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001069056
+    m_Key: beauty_spa_hotel_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001073152
+    m_Key: beauty_spa_hotel_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001077248
+    m_Key: beauty_spa_hotel_chain_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001081344
+    m_Key: beauty_spa_hotel_chain_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001085440
+    m_Key: beauty_spa_hotel_chain_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001089536
+    m_Key: beauty_spa_hotel_chain_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001093632
+    m_Key: med_pharmacy_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001097728
+    m_Key: med_pharmacy_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001101824
+    m_Key: med_pharmacy_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001105920
+    m_Key: med_pharmacy_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001110016
+    m_Key: med_dentistry_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001114112
+    m_Key: med_dentistry_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001118208
+    m_Key: med_dentistry_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001122304
+    m_Key: med_dentistry_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001126400
+    m_Key: med_center_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001130496
+    m_Key: med_center_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001134592
+    m_Key: med_center_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001138688
+    m_Key: med_center_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001142784
+    m_Key: med_clinics_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001146880
+    m_Key: med_clinics_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001150976
+    m_Key: med_clinics_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001155072
+    m_Key: med_clinics_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001159168
+    m_Key: prod_workshop_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001163264
+    m_Key: prod_workshop_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001167360
+    m_Key: prod_workshop_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001171456
+    m_Key: prod_workshop_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001175552
+    m_Key: prod_shop_floor_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001179648
+    m_Key: prod_shop_floor_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001183744
+    m_Key: prod_shop_floor_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001187840
+    m_Key: prod_shop_floor_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001191936
+    m_Key: prod_factory_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001196032
+    m_Key: prod_factory_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001200128
+    m_Key: prod_factory_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001204224
+    m_Key: prod_factory_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001208320
+    m_Key: prod_holding_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001212416
+    m_Key: prod_holding_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001216512
+    m_Key: prod_holding_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001220608
+    m_Key: prod_holding_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001224704
+    m_Key: hotel_apartment_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001228800
+    m_Key: hotel_apartment_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001232896
+    m_Key: hotel_apartment_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001236992
+    m_Key: hotel_apartment_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001241088
+    m_Key: hotel_mini_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001245184
+    m_Key: hotel_mini_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001249280
+    m_Key: hotel_mini_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001253376
+    m_Key: hotel_mini_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001257472
+    m_Key: hotel_four_star_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001261568
+    m_Key: hotel_four_star_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001265664
+    m_Key: hotel_four_star_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001269760
+    m_Key: hotel_four_star_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001273856
+    m_Key: hotel_chain_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001277952
+    m_Key: hotel_chain_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001282048
+    m_Key: hotel_chain_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001286144
+    m_Key: hotel_chain_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001290240
+    m_Key: it_freelance_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001294336
+    m_Key: it_freelance_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001298432
+    m_Key: it_freelance_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001302528
+    m_Key: it_freelance_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001306624
+    m_Key: it_startup_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001310720
+    m_Key: it_startup_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001314816
+    m_Key: it_startup_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001318912
+    m_Key: it_startup_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001323008
+    m_Key: it_company_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001327104
+    m_Key: it_company_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001331200
+    m_Key: it_company_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001335296
+    m_Key: it_company_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001339392
+    m_Key: it_corporation_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001343488
+    m_Key: it_corporation_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001347584
+    m_Key: it_corporation_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001351680
+    m_Key: it_corporation_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001355776
+    m_Key: agro_garten_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001359872
+    m_Key: agro_garten_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001363968
+    m_Key: agro_garten_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001368064
+    m_Key: agro_garten_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001372160
+    m_Key: agro_farm_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001376256
+    m_Key: agro_farm_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001380352
+    m_Key: agro_farm_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001384448
+    m_Key: agro_farm_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001388544
+    m_Key: agro_holding_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001392640
+    m_Key: agro_holding_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001396736
+    m_Key: agro_holding_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001400832
+    m_Key: agro_holding_up4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001404928
+    m_Key: agro_empire_up1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001409024
+    m_Key: agro_empire_up2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001413120
+    m_Key: agro_empire_up3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001417216
+    m_Key: agro_empire_up4
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
