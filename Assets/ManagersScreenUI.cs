@@ -49,8 +49,9 @@ public class ManagersScreenUI : MonoBehaviour
     {
         foreach (var row in _rows)
         {
-            row.root.SetActive(row.state.isUnlocked);
-            if (!row.state.isUnlocked) continue;
+            bool open = row.branch.IsOpen && row.state.isUnlocked;
+            row.root.SetActive(open);
+            if (!open) continue;
 
             row.label.text = $"{Loc.T(row.state.data.businessName)}\n<size=80%>{row.branch.GetLocalizedName()}: {Loc.Money(row.branch.branchMoney)}</size>";
             UIFactory.SetLabel(row.button, row.state.hasManager

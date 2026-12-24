@@ -8,6 +8,7 @@ public class FinancesScreenUI : MonoBehaviour
 {
     private static readonly double[] Shares = { 0.1, 0.25, 0.5, 1 };
 
+    private RectTransform _content;
     private Branch[] _branches;
     private readonly List<TMP_Text> _balances = new List<TMP_Text>();
     private GameButton _fromButton;
@@ -22,24 +23,38 @@ public class FinancesScreenUI : MonoBehaviour
 
     private double Amount => System.Math.Floor(_branches[_from].branchMoney * Shares[_share]);
 
-    void Awake()
+    void Awake() => _content = UIFactory.ScrollList(transform);
+
+    // Будуємо заново щоразу, коли відкрито нову гілку
+    void Build(Branch[] branches)
     {
-        _branches = System.Array.FindAll(GameManager.Instance.branches, b => b != null);
-        var content = UIFactory.ScrollList(transform);
+        _branches = branches;
+        foreach (Transform row in _content)
+        {
+            row.gameObject.SetActive(false); // Destroy спрацює лише в кінці кадру
+            Destroy(row.gameObject);
+        }
+        _balances.Clear();
+        _shareButtons.Clear();
+        _transferButton = null;
 
         foreach (var branch in _branches)
-            _balances.Add(UIFactory.Text(UIFactory.Row(content, 90), 34));
+            _balances.Add(UIFactory.Text(UIFactory.Row(_content, 90), 34));
 
-        if (_branches.Length < 2) return; // переказувати нікуди
+        if (_branches.Length < 2) // переказувати нікуди
+        {
+            UIFactory.Text(UIFactory.Row(_content, 130), 32).text = Loc.T("transfer_locked");
+            return;
+        }
 
-        var direction = UIFactory.Row(content, 130);
+        var direction = UIFactory.Row(_content, 130);
         _fromButton = UIFactory.Button(direction, () => { _from = Next(_from, _to); Refresh(); });
         _toButton   = UIFactory.Button(direction, () => { _to = Next(_to, _from); Refresh(); });
 
         _fromButton.SetStyle(Theme.Quiet);
         _toButton.SetStyle(Theme.Quiet);
 
-        var shares = UIFactory.Row(content, 110);
+        var shares = UIFactory.Row(_content, 110);
         for (int i = 0; i < Shares.Length; i++)
         {
             int index = i;
@@ -48,9 +63,9 @@ public class FinancesScreenUI : MonoBehaviour
             _shareButtons.Add(button);
         }
 
-        _preview = UIFactory.Text(UIFactory.Row(content, 200), 32);
+        _preview = UIFactory.Text(UIFactory.Row(_content, 200), 32);
 
-        _transferButton = UIFactory.Button(UIFactory.Row(content, 130),
+        _transferButton = UIFactory.Button(UIFactory.Row(_content, 130),
             () => _branches[_from].TransferTo(_branches[_to], Amount));
     }
 
@@ -75,6 +90,9 @@ public class FinancesScreenUI : MonoBehaviour
 
     void Refresh()
     {
+        var open = System.Array.FindAll(GameManager.Instance.branches, b => b != null && b.IsOpen);
+        if (_branches == null || open.Length != _branches.Length) Build(open);
+
         for (int i = 0; i < _branches.Length; i++)
             _balances[i].text = $"{_branches[i].GetLocalizedName()}: {Loc.Money(_branches[i].branchMoney)}";
 

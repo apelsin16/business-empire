@@ -487,6 +487,22 @@ MonoBehaviour:
     m_Key: nav_profile
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000446464
+    m_Key: branch_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000450560
+    m_Key: branch_locked_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000454656
+    m_Key: branch_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000458752
+    m_Key: transfer_locked
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

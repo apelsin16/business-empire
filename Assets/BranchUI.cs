@@ -13,6 +13,7 @@ public class BranchUI : MonoBehaviour
     private Branch[] _branches;
     private readonly List<Image> _tabs = new List<Image>();
     private readonly List<TMP_Text> _tabLabels = new List<TMP_Text>();
+    private readonly List<GameObject> _locks = new List<GameObject>();
     private readonly List<GameObject> _cards = new List<GameObject>();
     private RectTransform _list;
     private Transform _synergies;
@@ -60,6 +61,14 @@ public class BranchUI : MonoBehaviour
             label.alignment = TextAlignmentOptions.Center;
             label.text = _branches[i].GetLocalizedName();
             _tabLabels.Add(label);
+
+            var icon = UIFactory.Create("Lock", tab, typeof(Image));
+            icon.anchorMin = icon.anchorMax = Vector2.one;
+            icon.anchoredPosition = new Vector2(-27, -28);
+            icon.sizeDelta        = new Vector2(28, 28);
+            icon.GetComponent<Image>().sprite        = Theme.Icon("lock");
+            icon.GetComponent<Image>().raycastTarget = false;
+            _locks.Add(icon.gameObject);
         }
     }
 
@@ -74,8 +83,11 @@ public class BranchUI : MonoBehaviour
         _cards.Clear();
 
         var branch = _branches[index];
-        foreach (var business in branch.Businesses)
-            _cards.Add(BusinessCard.Create(_list, branch, business).gameObject);
+        if (branch.IsOpen)
+            foreach (var business in branch.Businesses)
+                _cards.Add(BusinessCard.Create(_list, branch, business).gameObject);
+        else
+            _cards.Add(LockedBranchCard.Create(_list, branch, () => ShowBranch(index)));
         _synergies.SetAsLastSibling();
         _list.anchoredPosition = Vector2.zero;
 
@@ -83,9 +95,12 @@ public class BranchUI : MonoBehaviour
         {
             _tabs[i].color      = i == index ? Theme.Sky : Theme.Tab;
             _tabLabels[i].color = i == index ? Theme.Ink : Color.white;
+            _locks[i].SetActive(!_branches[i].IsOpen);
+            _locks[i].GetComponent<Image>().color = i == index ? Theme.Ink : Theme.OnInk;
         }
 
-        // Тап і шапка мають працювати з гілкою, яку видно
-        GameManager.Instance.SetCurrentBranch(branch);
+        // Тап і шапка мають працювати з гілкою, яку видно. Поки гілка закрита,
+        // лишається попередня: вона заробляє і платить за відкриття
+        if (branch.IsOpen) GameManager.Instance.SetCurrentBranch(branch);
     }
 }

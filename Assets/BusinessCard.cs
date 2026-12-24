@@ -9,7 +9,7 @@ public class BusinessCard : MonoBehaviour
     private const float LOCKED_HEIGHT = 200f;
     private const float ART_HEIGHT    = 246f;
     private const float ART_RATIO     = 480f / 108f;
-    private const float RADIUS        = 40f;
+    public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
     private const float UNLOCK_WIDTH  = 290f;
 
@@ -64,16 +64,7 @@ public class BusinessCard : MonoBehaviour
         var root = UIFactory.Create("Open", transform);
         UIFactory.Stretch(root);
 
-        // Малюнок заповнює верх картки; зайве по краях обрізає маска
-        var frame = UIFactory.Create("Art", root, typeof(Image), typeof(Mask));
-        UIFactory.Top(frame, 0, ART_HEIGHT);
-        UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS, true);
-        frame.GetComponent<Mask>().showMaskGraphic = false;
-        _art = UIFactory.Create("Image", frame, typeof(Image), typeof(AspectRatioFitter)).GetComponent<Image>();
-        _art.raycastTarget = false;
-        var fitter = _art.GetComponent<AspectRatioFitter>();
-        fitter.aspectRatio = ART_RATIO;
-        fitter.aspectMode  = AspectRatioFitter.AspectMode.EnvelopeParent;
+        _art = BuildArt(root);
 
         var title = UIFactory.Title(root, 41);
         UIFactory.Top(title.rectTransform, 268, 52, SIDE, 230);
@@ -94,6 +85,22 @@ public class BusinessCard : MonoBehaviour
         _upgrade = UIFactory.Button(root, () => _branch.Upgrade(_state));
         PlaceHalf(_upgrade, 1);
         return root.gameObject;
+    }
+
+    // Малюнок заповнює верх картки; зайве по краях обрізає маска
+    public static Image BuildArt(Transform card)
+    {
+        var frame = UIFactory.Create("Art", card, typeof(Image), typeof(Mask));
+        UIFactory.Top(frame, 0, ART_HEIGHT);
+        UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS, true);
+        frame.GetComponent<Mask>().showMaskGraphic = false;
+
+        var art = UIFactory.Create("Image", frame, typeof(Image), typeof(AspectRatioFitter)).GetComponent<Image>();
+        art.raycastTarget = false;
+        var fitter = art.GetComponent<AspectRatioFitter>();
+        fitter.aspectRatio = ART_RATIO;
+        fitter.aspectMode  = AspectRatioFitter.AspectMode.EnvelopeParent;
+        return art;
     }
 
     void BuildCashBar(Transform root)

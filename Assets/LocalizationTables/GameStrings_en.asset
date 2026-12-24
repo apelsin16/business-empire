@@ -490,6 +490,22 @@ MonoBehaviour:
     m_Localized: "Profile"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000446464
+    m_Localized: "{0} branch is locked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000450560
+    m_Localized: "Your first business there: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000454656
+    m_Localized: "Open for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000458752
+    m_Localized: "Open another branch to transfer money"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
