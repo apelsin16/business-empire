@@ -128,6 +128,15 @@ public class Branch : MonoBehaviour
         if (!business.isUnlocked || business.hasManager) return false;
         if (!SpendMoney(business.ManagerCost)) return false;
         business.hasManager = true;
+        business.mood = ManagerMood.Happy;
+        GameManager.Instance?.NotifyMoneyChanged();
+        return true;
+    }
+
+    public bool GiveBonus(BusinessState business, double cost)
+    {
+        if (!business.NeedsBonus || !SpendMoney(cost)) return false;
+        business.mood = ManagerMood.Happy;
         GameManager.Instance?.NotifyMoneyChanged();
         return true;
     }

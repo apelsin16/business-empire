@@ -1443,6 +1443,246 @@ MonoBehaviour:
     m_Key: till_expand
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001425408
+    m_Key: mood_happy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001429504
+    m_Key: mood_bored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001433600
+    m_Key: mood_sad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001437696
+    m_Key: mood_strike
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001441792
+    m_Key: mood_sad_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001445888
+    m_Key: mood_strike_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001449984
+    m_Key: mood_sad_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001454080
+    m_Key: mood_strike_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001458176
+    m_Key: mood_others
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001462272
+    m_Key: manager_bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001466368
+    m_Key: free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001470464
+    m_Key: later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001474560
+    m_Key: trade_kiosk_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001478656
+    m_Key: food_cafe_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001482752
+    m_Key: food_restaurant_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001486848
+    m_Key: food_restaurant_chain_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001490944
+    m_Key: trade_stall_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001495040
+    m_Key: trade_shop_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001499136
+    m_Key: trade_supermarkt_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001503232
+    m_Key: trade_supermarkt_chain_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001507328
+    m_Key: fuel_station_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001511424
+    m_Key: fuel_network_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001515520
+    m_Key: fuel_refinery_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001519616
+    m_Key: fuel_oil_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001523712
+    m_Key: car_tire_service_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001527808
+    m_Key: car_service_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001531904
+    m_Key: car_dealer_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001536000
+    m_Key: car_factory_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001540096
+    m_Key: logistic_pickup_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001544192
+    m_Key: logistic_truck_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001548288
+    m_Key: logistic_company_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001552384
+    m_Key: logistic_corporation_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001556480
+    m_Key: fun_quest_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001560576
+    m_Key: fun_cinema_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001564672
+    m_Key: fun_concert_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001568768
+    m_Key: fun_park_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001572864
+    m_Key: beauty_barbershop_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001576960
+    m_Key: beauty_spa_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001581056
+    m_Key: beauty_spa_hotel_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001585152
+    m_Key: beauty_spa_hotel_chain_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001589248
+    m_Key: med_pharmacy_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001593344
+    m_Key: med_dentistry_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001597440
+    m_Key: med_center_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001601536
+    m_Key: med_clinics_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001605632
+    m_Key: prod_workshop_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001609728
+    m_Key: prod_shop_floor_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001613824
+    m_Key: prod_factory_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001617920
+    m_Key: prod_holding_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001622016
+    m_Key: hotel_apartment_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001626112
+    m_Key: hotel_mini_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001630208
+    m_Key: hotel_four_star_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001634304
+    m_Key: hotel_chain_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001638400
+    m_Key: it_freelance_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001642496
+    m_Key: it_startup_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001646592
+    m_Key: it_company_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001650688
+    m_Key: it_corporation_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001654784
+    m_Key: agro_garten_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001658880
+    m_Key: agro_farm_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001662976
+    m_Key: agro_holding_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001667072
+    m_Key: agro_empire_manager
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

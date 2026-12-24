@@ -1446,6 +1446,246 @@ MonoBehaviour:
     m_Localized: "Till x2"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001425408
+    m_Localized: "in great spirits"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001429504
+    m_Localized: "a little bored"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001433600
+    m_Localized: "sad, -30% income"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001437696
+    m_Localized: "on strike, -60% income"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001441792
+    m_Localized: "Manager is sad, -30%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001445888
+    m_Localized: "Manager on strike, -60%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001449984
+    m_Localized: "You have been away and work is no fun without you. {0} earns 30% less. A small bonus will fix it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001454080
+    m_Localized: "Not a word from you for days, so I am on strike! {0} earns 60% less until there is a bonus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001458176
+    m_Localized: "Other managers waiting for a bonus: {0}. See the Managers screen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001462272
+    m_Localized: "Bonus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001466368
+    m_Localized: "free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001470464
+    m_Localized: "Later"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001474560
+    m_Localized: "Mykhailo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001478656
+    m_Localized: "Oksana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001482752
+    m_Localized: "Ivan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001486848
+    m_Localized: "Solomiia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001490944
+    m_Localized: "Halyna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001495040
+    m_Localized: "Petro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001499136
+    m_Localized: "Liudmyla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001503232
+    m_Localized: "Andrii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001507328
+    m_Localized: "Vasyl"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001511424
+    m_Localized: "Iryna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001515520
+    m_Localized: "Bohdan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001519616
+    m_Localized: "Taras"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001523712
+    m_Localized: "Stepan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001527808
+    m_Localized: "Serhii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001531904
+    m_Localized: "Viktoriia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001536000
+    m_Localized: "Oleksandr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001540096
+    m_Localized: "Yurii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001544192
+    m_Localized: "Mykola"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001548288
+    m_Localized: "Nataliia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001552384
+    m_Localized: "Dmytro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001556480
+    m_Localized: "Nazar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001560576
+    m_Localized: "Mariia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001564672
+    m_Localized: "Zlata"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001568768
+    m_Localized: "Ostap"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001572864
+    m_Localized: "Alina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001576960
+    m_Localized: "Yana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001581056
+    m_Localized: "Myroslava"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001585152
+    m_Localized: "Kateryna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001589248
+    m_Localized: "Olha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001593344
+    m_Localized: "Roman"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001597440
+    m_Localized: "Tetiana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001601536
+    m_Localized: "Pavlo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001605632
+    m_Localized: "Hryhorii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001609728
+    m_Localized: "Oleh"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001613824
+    m_Localized: "Larysa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001617920
+    m_Localized: "Volodymyr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001622016
+    m_Localized: "Sofiia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001626112
+    m_Localized: "Hanna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001630208
+    m_Localized: "Maksym"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001634304
+    m_Localized: "Anastasiia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001638400
+    m_Localized: "Denys"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001642496
+    m_Localized: "Daryna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001646592
+    m_Localized: "Artem"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001650688
+    m_Localized: "Yuliia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001654784
+    m_Localized: "Paraska"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001658880
+    m_Localized: "Fedir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001662976
+    m_Localized: "Olena"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001667072
+    m_Localized: "Yaroslav"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

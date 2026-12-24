@@ -270,6 +270,7 @@ public class BusinessCard : MonoBehaviour
         if (_state.IsStopped)    return Loc.T("status_stopped", Loc.Duration(_state.stoppedUntil - now));
         if (_state.IsCashFrozen) return Loc.T("status_frozen", Loc.Duration(_state.frozenUntil - now));
         if (_state.IsCashFull)   return Loc.T("cash_full");
+        if (_state.NeedsBonus)   return Loc.T(ManagerMoods.Key(_state.mood) + "_note");
         return Loc.T("income_per_cycle", HeaderUI.FormatMoney(_state.IncomePerCycle), _state.data.cycleTime);
     }
 

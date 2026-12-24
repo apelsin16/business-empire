@@ -22,6 +22,19 @@ public static class EventsMenu
         if (IsPlaying()) GameManager.Instance.ClearProtections();
     }
 
+    [MenuItem("Бізнес по-українськи/Ніби мене не було/Пів дня")]    static void AwayHalfDay()  => PretendAway(0.5);
+    [MenuItem("Бізнес по-українськи/Ніби мене не було/Добу")]        static void AwayDay()      => PretendAway(1);
+    [MenuItem("Бізнес по-українськи/Ніби мене не було/Три дні")]     static void AwayThreeDays() => PretendAway(3);
+
+    static void PretendAway(double days)
+    {
+        if (!IsPlaying()) return;
+        bool hired = System.Array.Exists(GameManager.Instance.branches, branch =>
+            branch.IsOpen && System.Linq.Enumerable.Any(branch.Businesses, business => business.hasManager));
+        if (hired) GameManager.Instance.PretendAway(days);
+        else EditorUtility.DisplayDialog("Менеджери", "Спершу найміть хоча б одного менеджера.", "OK");
+    }
+
     static bool IsPlaying()
     {
         if (Application.isPlaying && GameManager.Instance != null) return true;

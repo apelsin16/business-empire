@@ -8,6 +8,7 @@ public class ManagersScreenUI : MonoBehaviour
 {
     private const float ROW_HEIGHT   = 162f;
     private const float ACTION_WIDTH = 260f;
+    private const float FACE_SIZE    = 58f;
 
     private class BranchView
     {
@@ -25,6 +26,8 @@ public class ManagersScreenUI : MonoBehaviour
         public TMP_Text caption;
         public GameButton hire;
         public TMP_Text hired;
+        public GameButton bonus;
+        public Image face;
     }
 
     private readonly List<BranchView> _branches = new List<BranchView>();
@@ -57,13 +60,25 @@ public class ManagersScreenUI : MonoBehaviour
         var row  = UIFactory.Row(content, ROW_HEIGHT);
         var view = new RowView { branch = branch, state = state, root = row.gameObject };
         view.picture = BusinessCard.BuildThumbnail(row, 130);
+        view.face    = BuildFace(view.picture.transform.parent);
         view.caption = UIFactory.Caption(row, Loc.T(state.data.businessName));
         view.hire    = UIFactory.Button(row, () => branch.HireManager(state), ACTION_WIDTH);
+        view.bonus   = UIFactory.Button(row, () => GameManager.Instance.GiveBonus(branch, state), ACTION_WIDTH);
         view.hired   = UIFactory.Title(row, 34, ACTION_WIDTH);
         view.hired.alignment = TextAlignmentOptions.Center;
         view.hired.color     = Theme.Positive;
         view.hired.text      = Loc.T("manager_hired");
         return view;
+    }
+
+    // Обличчя менеджера в кутку малюнка показує настрій
+    static Image BuildFace(Transform picture)
+    {
+        var rect = UIFactory.Create("Face", picture, typeof(Image));
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1, 0);
+        rect.anchoredPosition = new Vector2(-4, 4);
+        rect.sizeDelta        = new Vector2(FACE_SIZE, FACE_SIZE);
+        return rect.GetComponent<Image>();
     }
 
     void OnEnable()
@@ -92,9 +107,17 @@ public class ManagersScreenUI : MonoBehaviour
             if (!open) continue;
 
             row.picture.sprite = row.state.Picture;
-            row.caption.text   = Loc.T(row.state.hasManager ? "manager_collects" : "manager_none");
+            string mood = ManagerMoods.Key(row.state.mood);
+            row.caption.text = row.state.hasManager
+                ? $"{Loc.T(row.state.data.businessName + "_manager")}: {Loc.T(mood)}"
+                : Loc.T("manager_none");
+            row.face.gameObject.SetActive(row.state.hasManager);
+            row.face.sprite = Theme.Icon(mood);
             row.hire.gameObject.SetActive(!row.state.hasManager);
-            row.hired.gameObject.SetActive(row.state.hasManager);
+            row.hired.gameObject.SetActive(row.state.hasManager && !row.state.NeedsBonus);
+            row.bonus.gameObject.SetActive(row.state.NeedsBonus);
+            UIFactory.SetLabel(row.bonus, $"{Loc.T("manager_bonus")}\n{MoodPopup.BonusPrice(row.state)}");
+            row.bonus.interactable = row.branch.branchMoney >= GameManager.Instance.GetBonusCost(row.state);
             UIFactory.SetLabel(row.hire, $"{Loc.T("hire")}\n{Loc.Money(row.state.ManagerCost)}");
             row.hire.interactable = row.branch.branchMoney >= row.state.ManagerCost;
         }

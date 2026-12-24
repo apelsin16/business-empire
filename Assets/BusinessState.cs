@@ -12,12 +12,21 @@ public class BusinessState
     private const double TILL_GROWTH     = 2;
     private const double TILL_COST_SHARE = 0.3; // частка від поточного розміру каси
 
+    // Премія: дохід за стільки секунд, але не менше за мінімум (GDD 10.3 і 10.5)
+    private const double SAD_BONUS_SECONDS    = 5 * 60;
+    private const double SAD_BONUS_MIN        = 500;
+    private const double STRIKE_BONUS_SECONDS = 15 * 60;
+    private const double STRIKE_BONUS_MIN     = 2000;
+
+    private const double BOREDOM_SECONDS = 5 * 60; // за стільки часу в грі нудьга минає
+
     public readonly BusinessData data;
 
     public bool   isUnlocked;
     public int    level = 1;
     public double cashRegister;
     public bool   hasManager;
+    public ManagerMood mood;
     public int    tillLevel;    // скільки разів розширено касу
 
     // Бонуси синергій і подій, їх виставляє GameManager.RefreshBonuses
@@ -33,13 +42,31 @@ public class BusinessState
 
     private double _cycleTimer;
     private double _managerTimer;
+    private double _moodTimer;
 
     public BusinessState(BusinessData data) => this.data = data;
 
-    public double IncomePerCycle  => data.baseIncome * level * incomeFactor;
+    // Дохід, коли менеджер задоволений
+    private double FullIncomePerCycle => data.baseIncome * level * incomeFactor;
+
+    public double IncomePerCycle  => FullIncomePerCycle * (hasManager ? ManagerMoods.IncomeFactor(mood) : 1);
     public double IncomePerSecond => data.cycleTime > 0 ? IncomePerCycle / data.cycleTime : 0;
     public double UpgradeCost     => data.upgradeCost * level * upgradeCostFactor;
     public double ManagerCost     => data.managerHireCost * level;
+
+    public bool NeedsBonus => isUnlocked && hasManager && mood >= ManagerMood.Sad;
+
+    public double BonusCost
+    {
+        get
+        {
+            if (!NeedsBonus || data.cycleTime <= 0) return 0;
+            double perSecond = FullIncomePerCycle / data.cycleTime;
+            return mood == ManagerMood.Strike
+                ? Math.Max(STRIKE_BONUS_MIN, perSecond * STRIKE_BONUS_SECONDS)
+                : Math.Max(SAD_BONUS_MIN, perSecond * SAD_BONUS_SECONDS);
+        }
+    }
 
     // Кожні 5 рівнів — наступний малюнок (GDD 6)
     public Sprite Picture => data.levelSprites == null || data.levelSprites.Length == 0
@@ -69,12 +96,31 @@ public class BusinessState
             }
         }
 
+        if (hasManager) PassBoredom(dt);
         if (!hasManager || IsCashFrozen) return 0;
 
         _managerTimer += dt;
         if (_managerTimer < MANAGER_COLLECT_INTERVAL) return 0;
         _managerTimer = 0;
         return TakeCash();
+    }
+
+    void PassBoredom(double dt)
+    {
+        if (mood != ManagerMood.Bored) return;
+        _moodTimer += dt;
+        if (_moodTimer < BOREDOM_SECONDS) return;
+        _moodTimer = 0;
+        mood = ManagerMood.Happy;
+    }
+
+    // Власника довго не було. Настрій може лише погіршитися, повертає його премія
+    public void MissOwner(double seconds)
+    {
+        var after = ManagerMoods.AfterAway(seconds);
+        if (!isUnlocked || !hasManager || after <= mood) return;
+        mood = after;
+        _moodTimer = 0;
     }
 
     // Дохід за час, коли гра була закрита. Без менеджера росте лише каса (до ліміту),
