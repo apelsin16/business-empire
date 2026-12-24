@@ -83,10 +83,11 @@ public class FinancesScreenUI : MonoBehaviour
             _shareButtons[i].image.color = i == _share ? UIFactory.ButtonColor : Color.gray;
 
         double amount   = Amount;
-        double received = TransferTax.GetReceived(amount);
+        double factor   = GameManager.Instance.Synergies.TaxFactor;
+        double received = TransferTax.GetReceived(amount, factor);
         _preview.text =
             $"{Loc.T("transfer_amount")}: {Loc.Money(amount)}\n" +
-            $"{Loc.T("transfer_tax")} {TransferTax.GetRate(amount) * 100:F0}%: {Loc.Money(amount - received)}\n" +
+            $"{Loc.T("transfer_tax")} {TransferTax.GetRate(amount) * factor * 100:0.#}%: {Loc.Money(amount - received)}\n" +
             $"{Loc.T("transfer_received")}: {Loc.Money(received)}";
 
         UIFactory.SetLabel(_transferButton, Loc.T("transfer"));

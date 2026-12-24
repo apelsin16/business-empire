@@ -38,6 +38,18 @@ public class Branch : MonoBehaviour
             _businesses[0].isUnlocked = true;
     }
 
+    // Рівень гілки — сума рівнів відкритих бізнесів (як наскрізні рівні 1–30 у GDD 5)
+    public int Level
+    {
+        get
+        {
+            int level = 0;
+            foreach (var business in Businesses)
+                if (business.isUnlocked) level += business.level;
+            return level;
+        }
+    }
+
     // Викликає GameManager для всіх гілок, незалежно від того, яка на екрані
     public void Tick(double dt)
     {
@@ -62,7 +74,7 @@ public class Branch : MonoBehaviour
         double perSecond = 0;
         foreach (var business in Businesses)
             if (business.isUnlocked && business.data.cycleTime > 0)
-                perSecond += business.data.baseIncome / business.data.cycleTime;
+                perSecond += business.data.baseIncome * business.incomeFactor / business.data.cycleTime;
         return perSecond * TAP_SECONDS;
     }
 
@@ -83,7 +95,7 @@ public class Branch : MonoBehaviour
         if (business.isUnlocked || GetBlockingBusiness(business) != null) return false;
         if (!SpendMoney(business.data.unlockCost)) return false;
         business.isUnlocked = true;
-        GameManager.Instance?.NotifyMoneyChanged();
+        GameManager.Instance?.NotifyLevelsChanged();
         return true;
     }
 
@@ -91,7 +103,7 @@ public class Branch : MonoBehaviour
     {
         if (!business.isUnlocked || !SpendMoney(business.UpgradeCost)) return false;
         business.level++;
-        GameManager.Instance?.NotifyMoneyChanged();
+        GameManager.Instance?.NotifyLevelsChanged();
         return true;
     }
 
@@ -139,7 +151,7 @@ public class Branch : MonoBehaviour
     {
         if (target == null || target == this || amount <= 0 || branchMoney < amount) return false;
         branchMoney -= amount;
-        target.AddMoney(TransferTax.GetReceived(amount));
+        target.AddMoney(TransferTax.GetReceived(amount, GameManager.Instance.Synergies.TaxFactor));
         return true;
     }
 

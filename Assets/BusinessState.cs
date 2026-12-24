@@ -14,14 +14,18 @@ public class BusinessState
     public double cashRegister;
     public bool   hasManager;
 
+    // Бонуси синергій, їх виставляє Synergies.Refresh
+    public double incomeFactor      = 1;
+    public double upgradeCostFactor = 1;
+
     private double _cycleTimer;
     private double _managerTimer;
 
     public BusinessState(BusinessData data) => this.data = data;
 
-    public double IncomePerCycle  => data.baseIncome * level;
+    public double IncomePerCycle  => data.baseIncome * level * incomeFactor;
     public double IncomePerSecond => data.cycleTime > 0 ? IncomePerCycle / data.cycleTime : 0;
-    public double UpgradeCost     => data.upgradeCost * level;
+    public double UpgradeCost     => data.upgradeCost * level * upgradeCostFactor;
     public double ManagerCost     => data.managerHireCost * level;
     public bool   IsCashFull      => cashRegister >= data.cashRegisterMax;
 

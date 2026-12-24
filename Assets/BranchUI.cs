@@ -16,12 +16,15 @@ public class BranchUI : MonoBehaviour
     public TMP_Text branchBalanceText;      // баланс поточної гілки
     public Button[] tabButtons;             // кнопки табів (Food, IT, Logistics)
 
+    private const float SYNERGIES_TOP = 880f; // одразу під списком карток
+
     private int currentBranchIndex = 0;
     private GameObject[] spawnedPanels;
 
     void Start()
     {
         GameManager.Instance.OnMoneyChanged += RefreshBalance;
+        SynergiesUI.Create(branchNameText.transform.parent, SYNERGIES_TOP);
         // Показуємо першу гілку при старті
         ShowBranch(0);
     }

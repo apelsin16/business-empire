@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
     public Branch[] branches;
     public Branch currentBranch;
 
+    public Synergies Synergies { get; private set; }
+
     // Події — UI підписується і оновлюється тільки при змінах
     public event Action OnMoneyChanged;
     public event Action OnDiamondsChanged;
@@ -34,7 +36,10 @@ public class GameManager : MonoBehaviour
             currentBranch = branches[0];
 
         // До Start інших скриптів, щоб UI одразу побачив завантажені дані
-        ApplyOffline(SaveSystem.Load());
+        Synergies = new Synergies(branches);
+        double secondsAway = SaveSystem.Load();
+        Synergies.Refresh(); // офлайн-дохід теж рахується з бонусами
+        ApplyOffline(secondsAway);
     }
 
     void Start()
@@ -113,6 +118,13 @@ public class GameManager : MonoBehaviour
 
     // Публічний метод для зовнішніх класів (Branch тощо)
     public void NotifyMoneyChanged() => OnMoneyChanged?.Invoke();
+
+    // Відкрито бізнес або куплено апгрейд
+    public void NotifyLevelsChanged()
+    {
+        Synergies.Refresh();
+        NotifyMoneyChanged();
+    }
 
     public void SetCurrentBranch(Branch branch)
     {

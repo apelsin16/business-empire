@@ -13,9 +13,10 @@ public static class TransferTax
     }
 
     // Податок у цілих гривнях, щоб сума, податок і отримане сходилися на екрані
-    public static double GetTax(double amount) =>
-        Math.Round(amount * GetRate(amount), MidpointRounding.AwayFromZero);
+    // factor — знижка від синергій: 0.9 = на 10% менше
+    public static double GetTax(double amount, double factor) =>
+        Math.Round(amount * GetRate(amount) * factor, MidpointRounding.AwayFromZero);
 
     // Скільки отримає гілка-одержувач
-    public static double GetReceived(double amount) => amount - GetTax(amount);
+    public static double GetReceived(double amount, double factor) => amount - GetTax(amount, factor);
 }
