@@ -30,8 +30,24 @@ public class BottomNavUI : MonoBehaviour
         allButtons = new Button[] { navBusiness, navManagers, navFinances, navForbes, navProfile };
         allScreens = new GameObject[] { businessScreen, managersScreen, financesScreen, forbesScreen, profileScreen };
 
+        AddScreen<ManagersScreenUI>(managersScreen);
+        AddScreen<FinancesScreenUI>(financesScreen);
+
         // Показуємо перший екран за замовчуванням
         ShowScreen(0);
+    }
+
+    // Вміст екрана будується кодом; займає те саме місце, що й екран бізнесів
+    void AddScreen<T>(GameObject screen) where T : Component
+    {
+        if (screen == null || businessScreen == null) return;
+        var source = (RectTransform)businessScreen.transform;
+        var rect   = (RectTransform)screen.transform;
+        rect.anchorMin        = source.anchorMin;
+        rect.anchorMax        = source.anchorMax;
+        rect.anchoredPosition = source.anchoredPosition;
+        rect.sizeDelta        = source.sizeDelta;
+        screen.AddComponent<T>();
     }
 
     public void ShowBusiness()  => ShowScreen(0);

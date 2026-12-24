@@ -54,6 +54,182 @@ MonoBehaviour:
     m_Localized: Logistics
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000000000
+    m_Localized: "UAH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000004096
+    m_Localized: "Hire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000008192
+    m_Localized: "Manager"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000012288
+    m_Localized: "Hired"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000016384
+    m_Localized: "{0}: level {1} required"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000020480
+    m_Localized: "Transfer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000024576
+    m_Localized: "From"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000028672
+    m_Localized: "To"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000032768
+    m_Localized: "Amount"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000036864
+    m_Localized: "Tax"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000040960
+    m_Localized: "Branch receives"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000045056
+    m_Localized: "While you were away ({0} h {1} min), managers earned {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000049152
+    m_Localized: "Trade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000053248
+    m_Localized: "Beauty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000057344
+    m_Localized: "Cars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000061440
+    m_Localized: "Agro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000065536
+    m_Localized: "Shawarma kiosk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000069632
+    m_Localized: "Cafe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000073728
+    m_Localized: "Restaurant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000077824
+    m_Localized: "Restaurant chain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000081920
+    m_Localized: "Freelance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000086016
+    m_Localized: "IT startup"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000090112
+    m_Localized: "IT company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000094208
+    m_Localized: "IT corporation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000098304
+    m_Localized: "Van"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000102400
+    m_Localized: "Truck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000106496
+    m_Localized: "Logistics company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000110592
+    m_Localized: "Logistics corporation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000114688
+    m_Localized: "Stall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000118784
+    m_Localized: "Shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000122880
+    m_Localized: "Supermarket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000126976
+    m_Localized: "Supermarket chain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000131072
+    m_Localized: "Barbershop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000135168
+    m_Localized: "Spa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000139264
+    m_Localized: "Spa hotel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000143360
+    m_Localized: "Spa hotel chain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000147456
+    m_Localized: "Tire service"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000151552
+    m_Localized: "Car service"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000155648
+    m_Localized: "Car dealer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000159744
+    m_Localized: "Car factory"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000163840
+    m_Localized: "Garden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000167936
+    m_Localized: "Farm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000172032
+    m_Localized: "Agro holding"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000176128
+    m_Localized: "Agro empire"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

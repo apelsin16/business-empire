@@ -1024,7 +1024,6 @@ GameObject:
   - component: {fileID: 5356306150044887809}
   - component: {fileID: 8348432751262722865}
   - component: {fileID: 5683253483545444599}
-  - component: {fileID: 2375041476750311990}
   m_Layer: 5
   m_Name: BusinessPanel
   m_TagString: Untagged
@@ -1070,20 +1069,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11879e561bb702349930d340276d82a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 0}
   nameText: {fileID: 2464239015846762369}
   incomeText: {fileID: 4960570060570998831}
-  cashRegisterText: {fileID: 0}
+  cashRegisterText: {fileID: 2541317969707218060}
   upgradeButtonText: {fileID: 535490859872703615}
   collectButtonText: {fileID: 1894175788305047449}
   businessImage: {fileID: 5044819403770805389}
-  lockedOverlay: {fileID: 0}
-  unlockPriceText: {fileID: 0}
-  isUnlocked: 0
-  level: 1
-  cashRegister: 0
-  hasManager: 0
-  hasCollection: 0
+  lockedOverlay: {fileID: 4095707341482264592}
+  unlockPriceText: {fileID: 7809281897626960298}
 --- !u!222 &8348432751262722865
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1122,32 +1115,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &2375041476750311990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5727667305895626485}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11879e561bb702349930d340276d82a1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  data: {fileID: 0}
-  nameText: {fileID: 0}
-  incomeText: {fileID: 0}
-  cashRegisterText: {fileID: 2541317969707218060}
-  upgradeButtonText: {fileID: 0}
-  collectButtonText: {fileID: 0}
-  businessImage: {fileID: 0}
-  lockedOverlay: {fileID: 4095707341482264592}
-  unlockPriceText: {fileID: 7809281897626960298}
-  isUnlocked: 0
-  level: 1
-  cashRegister: 0
-  hasManager: 0
-  hasCollection: 0
 --- !u!1 &6063102432970341168
 GameObject:
   m_ObjectHideFlags: 0

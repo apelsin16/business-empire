@@ -17,7 +17,7 @@ public class HeaderUI : MonoBehaviour
         if (GameManager.Instance == null) return;
 
         // Підписуємось на події — оновлюємось тільки при змінах
-        GameManager.Instance.OnMoneyChanged    += RefreshMoney;
+        GameManager.Instance.OnMoneyChanged    += RefreshAll;
         GameManager.Instance.OnDiamondsChanged += RefreshDiamonds;
         GameManager.Instance.OnBranchChanged   += RefreshAll;
 
@@ -28,7 +28,7 @@ public class HeaderUI : MonoBehaviour
     void OnDestroy()
     {
         if (GameManager.Instance == null) return;
-        GameManager.Instance.OnMoneyChanged    -= RefreshMoney;
+        GameManager.Instance.OnMoneyChanged    -= RefreshAll;
         GameManager.Instance.OnDiamondsChanged -= RefreshDiamonds;
         GameManager.Instance.OnBranchChanged   -= RefreshAll;
     }

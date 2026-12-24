@@ -1,93 +1,115 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
+// Збереження одним JSON у PlayerPrefs. Гілки й бізнеси шукаються за ключем,
+// а не за індексом, тож нові гілки можна додавати, не ламаючи старі збереження.
 public static class SaveSystem
 {
-    private const string KEY_MONEY    = "personalMoney";
-    private const string KEY_DIAMONDS = "diamonds";
-    private const string KEY_FORBES   = "forbesRank";
+    private const string KEY_SAVE = "save_v1";
+
+    [Serializable]
+    private class SaveData
+    {
+        public long savedAtUnix;
+        public double personalMoney;
+        public int diamonds;
+        public int forbesRank;
+        public List<BranchSave> branches = new List<BranchSave>();
+    }
+
+    [Serializable]
+    private class BranchSave
+    {
+        public string key;
+        public double money;
+        public bool unlocked;
+        public List<BusinessSave> businesses = new List<BusinessSave>();
+    }
+
+    [Serializable]
+    private class BusinessSave
+    {
+        public string key;
+        public bool unlocked;
+        public int level;
+        public double cash;
+        public bool manager;
+    }
 
     public static void Save()
     {
         var gm = GameManager.Instance;
         if (gm == null) return;
 
-        PlayerPrefs.SetString(KEY_MONEY,    gm.personalMoney.ToString("R"));
-        PlayerPrefs.SetInt   (KEY_DIAMONDS, gm.diamonds);
-        PlayerPrefs.SetInt   (KEY_FORBES,   gm.forbesRank);
-
-        if (gm.branches == null) { PlayerPrefs.Save(); return; }
-
-        for (int i = 0; i < gm.branches.Length; i++)
+        var save = new SaveData
         {
-            var branch = gm.branches[i];
-            if (branch == null) continue;
+            savedAtUnix   = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+            personalMoney = gm.personalMoney,
+            diamonds      = gm.diamonds,
+            forbesRank    = gm.forbesRank
+        };
 
-            PlayerPrefs.SetString($"branch_{i}_money",    branch.branchMoney.ToString("R"));
-            PlayerPrefs.SetInt   ($"branch_{i}_unlocked", branch.isUnlocked ? 1 : 0);
-
-            var businesses = branch.GetComponentsInChildren<Business>(true);
-            for (int j = 0; j < businesses.Length; j++)
+        foreach (var branch in gm.branches)
+        {
+            if (branch == null || branch.data == null) continue;
+            var branchSave = new BranchSave
             {
-                string prefix = $"b_{i}_{j}";
-                var b = businesses[j];
-                PlayerPrefs.SetInt   ($"{prefix}_unlocked",    b.isUnlocked    ? 1 : 0);
-                PlayerPrefs.SetInt   ($"{prefix}_level",       b.level);
-                PlayerPrefs.SetString($"{prefix}_cash",        b.cashRegister.ToString("R"));
-                PlayerPrefs.SetInt   ($"{prefix}_manager",     b.hasManager    ? 1 : 0);
-                PlayerPrefs.SetInt   ($"{prefix}_collection",  b.hasCollection ? 1 : 0);
-            }
+                key = branch.data.branchNameKey,
+                money = branch.branchMoney,
+                unlocked = branch.isUnlocked
+            };
+            foreach (var b in branch.Businesses)
+                branchSave.businesses.Add(new BusinessSave
+                {
+                    key = b.data.businessName,
+                    unlocked = b.isUnlocked,
+                    level = b.level,
+                    cash = b.cashRegister,
+                    manager = b.hasManager
+                });
+            save.branches.Add(branchSave);
         }
 
+        PlayerPrefs.SetString(KEY_SAVE, JsonUtility.ToJson(save));
         PlayerPrefs.Save();
-        Debug.Log("[SaveSystem] Збережено");
     }
 
-    public static void Load()
+    // Повертає, скільки секунд минуло від збереження (0, якщо збереження немає)
+    public static double Load()
     {
         var gm = GameManager.Instance;
-        if (gm == null) return;
+        if (gm == null || !PlayerPrefs.HasKey(KEY_SAVE)) return 0;
 
-        gm.personalMoney = ParseDouble(PlayerPrefs.GetString(KEY_MONEY, "0"));
-        gm.diamonds      = PlayerPrefs.GetInt(KEY_DIAMONDS, 0);
-        gm.forbesRank    = PlayerPrefs.GetInt(KEY_FORBES,   999);
+        var save = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(KEY_SAVE));
+        if (save == null) return 0;
 
-        if (gm.branches == null) return;
+        gm.personalMoney = save.personalMoney;
+        gm.diamonds      = save.diamonds;
+        gm.forbesRank    = save.forbesRank;
 
-        for (int i = 0; i < gm.branches.Length; i++)
+        foreach (var branch in gm.branches)
         {
-            var branch = gm.branches[i];
-            if (branch == null) continue;
+            if (branch == null || branch.data == null) continue;
+            var branchSave = save.branches.Find(s => s.key == branch.data.branchNameKey);
+            if (branchSave == null) continue;
 
-            branch.branchMoney = ParseDouble(PlayerPrefs.GetString($"branch_{i}_money", "0"));
-            branch.isUnlocked  = PlayerPrefs.GetInt($"branch_{i}_unlocked", 0) == 1;
-
-            var businesses = branch.GetComponentsInChildren<Business>(true);
-            for (int j = 0; j < businesses.Length; j++)
+            branch.branchMoney = branchSave.money;
+            branch.isUnlocked  = branchSave.unlocked;
+            foreach (var b in branch.Businesses)
             {
-                string prefix = $"b_{i}_{j}";
-                var b = businesses[j];
-                b.isUnlocked    = PlayerPrefs.GetInt   ($"{prefix}_unlocked",   0) == 1;
-                b.level         = PlayerPrefs.GetInt   ($"{prefix}_level",      1);
-                b.cashRegister  = ParseDouble(PlayerPrefs.GetString($"{prefix}_cash", "0"));
-                b.hasManager    = PlayerPrefs.GetInt   ($"{prefix}_manager",    0) == 1;
-                b.hasCollection = PlayerPrefs.GetInt   ($"{prefix}_collection", 0) == 1;
+                var businessSave = branchSave.businesses.Find(s => s.key == b.data.businessName);
+                if (businessSave == null) continue;
+                b.isUnlocked   = businessSave.unlocked;
+                b.level        = Math.Max(1, businessSave.level);
+                b.cashRegister = businessSave.cash;
+                b.hasManager   = businessSave.manager;
             }
         }
 
-        Debug.Log($"[SaveSystem] Завантажено");
+        // Годинник на пристрої могли перевести назад
+        return Math.Max(0, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - save.savedAtUnix);
     }
 
-    public static void DeleteAll()
-    {
-        PlayerPrefs.DeleteAll();
-        Debug.Log("[SaveSystem] Дані видалені");
-    }
-
-    private static double ParseDouble(string s)
-    {
-        return double.TryParse(s,
-            System.Globalization.NumberStyles.Float,
-            System.Globalization.CultureInfo.InvariantCulture,
-            out double val) ? val : 0;
-    }
+    public static void DeleteAll() => PlayerPrefs.DeleteKey(KEY_SAVE);
 }

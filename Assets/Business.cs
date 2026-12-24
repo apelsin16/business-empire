@@ -4,11 +4,9 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
+// Панель бізнесу: лише показує BusinessState і передає натискання в гілку
 public class Business : MonoBehaviour
 {
-    [Header("Дані")]
-    public BusinessData data;
-
     [Header("UI елементи")]
     public TMP_Text nameText;
     public TMP_Text incomeText;
@@ -16,166 +14,100 @@ public class Business : MonoBehaviour
     public TMP_Text upgradeButtonText;
     public TMP_Text collectButtonText;
     public Image    businessImage;
-    public GameObject lockedOverlay;    // накладка "🔒 Відкрити за X грн"
+    public GameObject lockedOverlay;    // накладка для закритого бізнесу
     public TMP_Text   unlockPriceText;
 
-    // Стан бізнесу (зберігається)
-    [HideInInspector] public bool   isUnlocked    = false;
-    [HideInInspector] public int    level         = 1;
-    [HideInInspector] public double cashRegister  = 0;
-    [HideInInspector] public bool   hasManager    = false;
-    [HideInInspector] public bool   hasCollection = false;
-
     private Branch _branch;
-    private float  _timer = 0f;
-    private float  _managerTimer = 0f;
-    private const float MANAGER_COLLECT_INTERVAL = 60f; // менеджер збирає раз на хвилину
+    private BusinessState _state;
+    private double _shownCash = -1;
+    private Button _upgradeButton;
+    private Button _unlockButton;
 
-    void Awake()
+    public void Bind(Branch branch, BusinessState state)
     {
-        _branch = GetComponentInParent<Branch>();
+        _branch = branch;
+        _state  = state;
+        if (upgradeButtonText != null) _upgradeButton = upgradeButtonText.GetComponentInParent<Button>(true);
+        if (lockedOverlay != null)     _unlockButton  = lockedOverlay.GetComponentInChildren<Button>(true);
+        UpdateUI();
     }
 
     void Start()
     {
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-        UpdateUI();
+        if (GameManager.Instance != null) GameManager.Instance.OnMoneyChanged += UpdateUI;
     }
 
     void OnDestroy()
     {
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+        if (GameManager.Instance != null) GameManager.Instance.OnMoneyChanged -= UpdateUI;
     }
 
     void OnLocaleChanged(Locale locale) => UpdateUI();
 
     void Update()
     {
-        if (!isUnlocked || data == null) return;
-
-        // Генерація доходу в касу
-        if (cashRegister < data.cashRegisterMax)
-        {
-            _timer += Time.deltaTime;
-            if (_timer >= data.cycleTime)
-            {
-                _timer = 0f;
-                double income = data.baseIncome * level;
-                cashRegister = System.Math.Min(cashRegister + income, data.cashRegisterMax);
-                UpdateCashRegisterUI();
-            }
-        }
-
-        // Менеджер — автоматично збирає касу в гілку
-        if (hasManager && cashRegister > 0)
-        {
-            _managerTimer += Time.deltaTime;
-            if (_managerTimer >= MANAGER_COLLECT_INTERVAL)
-            {
-                _managerTimer = 0f;
-                CollectTooBranch();
-            }
-        }
+        // Каса росте без подій про гроші, тому стежимо за нею тут
+        if (_state != null && _state.cashRegister != _shownCash) UpdateCashRegisterUI();
     }
 
-    // Гравець вручну натискає "Зібрати"
-    public void ManualCollect()
-    {
-        if (!isUnlocked || cashRegister <= 0) return;
-        CollectTooBranch();
-    }
+    // ---- Кнопки (підключені в prefab) ----
 
-    // Активувати інкасацію (разовий виклик, коштує %)
-    public void CallCollection()
-    {
-        if (!isUnlocked || cashRegister <= 0) return;
-        double fee     = cashRegister * data.collectionCostPercent;
-        double received = cashRegister - fee;
-        cashRegister = 0;
-        if (_branch != null) _branch.AddMoney(received);
-        else GameManager.Instance.AddMoney(received);
-        UpdateCashRegisterUI();
-    }
+    public void ManualCollect() { if (_state != null) _branch.Collect(_state); }
+    public void Unlock()        { if (_state != null) _branch.Unlock(_state); }
+    public void Upgrade()       { if (_state != null) _branch.Upgrade(_state); }
 
-    // Найняти менеджера
-    public void HireManager()
-    {
-        if (hasManager) return;
-        double cost = data.managerHireCost * level;
-        bool paid = (_branch != null)
-            ? _branch.SpendMoney(cost)
-            : GameManager.Instance.SpendMoney(cost);
-        if (paid) { hasManager = true; UpdateUI(); }
-    }
-
-    // Відкрити бізнес
-    public void Unlock()
-    {
-        if (isUnlocked) return;
-        bool paid = (_branch != null)
-            ? _branch.SpendMoney(data.unlockCost)
-            : GameManager.Instance.SpendMoney(data.unlockCost);
-        if (paid) { isUnlocked = true; UpdateUI(); }
-    }
-
-    // Апгрейд
-    public void Upgrade()
-    {
-        if (!isUnlocked) return;
-        double cost = data.upgradeCost * level;
-        bool success = (_branch != null)
-            ? _branch.SpendMoney(cost)
-            : GameManager.Instance.SpendMoney(cost);
-        if (success) { level++; UpdateUI(); }
-    }
-
-    // ---- Приватні методи ----
-
-    void CollectTooBranch()
-    {
-        double amount = cashRegister;
-        cashRegister = 0;
-        if (_branch != null) _branch.AddMoney(amount);
-        else GameManager.Instance.AddMoney(amount);
-        UpdateCashRegisterUI();
-    }
+    // ---- Відображення ----
 
     void UpdateCashRegisterUI()
     {
+        _shownCash = _state.cashRegister;
         if (cashRegisterText != null)
-            cashRegisterText.text = $"{HeaderUI.FormatMoney(cashRegister)} / {HeaderUI.FormatMoney(data.cashRegisterMax)}";
+            cashRegisterText.text = $"{HeaderUI.FormatMoney(_state.cashRegister)} / {Loc.Money(_state.data.cashRegisterMax)}";
     }
 
     void UpdateUI()
     {
-        // Замкнений стан
-        if (lockedOverlay != null)
-            lockedOverlay.SetActive(!isUnlocked);
-        if (unlockPriceText != null && !isUnlocked)
-            unlockPriceText.text = $"🔒 {HeaderUI.FormatMoney(data.unlockCost)} грн";
+        if (_state == null) return;
+        var data = _state.data;
 
-        if (!isUnlocked) return;
+        if (nameText != null) nameText.text = Loc.T(data.businessName);
 
-        double income = data.baseIncome * level;
-        double cost   = data.upgradeCost * level;
+        if (lockedOverlay != null) lockedOverlay.SetActive(!_state.isUnlocked);
+        if (!_state.isUnlocked) UpdateLockedUI();
 
-        string incomeLabel  = LocalizationSettings.StringDatabase.GetLocalizedString("GameStrings", "income");
-        string upgradeLabel = LocalizationSettings.StringDatabase.GetLocalizedString("GameStrings", "upgrade");
-        string collectLabel = LocalizationSettings.StringDatabase.GetLocalizedString("GameStrings", "collect");
-
-        if (nameText != null)          nameText.text          = data.businessName;
-        if (incomeText != null)        incomeText.text        = $"{incomeLabel}: {HeaderUI.FormatMoney(income)} грн";
-        if (upgradeButtonText != null) upgradeButtonText.text = $"{upgradeLabel} ({HeaderUI.FormatMoney(cost)} грн)";
-        if (collectButtonText != null) collectButtonText.text = hasManager ? "👔 Менеджер" : collectLabel;
+        if (incomeText != null)
+            incomeText.text = $"{Loc.T("level")} {_state.level}   +{Loc.Money(_state.IncomePerCycle)}";
+        if (upgradeButtonText != null)
+            upgradeButtonText.text = $"{Loc.T("upgrade")} ({Loc.Money(_state.UpgradeCost)})";
+        if (_upgradeButton != null)
+            _upgradeButton.interactable = _branch.branchMoney >= _state.UpgradeCost;
+        if (collectButtonText != null)
+            collectButtonText.text = Loc.T(_state.hasManager ? "manager" : "collect");
 
         UpdateCashRegisterUI();
 
         // Зображення за рівнем
         if (businessImage != null && data.levelSprites != null && data.levelSprites.Length > 0)
         {
-            int idx = Mathf.Min(level / 5, data.levelSprites.Length - 1);
-            if (data.levelSprites[idx] != null)
-                businessImage.sprite = data.levelSprites[idx];
+            int index = Mathf.Min(_state.level / 5, data.levelSprites.Length - 1);
+            if (data.levelSprites[index] != null)
+                businessImage.sprite = data.levelSprites[index];
+        }
+    }
+
+    void UpdateLockedUI()
+    {
+        var blocking = _branch.GetBlockingBusiness(_state);
+        if (unlockPriceText != null)
+            unlockPriceText.text = blocking != null
+                ? Loc.T("unlock_requirement", Loc.T(blocking.data.businessName), BusinessState.LEVEL_TO_UNLOCK_NEXT)
+                : Loc.Money(_state.data.unlockCost);
+        if (_unlockButton != null)
+        {
+            _unlockButton.gameObject.SetActive(blocking == null);
+            _unlockButton.interactable = _branch.branchMoney >= _state.data.unlockCost;
         }
     }
 }
