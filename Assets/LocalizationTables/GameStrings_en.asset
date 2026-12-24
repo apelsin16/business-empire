@@ -1690,6 +1690,10 @@ MonoBehaviour:
     m_Localized: logo_en
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001675264
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

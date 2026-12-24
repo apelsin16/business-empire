@@ -7,7 +7,24 @@ public class MainUI : MonoBehaviour
     // Тло шапки, меню й екрана виходить за безпечну зону, під виріз камери й заокруглені кути
     public const float BLEED = 600f;
 
+    private const int BUSINESS_SCREEN = 0;
+    private const int PROFILE_SCREEN  = 4;
+
     void Start()
+    {
+        Build(BUSINESS_SCREEN);
+        LaunchScreenUI.Create(transform);
+    }
+
+    // Після зміни мови: тексти ставляться один раз, тож будуємо все заново.
+    // Мову міняють у профілі, туди й повертаємося
+    public void Rebuild()
+    {
+        UIFactory.Clear(transform);
+        Build(PROFILE_SCREEN);
+    }
+
+    void Build(int screen)
     {
         var background = UIFactory.Create("Background", transform, typeof(Image));
         UIFactory.Stretch(background);
@@ -15,12 +32,11 @@ public class MainUI : MonoBehaviour
         background.offsetMax = new Vector2(BLEED, BLEED);
         background.GetComponent<Image>().color = Theme.Sky;
 
-        if (GameManager.Instance.OpenBranchCount > 0) BuildGame();
-        else StartScreenUI.Create(transform, BuildGame);
-        LaunchScreenUI.Create(transform);
+        if (GameManager.Instance.OpenBranchCount > 0) BuildGame(screen);
+        else StartScreenUI.Create(transform, () => BuildGame(BUSINESS_SCREEN));
     }
 
-    void BuildGame()
+    void BuildGame(int screen)
     {
         var header = UIFactory.Create("Header", transform);
         UIFactory.Top(header, 0, HeaderUI.HEIGHT);
@@ -37,7 +53,7 @@ public class MainUI : MonoBehaviour
 
         var nav = UIFactory.Create("BottomNavigation", transform);
         UIFactory.Bottom(nav, 0, BottomNavUI.HEIGHT);
-        nav.gameObject.AddComponent<BottomNavUI>().Init(screens);
+        nav.gameObject.AddComponent<BottomNavUI>().Init(screens, screen);
     }
 
     GameObject Screen<T>() where T : Component

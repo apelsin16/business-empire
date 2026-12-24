@@ -42,8 +42,8 @@ public static class Theme
     // Усі літери, які є в грі, щоб атлас заповнювався один раз на старті
     private const string LETTERS =
         "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя" +
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" +
-        "0123456789 .,:;!?+-/%#()«»–—’'\"₴№";
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüßé" +
+        "0123456789 .,:;!?+-/%#()«»„“–—’'\"₴№";
 
     private static TMP_FontAsset _regular;
     private static TMP_FontAsset _bold;

@@ -128,6 +128,7 @@ public class BranchUI : MonoBehaviour
         UIFactory.Stretch(_allLabel.rectTransform);
         _allLabel.alignment = TextAlignmentOptions.Center;
         _allLabel.text = Loc.T("all_branches").Replace(' ', '\n'); // вузька вкладка, два рядки
+        UIFactory.ShrinkToFit(_allLabel, 22);
     }
 
     void ShowBranch(int index)

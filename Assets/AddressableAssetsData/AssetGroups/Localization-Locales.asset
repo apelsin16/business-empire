@@ -23,6 +23,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb38b124c86974f98f8b644f6c1168d0
+    m_Address: German (de)
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f330fd4b414faa6498450ed7883f61b7
     m_Address: Ukrainian (uk)
     m_ReadOnly: 1

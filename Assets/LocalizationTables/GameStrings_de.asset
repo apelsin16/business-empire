@@ -1,0 +1,1699 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GameStrings_de
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: aaf73ee31fa344745b7e8e2003808813, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 731347148800
+    m_Localized: "Kontostand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5159873667072
+    m_Localized: "Kassieren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5414862184448
+    m_Localized: "Ausbauen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5950780989440
+    m_Localized: "Einnahmen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6283557068800
+    m_Localized: "Stufe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6471524802560
+    m_Localized: "Er\u00F6ffnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6912434233344
+    m_Localized: "Gastronomie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7231134228480
+    m_Localized: "IT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7561230147584
+    m_Localized: "Logistik"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000000000
+    m_Localized: "UAH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000004096
+    m_Localized: "Einstellen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000008192
+    m_Localized: "Manager"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000012288
+    m_Localized: "Arbeitet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000016384
+    m_Localized: "\u00D6ffnet, sobald {0} Stufe {1} erreicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000020480
+    m_Localized: "\u00DCberweisen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000024576
+    m_Localized: "Von"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000028672
+    m_Localized: "An"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000032768
+    m_Localized: "Betrag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000036864
+    m_Localized: "Steuer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000040960
+    m_Localized: "Kommt an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000045056
+    m_Localized: "W\u00E4hrend du weg warst ({0} Std. {1} Min.), haben deine Manager {2} verdient"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000049152
+    m_Localized: "Handel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000053248
+    m_Localized: "Beauty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000057344
+    m_Localized: "Autos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000061440
+    m_Localized: "Agrar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000065536
+    m_Localized: "Schawarma-Kiosk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000069632
+    m_Localized: "Caf\u00E9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000073728
+    m_Localized: "Restaurant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000077824
+    m_Localized: "Restaurantkette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000081920
+    m_Localized: "Freelancing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000086016
+    m_Localized: "IT-Start-up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000090112
+    m_Localized: "IT-Firma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000094208
+    m_Localized: "IT-Konzern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000098304
+    m_Localized: "Lieferwagen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000102400
+    m_Localized: "Lkw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000106496
+    m_Localized: "Logistikfirma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000110592
+    m_Localized: "Logistikkonzern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000114688
+    m_Localized: "Marktstand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000118784
+    m_Localized: "Laden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000122880
+    m_Localized: "Supermarkt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000126976
+    m_Localized: "Supermarktkette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000131072
+    m_Localized: "Friseursalon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000135168
+    m_Localized: "Spa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000139264
+    m_Localized: "Spa-Hotel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000143360
+    m_Localized: "Spa-Hotelkette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000147456
+    m_Localized: "Reifenservice"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000151552
+    m_Localized: "Autowerkstatt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000155648
+    m_Localized: "Autohaus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000159744
+    m_Localized: "Autofabrik"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000163840
+    m_Localized: "Gem\u00FCsegarten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000167936
+    m_Localized: "Bauernhof"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000172032
+    m_Localized: "Agrarholding"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000176128
+    m_Localized: "Agrarimperium"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000180224
+    m_Localized: "Verdiene +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000184320
+    m_Localized: "Gesamt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000188416
+    m_Localized: "Diamanten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000192512
+    m_Localized: "aktiv"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000196608
+    m_Localized: "+{0}% Einnahmen: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000200704
+    m_Localized: "-{0}% Ausbaukosten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000204800
+    m_Localized: "-{0}% Steuer auf \u00DCberweisungen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000208896
+    m_Localized: "-{0}% Bu\u00DFgelder bei Kontrollen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000212992
+    m_Localized: "Hygienekontrolle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000217088
+    m_Localized: "{0}: Die Pr\u00FCfer haben Verst\u00F6\u00DFe gefunden. Eine Reinigungsfirma h\u00E4tte das verhindert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000221184
+    m_Localized: "Nicht zahlen: {0} Std. geschlossen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000225280
+    m_Localized: "Brandschutzkontrolle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000229376
+    m_Localized: "{0}: Keine Feuerl\u00F6scher gefunden! Du kannst sie im Profil kaufen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000233472
+    m_Localized: "Nicht zahlen: {0} Std. geschlossen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000237568
+    m_Localized: "Finanzamt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000241664
+    m_Localized: "{0}: Das Finanzamt will die Kasse sperren. Ein Buchhalter h\u00E4tte das geregelt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000245760
+    m_Localized: "Nicht zahlen: Kasse {0} Std. gesperrt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000249856
+    m_Localized: "Schlechtes Wetter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000253952
+    m_Localized: "{0}: Starker Regen hat die Kunden vertrieben. 2 Stunden lang 30% weniger Einnahmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000258048
+    m_Localized: "TV-Bericht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000262144
+    m_Localized: "{0}: Du warst im Fernsehen! Eine Stunde lang dreifache Einnahmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000266240
+    m_Localized: "Blogger-Test"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000270336
+    m_Localized: "{0}: Ein Blogger ist begeistert! Einen Tag lang 50% mehr Einnahmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000274432
+    m_Localized: "Bester Betrieb im Viertel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000278528
+    m_Localized: "{0}: Du hast eine Auszeichnung gewonnen! F\u00FCr immer 5% mehr Einnahmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000282624
+    m_Localized: "G\u00FCnstiger Lieferant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000286720
+    m_Localized: "Du hast einen g\u00FCnstigen Lieferanten gefunden. Eine Woche lang ist jeder Ausbau 20% billiger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000290816
+    m_Localized: "Bu\u00DFgeld zahlen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000294912
+    m_Localized: "Alles klar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000299008
+    m_Localized: "{0} ({1}): Der Schutz hat gewirkt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000303104
+    m_Localized: "Bu\u00DFgeld bezahlt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000307200
+    m_Localized: "Zahlung verweigert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000311296
+    m_Localized: "Schutz hat gewirkt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000315392
+    m_Localized: "eingetreten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000319488
+    m_Localized: "Schutz vor Kontrollen und Wetter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000323584
+    m_Localized: "Es zahlt {0}: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000327680
+    m_Localized: "Reinigungsfirma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000331776
+    m_Localized: "Gegen Hygienekontrollen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000335872
+    m_Localized: "Buchhalter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000339968
+    m_Localized: "Gegen das Finanzamt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000344064
+    m_Localized: "Feuerl\u00F6scher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000348160
+    m_Localized: "Gegen Brandschutzkontrollen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000352256
+    m_Localized: "Kioskzelt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000356352
+    m_Localized: "Gegen schlechtes Wetter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000360448
+    m_Localized: "Aktiv"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000364544
+    m_Localized: "Aktiv noch\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000368640
+    m_Localized: "Gerade aktiv"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000372736
+    m_Localized: "Ereignisse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000376832
+    m_Localized: "Noch nichts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000380928
+    m_Localized: "f\u00FCr immer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000385024
+    m_Localized: "f\u00FCr {0} Tage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000389120
+    m_Localized: "{0} T. {1} Std."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000393216
+    m_Localized: "{0} Std. {1} Min."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000397312
+    m_Localized: "Geschlossen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000401408
+    m_Localized: "Kasse gesperrt: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000405504
+    m_Localized: "Kasse der Branche {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000409600
+    m_Localized: "Branchen helfen einander"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000413696
+    m_Localized: "+{0} alle {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000417792
+    m_Localized: "Kasse ist voll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000421888
+    m_Localized: "Die Forbes-Rangliste kommt in einer sp\u00E4teren Version"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000425984
+    m_Localized: "Betriebe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000430080
+    m_Localized: "Manager"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000434176
+    m_Localized: "Finanzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000438272
+    m_Localized: "Forbes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000442368
+    m_Localized: "Profil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000446464
+    m_Localized: "Branche {0} ist noch nicht er\u00F6ffnet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000450560
+    m_Localized: "Dein erster Betrieb dort: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000454656
+    m_Localized: "Er\u00F6ffnen f\u00FCr {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000458752
+    m_Localized: "Er\u00F6ffne eine weitere Branche, um Geld zu \u00FCberweisen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000462848
+    m_Localized: "Ein Manager bringt das Geld jede Minute aus der Kasse auf das Konto der Branche, auch wenn das Spiel geschlossen ist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000466944
+    m_Localized: "Leert die Kasse f\u00FCr dich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000471040
+    m_Localized: "Du leerst die Kasse selbst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000475136
+    m_Localized: "Konten der Branchen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000479232
+    m_Localized: "\u00DCberweisung zwischen Branchen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000483328
+    m_Localized: "Kraftstoff"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000487424
+    m_Localized: "Hotels"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000491520
+    m_Localized: "Produktion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000495616
+    m_Localized: "Tankstelle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000499712
+    m_Localized: "Tankstellenkette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000503808
+    m_Localized: "\u00D6lraffinerie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000507904
+    m_Localized: "\u00D6lf\u00F6rderfirma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000512000
+    m_Localized: "Ferienwohnung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000516096
+    m_Localized: "Minihotel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000520192
+    m_Localized: "4-Sterne-Hotel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000524288
+    m_Localized: "Hotelkette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000528384
+    m_Localized: "Werkstatt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000532480
+    m_Localized: "Werkhalle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000536576
+    m_Localized: "Fabrik"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000540672
+    m_Localized: "Holding"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000544768
+    m_Localized: "Omas Erbe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000548864
+    m_Localized: "Deine Oma hat dir {0} hinterlassen. Du hast beschlossen, das Geld nicht auszugeben, sondern in einen eigenen Betrieb zu stecken."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000552960
+    m_Localized: "Welche Branche liegt dir am meisten?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000557056
+    m_Localized: "{0}, zahlt alle {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000561152
+    m_Localized: "W\u00E4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000565248
+    m_Localized: "Oben ist der Einstieg am leichtesten, unten am schwersten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000569344
+    m_Localized: "Medizin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000573440
+    m_Localized: "Unterhaltung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000577536
+    m_Localized: "Apotheke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000581632
+    m_Localized: "Zahnarztpraxis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000585728
+    m_Localized: "\u00C4rztezentrum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000589824
+    m_Localized: "Klinikkette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000593920
+    m_Localized: "Escape-Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000598016
+    m_Localized: "Kino"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000602112
+    m_Localized: "Konzerthalle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000606208
+    m_Localized: "Freizeitpark"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000610304
+    m_Localized: "Alle Branchen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000614400
+    m_Localized: "Zeigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000618496
+    m_Localized: "Verbesserungen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000622592
+    m_Localized: "Ab Stufe {0}: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000626688
+    m_Localized: "Alle Verbesserungen erreicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000630784
+    m_Localized: "Schlie\u00DFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000634880
+    m_Localized: "Neuer Grill: Wir sind schneller und verkaufen mehr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000638976
+    m_Localized: "Zweiter Verk\u00E4ufer: Bedienung doppelt so schnell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000643072
+    m_Localized: "Hausso\u00DFe: Die Kunden kommen \u00F6fter wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000647168
+    m_Localized: "Neues Schild: mehr Laufkundschaft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000651264
+    m_Localized: "Neue Kaffeemaschine: besserer Kaffee, mehr Umsatz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000655360
+    m_Localized: "Sommerterrasse: 30% mehr Pl\u00E4tze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000659456
+    m_Localized: "Teamtag: besserer Service, weniger Fehler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000663552
+    m_Localized: "Men\u00FC vom Chefkoch: feine Gerichte, neue G\u00E4ste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000667648
+    m_Localized: "Renovierter Saal: mehr Tische, modernes Ambiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000671744
+    m_Localized: "Separees: Firmen buchen bei uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000675840
+    m_Localized: "Eigene Bar: Extra-Einnahmen durch Getr\u00E4nke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000679936
+    m_Localized: "Qualit\u00E4tsstern: Presse, eine Woche im Voraus voll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000684032
+    m_Localized: "Zweites Restaurant: Wir sind jetzt in zwei Vierteln"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000688128
+    m_Localized: "Zentralk\u00FCche: Lebensmittel kosten uns weniger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000692224
+    m_Localized: "Franchise: Partner zahlen Lizenzgeb\u00FChren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000696320
+    m_Localized: "Nationale Marke: TV-Werbung, im ganzen Land bekannt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000700416
+    m_Localized: "Frisches Obst: Kunden schauen jeden Tag vorbei"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000704512
+    m_Localized: "K\u00FChlschrank: Wir verkaufen kalte Getr\u00E4nke und Eis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000708608
+    m_Localized: "Kartenzahlung: Niemand geht mit leeren H\u00E4nden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000712704
+    m_Localized: "Lichterketten: ge\u00F6ffnet bis sp\u00E4t am Abend"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000716800
+    m_Localized: "Neue Regale: doppelt so viele Waren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000720896
+    m_Localized: "Frisches Geb\u00E4ck: Der Duft lockt die Leute an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000724992
+    m_Localized: "Kundenkarte: Die Nachbarn kaufen nur noch hier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000729088
+    m_Localized: "Lieferung nach Hause: Bestellungen aus dem Viertel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000733184
+    m_Localized: "Selbstbedienungskassen: keine Schlangen mehr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000737280
+    m_Localized: "Eigene B\u00E4ckerei: jede Stunde warmes Brot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000741376
+    m_Localized: "Gro\u00DFer Parkplatz: Familien machen hier Gro\u00DFeinkauf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000745472
+    m_Localized: "Rund um die Uhr offen: auch Nachtkunden kommen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000749568
+    m_Localized: "Zentrallager: Die Regale sind nie leer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000753664
+    m_Localized: "Eigenmarke: g\u00FCnstiger f\u00FCr Kunden, besser f\u00FCr uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000757760
+    m_Localized: "Handy-App: Rabatte direkt auf dem Smartphone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000761856
+    m_Localized: "Ein Markt in jeder Stadt: Das ganze Land kennt uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000765952
+    m_Localized: "Kaffee zum Mitnehmen: Fahrer halten \u00F6fter an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000770048
+    m_Localized: "Neue Zapfs\u00E4ulen: mehrere Autos gleichzeitig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000774144
+    m_Localized: "Reifendruck pr\u00FCfen: Daf\u00FCr kommt man gern wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000778240
+    m_Localized: "Preistafel: schon von Weitem zu sehen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000782336
+    m_Localized: "Tankkarten: Firmen tanken hier ihre ganze Flotte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000786432
+    m_Localized: "Eigener Tankwagen: Der Sprit kommt p\u00FCnktlich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000790528
+    m_Localized: "Lades\u00E4ulen: neue Kunden an der Autobahn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000794624
+    m_Localized: "Caf\u00E9 an jeder Tankstelle: nicht nur Sprit z\u00E4hlt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000798720
+    m_Localized: "Neue Anlage: mehr Benzin aus demselben \u00D6l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000802816
+    m_Localized: "Qualit\u00E4tslabor: Kraftstoff nach EU-Norm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000806912
+    m_Localized: "Zus\u00E4tzliche Tanks: Vorrat f\u00FCr knappe Zeiten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000811008
+    m_Localized: "Resteverwertung: Wir verkaufen sogar die Abf\u00E4lle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000815104
+    m_Localized: "Geologische Erkundung: Wir wissen, wo wir bohren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000819200
+    m_Localized: "Neues Bohrloch: Die F\u00F6rderung steigt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000823296
+    m_Localized: "Eigene Pipeline: keine Tanklaster mehr n\u00F6tig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000827392
+    m_Localized: "Exportvertr\u00E4ge: Wir verkaufen ins Ausland"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000831488
+    m_Localized: "Neue Wuchtmaschine: R\u00E4der sind schneller fertig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000835584
+    m_Localized: "Reifenlager: Kunden kommen jede Saison wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000839680
+    m_Localized: "Online-Termine: keine Schlange vor dem ersten Schnee"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000843776
+    m_Localized: "Mobiles Team: Reifenwechsel direkt am Stra\u00DFenrand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000847872
+    m_Localized: "Zweite Hebeb\u00FChne: zwei Autos gleichzeitig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000851968
+    m_Localized: "Computerdiagnose: Fehler in Minuten gefunden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000856064
+    m_Localized: "Teilelager: Reparatur ohne Wartezeit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000860160
+    m_Localized: "Garantie: Auch teure Autos vertraut man uns an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000864256
+    m_Localized: "Probefahrt: Wer einmal f\u00E4hrt, will nicht aussteigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000868352
+    m_Localized: "Autokredit: Mehr Leute k\u00F6nnen sich ein Auto leisten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000872448
+    m_Localized: "Alt gegen Neu: Wir nehmen Gebrauchte in Zahlung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000876544
+    m_Localized: "Vertragsh\u00E4ndler: Neue Modelle kommen zuerst zu uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000880640
+    m_Localized: "Montageroboter: Die Autos rollen schneller vom Band"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000884736
+    m_Localized: "Eigene Entwicklung: unser erstes Modell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000888832
+    m_Localized: "F\u00FCnf Sterne im Crashtest: Familien vertrauen uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000892928
+    m_Localized: "Elektroauto: Bestellungen f\u00FCr ein Jahr im Voraus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000897024
+    m_Localized: "Navi: weniger Kilometer, mehr Fahrten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000901120
+    m_Localized: "Packer im Team: doppelt so schnell beladen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000905216
+    m_Localized: "Online-Anzeigen: jeden Tag neue Auftr\u00E4ge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000909312
+    m_Localized: "Stammkunde: Ein M\u00F6belhaus liefert nur mit uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000913408
+    m_Localized: "Plane und Ladebordwand: Wir nehmen jede Fracht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000917504
+    m_Localized: "Zweiter Fahrer: kein Halt \u00FCber Nacht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000921600
+    m_Localized: "K\u00FChlaggregat: Wir liefern frische Lebensmittel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000925696
+    m_Localized: "Fernfahrten: l\u00E4ngere Strecken, gr\u00F6\u00DFere Auftr\u00E4ge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000929792
+    m_Localized: "Leitstelle: Kein Lkw f\u00E4hrt mehr leer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000933888
+    m_Localized: "Eigenes Lager: Wir lagern und sortieren selbst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000937984
+    m_Localized: "Paketverfolgung: Kunden sehen alles auf der Karte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000942080
+    m_Localized: "Firmenvertr\u00E4ge: Arbeit f\u00FCr das ganze n\u00E4chste Jahr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000946176
+    m_Localized: "Sortierzentrum: Tausende Pakete pro Stunde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000950272
+    m_Localized: "Paketstationen: Abholung rund um die Uhr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000954368
+    m_Localized: "Zollterminal: Importe ohne Verz\u00F6gerung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000958464
+    m_Localized: "Internationales Netz: Lieferung in ganz Europa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000962560
+    m_Localized: "Neue R\u00E4tsel: Die Spieler kommen wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000966656
+    m_Localized: "Echter Schauspieler: G\u00E4nsehaut garantiert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000970752
+    m_Localized: "Zweiter Raum: zwei Teams gleichzeitig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000974848
+    m_Localized: "Geburtstage: Wochenenden f\u00FCr einen Monat ausgebucht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000978944
+    m_Localized: "Popcornbar: Wir verdienen schon vor dem Film"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000983040
+    m_Localized: "Bequeme Sessel: Die Zuschauer kommen zu uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000987136
+    m_Localized: "Raumklang: volle S\u00E4le bei Premieren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000991232
+    m_Localized: "Nachtvorstellungen: Der Saal ist bis morgens voll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000995328
+    m_Localized: "Profi-Beleuchtung: eine Show, \u00FCber die man spricht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000999424
+    m_Localized: "Neue Tonanlage: K\u00FCnstler wollen hier auftreten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001003520
+    m_Localized: "Fanzone: doppelt so viele Tickets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001007616
+    m_Localized: "Startournee: Tickets in einer Stunde ausverkauft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001011712
+    m_Localized: "Neues Karussell: der Liebling der Kinder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001015808
+    m_Localized: "Achterbahn: Schlange stehen f\u00FCr den Nervenkitzel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001019904
+    m_Localized: "Familienticket: Alle kommen zusammen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001024000
+    m_Localized: "Abendshow: Die G\u00E4ste bleiben bis zum Schluss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001028096
+    m_Localized: "Neue St\u00FChle: bequem f\u00FCr Kunden, praktisch f\u00FCrs Team"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001032192
+    m_Localized: "Zweiter Friseur: nur noch halb so lange warten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001036288
+    m_Localized: "Bartpflege: neuer Service, neue Kunden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001040384
+    m_Localized: "Online-Termine: keine L\u00FCcken mehr im Kalender"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001044480
+    m_Localized: "Massageraum: Stunden echter Erholung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001048576
+    m_Localized: "Aroma\u00F6le: Kunden nehmen die Stimmung mit heim"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001052672
+    m_Localized: "Whirlpool: unsere beliebteste Anwendung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001056768
+    m_Localized: "Gutscheine: Freunde verschenken uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001060864
+    m_Localized: "Au\u00DFenpool: G\u00E4ste kommen f\u00FCrs Wochenende"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001064960
+    m_Localized: "Thermalbereich: Sauna, Hamam und Salzraum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001069056
+    m_Localized: "Gesunde K\u00FCche: Erholung beginnt beim Fr\u00FChst\u00FCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001073152
+    m_Localized: "Wochenprogramme: Die G\u00E4ste bleiben l\u00E4nger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001077248
+    m_Localized: "Hotel in den Karpaten: Erholung mit Aussicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001081344
+    m_Localized: "Eigene Kosmetik: Pflege f\u00FCr zu Hause"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001085440
+    m_Localized: "Clubkarte: eine f\u00FCr alle Hotels"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001089536
+    m_Localized: "Internationaler Preis: G\u00E4ste aus aller Welt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001093632
+    m_Localized: "Blutdruck messen: Die Leute kommen t\u00E4glich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001097728
+    m_Localized: "In einer Stunde da: auch seltene Medikamente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001101824
+    m_Localized: "Kinderabteilung: alles f\u00FCrs Baby an einem Ort"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001105920
+    m_Localized: "Nachtschalter: Hilfe rund um die Uhr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001110016
+    m_Localized: "Neuer Behandlungsstuhl: Niemand hat mehr Angst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001114112
+    m_Localized: "R\u00F6ntgen vor Ort: Behandlung in einem Termin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001118208
+    m_Localized: "Kinderzahnarzt: Ganze Familien kommen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001122304
+    m_Localized: "Implantate: Schwierige F\u00E4lle kommen zu uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001126400
+    m_Localized: "Eigenes Labor: Ergebnisse am selben Tag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001130496
+    m_Localized: "Ultraschall: genaue Diagnose ohne Warten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001134592
+    m_Localized: "Hausarzt: Patienten bleiben jahrelang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001138688
+    m_Localized: "Tagesklinik: abends wieder zu Hause"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001142784
+    m_Localized: "Gemeinsame Patientenakte: in jeder Klinik verf\u00FCgbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001146880
+    m_Localized: "Rettungsdienst: in wenigen Minuten vor Ort"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001150976
+    m_Localized: "Chirurgiezentrum: gro\u00DFe Operationen nah am Wohnort"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001155072
+    m_Localized: "Telemedizin: \u00FCberall ein Arzt erreichbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001159168
+    m_Localized: "Neues Werkzeug: Die Arbeit geht schneller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001163264
+    m_Localized: "Lehrling: Wir nehmen doppelt so viele Auftr\u00E4ge an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001167360
+    m_Localized: "Werkzeugmaschine: Jedes Teil passt genau"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001171456
+    m_Localized: "Social-Media-Seite: Auftr\u00E4ge aus anderen St\u00E4dten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001175552
+    m_Localized: "F\u00F6rderband: Niemand schleppt mehr Teile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001179648
+    m_Localized: "Zweite Schicht: Die Halle arbeitet auch nachts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001183744
+    m_Localized: "Roboterarm: auf den Millimeter genau"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001187840
+    m_Localized: "Qualit\u00E4tskontrolle: kaum noch Ausschuss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001191936
+    m_Localized: "Neue Linie: ein Produkt mehr im Angebot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001196032
+    m_Localized: "Solaranlage: Die Stromrechnung sinkt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001200128
+    m_Localized: "Ausbildungszentrum: eigene Fachkr\u00E4fte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001204224
+    m_Localized: "Export: Unsere Waren gehen ins Ausland"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001208320
+    m_Localized: "Gemeinsamer Einkauf: billigeres Material f\u00FCr alle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001212416
+    m_Localized: "Forschungszentrum: eigene Patente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001216512
+    m_Localized: "Smarte Produktion: alles auf einem Bildschirm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001220608
+    m_Localized: "Weltmarke: \u201EMade in Ukraine\u201C kennt man \u00FCberall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001224704
+    m_Localized: "Gute Fotos: doppelt so viele Buchungen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001228800
+    m_Localized: "Neue Matratze: Die G\u00E4ste loben den guten Schlaf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001232896
+    m_Localized: "Schnelles Internet: G\u00E4ste kommen zum Arbeiten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001236992
+    m_Localized: "Bewertung 9,8: Man empfiehlt uns zuerst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001241088
+    m_Localized: "Hausgemachtes Fr\u00FChst\u00FCck: G\u00E4ste kommen gern wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001245184
+    m_Localized: "Gem\u00FCtlicher Hof: Abende auf der Terrasse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001249280
+    m_Localized: "Neuer Fl\u00FCgel: mehr Zimmer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001253376
+    m_Localized: "Ausfl\u00FCge: Wir zeigen die Stadt selbst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001257472
+    m_Localized: "Konferenzsaal: Ganze Firmen checken ein"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001261568
+    m_Localized: "Dachrestaurant: eine Aussicht, die ihr Geld wert ist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001265664
+    m_Localized: "Fitnessraum und Pool: G\u00E4ste bleiben l\u00E4nger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001269760
+    m_Localized: "Concierge: jeder Wunsch in Minuten erf\u00FCllt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001273856
+    m_Localized: "Hotel in Lwiw: die erste Stadt der Kette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001277952
+    m_Localized: "Treueprogramm: Jede zehnte Nacht ist gratis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001282048
+    m_Localized: "Zentrale Buchung: alle Hotels in einer App"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001286144
+    m_Localized: "Hotels im Ausland: in den Hauptst\u00E4dten Europas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001290240
+    m_Localized: "Zweiter Monitor: Code und Aufgaben nebeneinander"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001294336
+    m_Localized: "Starkes Portfolio: Kunden melden sich von selbst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001298432
+    m_Localized: "Kunde im Ausland: zahlt in harter W\u00E4hrung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001302528
+    m_Localized: "Partner: Wir nehmen gro\u00DFe Projekte an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001306624
+    m_Localized: "Erste Version: hundert treue Nutzer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001310720
+    m_Localized: "Investor: Geld f\u00FCr ein Jahr Entwicklung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001314816
+    m_Localized: "B\u00FCro statt K\u00FCche: Das Team sitzt endlich zusammen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001318912
+    m_Localized: "Eine Million Downloads: Die Presse berichtet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001323008
+    m_Localized: "Testabteilung: Fehler erreichen keine Kunden mehr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001327104
+    m_Localized: "Eigene Akademie: Wir bilden Entwickler selbst aus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001331200
+    m_Localized: "Lange Vertr\u00E4ge: Arbeit f\u00FCr Jahre im Voraus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001335296
+    m_Localized: "B\u00FCro in Europa: Die Kunden sind gleich nebenan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001339392
+    m_Localized: "Eigenes Rechenzentrum: Die Server schlafen nie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001343488
+    m_Localized: "K\u00FCnstliche Intelligenz: Maschinen machen die Routine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001347584
+    m_Localized: "B\u00F6rsengang: Die Aktien steigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001351680
+    m_Localized: "Produkt f\u00FCr eine Milliarde: jeden Morgen ge\u00F6ffnet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001355776
+    m_Localized: "Gew\u00E4chshaus: Ernte schon im Fr\u00FChling"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001359872
+    m_Localized: "Tropfbew\u00E4sserung: Die Hacke hat Pause"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001363968
+    m_Localized: "Eingemachtes: Omas Rezepte verkaufen sich gut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001368064
+    m_Localized: "Marktstand: jeden Samstag Stammkunden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001372160
+    m_Localized: "Neuer Traktor: ein Feld an einem Tag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001376256
+    m_Localized: "Milchvieh: jeden Morgen frische Milch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001380352
+    m_Localized: "Eigene M\u00FChle: Wir verkaufen Mehl statt Korn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001384448
+    m_Localized: "Bio-Siegel: Die besten Restaurants kaufen bei uns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001388544
+    m_Localized: "Getreidesilo: Wir verkaufen zum besten Preis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001392640
+    m_Localized: "Drohnen \u00FCber den Feldern: jeder Hektar im Blick"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001396736
+    m_Localized: "Moderne M\u00E4hdrescher: Ernte ohne Verluste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001400832
+    m_Localized: "Eigene Verarbeitung: \u00D6l unter eigener Marke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001404928
+    m_Localized: "Hafenterminal: Getreide geht \u00FCbers Meer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001409024
+    m_Localized: "Zuchtzentrum: Sorten, die sonst keiner hat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001413120
+    m_Localized: "Satelliten\u00FCberwachung: Felder aus dem All gesehen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001417216
+    m_Localized: "Nahrung f\u00FCr die Welt: Vertr\u00E4ge auf allen Kontinenten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001421312
+    m_Localized: "Kasse x2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001425408
+    m_Localized: "bestens gelaunt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001429504
+    m_Localized: "etwas gelangweilt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001433600
+    m_Localized: "traurig, -30% Einnahmen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001437696
+    m_Localized: "streikt, -60% Einnahmen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001441792
+    m_Localized: "Manager traurig, -30%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001445888
+    m_Localized: "Manager streikt, -60%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001449984
+    m_Localized: "Du warst lange weg, und ohne dich macht die Arbeit keinen Spa\u00DF. {0} verdient 30% weniger. Ein kleiner Bonus hilft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001454080
+    m_Localized: "Tagelang kein Wort von dir, also streike ich! {0} verdient 60% weniger, bis es einen Bonus gibt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001458176
+    m_Localized: "Weitere Manager warten auf einen Bonus: {0}. Mehr dazu unter \u201EManager\u201C."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001462272
+    m_Localized: "Bonus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001466368
+    m_Localized: "gratis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001470464
+    m_Localized: "Sp\u00E4ter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001474560
+    m_Localized: "Mykhailo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001478656
+    m_Localized: "Oksana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001482752
+    m_Localized: "Ivan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001486848
+    m_Localized: "Solomiia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001490944
+    m_Localized: "Halyna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001495040
+    m_Localized: "Petro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001499136
+    m_Localized: "Liudmyla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001503232
+    m_Localized: "Andrii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001507328
+    m_Localized: "Vasyl"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001511424
+    m_Localized: "Iryna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001515520
+    m_Localized: "Bohdan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001519616
+    m_Localized: "Taras"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001523712
+    m_Localized: "Stepan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001527808
+    m_Localized: "Serhii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001531904
+    m_Localized: "Viktoriia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001536000
+    m_Localized: "Oleksandr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001540096
+    m_Localized: "Yurii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001544192
+    m_Localized: "Mykola"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001548288
+    m_Localized: "Nataliia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001552384
+    m_Localized: "Dmytro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001556480
+    m_Localized: "Nazar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001560576
+    m_Localized: "Mariia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001564672
+    m_Localized: "Zlata"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001568768
+    m_Localized: "Ostap"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001572864
+    m_Localized: "Alina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001576960
+    m_Localized: "Yana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001581056
+    m_Localized: "Myroslava"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001585152
+    m_Localized: "Kateryna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001589248
+    m_Localized: "Olha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001593344
+    m_Localized: "Roman"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001597440
+    m_Localized: "Tetiana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001601536
+    m_Localized: "Pavlo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001605632
+    m_Localized: "Hryhorii"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001609728
+    m_Localized: "Oleh"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001613824
+    m_Localized: "Larysa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001617920
+    m_Localized: "Volodymyr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001622016
+    m_Localized: "Sofiia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001626112
+    m_Localized: "Hanna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001630208
+    m_Localized: "Maksym"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001634304
+    m_Localized: "Anastasiia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001638400
+    m_Localized: "Denys"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001642496
+    m_Localized: "Daryna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001646592
+    m_Localized: "Artem"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001650688
+    m_Localized: "Yuliia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001654784
+    m_Localized: "Paraska"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001658880
+    m_Localized: "Fedir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001662976
+    m_Localized: "Olena"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001667072
+    m_Localized: "Yaroslav"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001671168
+    m_Localized: "logo_de"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001675264
+    m_Localized: "Sprache"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -15,7 +15,7 @@ public class BottomNavUI : MonoBehaviour
     private Image[] _icons;
     private TMP_Text[] _labels;
 
-    public void Init(GameObject[] screens)
+    public void Init(GameObject[] screens, int first)
     {
         _screens = screens;
         _icons   = new Image[Items.Length];
@@ -28,7 +28,7 @@ public class BottomNavUI : MonoBehaviour
         background.GetComponent<Image>().color = Theme.Card;
 
         for (int i = 0; i < Items.Length; i++) BuildItem(i);
-        ShowScreen(0);
+        ShowScreen(first);
     }
 
     void BuildItem(int index)

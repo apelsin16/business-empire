@@ -50,6 +50,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 854f994bf55859f43ab9ad3f0e58e835, type: 2}
   - {fileID: 11400000, guid: 55e31c6c56df8f24b956e747f0e8f9f8, type: 2}
   - {fileID: 11400000, guid: d10121a52b4e1064eb158083f95c841f, type: 2}
+  - {fileID: 11400000, guid: 93638d29d238be029dde71a22c404481, type: 2}
   m_BuildSettings:
     m_CompileScriptsInVirtualMode: 0
     m_CleanupStreamingAssetsAfterBuilds: 1
@@ -94,6 +95,7 @@ MonoBehaviour:
     - Locale
     - Locale-en
     - Locale-uk
+    - Locale-de
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: ff6778a71fa9d66478cf218c132e085d, type: 2}
