@@ -2,8 +2,9 @@
 // його і так підвищує рівень, а тут пояснення, за що гравець заплатив
 public static class Improvements
 {
-    // Рівні, на яких бізнес отримує чергове покращення
-    public static readonly int[] Levels = { 2, 3, 4, 5 };
+    // Рівні, на яких бізнес отримує чергове покращення. У GDD 2–5, але зі спадком
+    // вони минають за хвилину, тому розтягнуто
+    public static readonly int[] Levels = { 2, 5, 10, 20 };
 
     // У GameStrings ключ <бізнес>_up1…4, текст має вигляд "Назва: що це дало"
     public static string Name(BusinessState state, int index) => Parts(state, index)[0];
