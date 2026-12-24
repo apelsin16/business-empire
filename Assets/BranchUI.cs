@@ -65,15 +65,18 @@ public class BranchUI : MonoBehaviour
         // Тап і шапка мають працювати з гілкою, яку видно
         GameManager.Instance.SetCurrentBranch(branch);
 
-        // Підсвічуємо активний таб
-        for (int i = 0; i < tabButtons.Length; i++)
+        RefreshTabs();
+    }
+
+    void RefreshTabs()
+    {
+        for (int i = 0; i < tabButtons.Length && i < branches.Length; i++)
         {
-            if (tabButtons[i] != null)
-            {
-                ColorBlock colors = tabButtons[i].colors;
-                colors.normalColor = (i == index) ? new Color(0.2f, 0.6f, 1f) : Color.white;
-                tabButtons[i].colors = colors;
-            }
+            if (tabButtons[i] == null || branches[i] == null) continue;
+            UIFactory.SetLabel(tabButtons[i], branches[i].GetLocalizedName());
+
+            // Підсвічуємо активний таб. Фон, а не ColorBlock: його перекриває стан "вибрано"
+            tabButtons[i].image.color = i == currentBranchIndex ? new Color(0.45f, 0.75f, 1f) : Color.white;
         }
     }
 }

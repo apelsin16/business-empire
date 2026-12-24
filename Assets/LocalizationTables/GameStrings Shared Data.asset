@@ -227,6 +227,18 @@ MonoBehaviour:
     m_Key: agro_empire
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000180224
+    m_Key: collect_revenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000184320
+    m_Key: total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000188416
+    m_Key: diamonds
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TapController : MonoBehaviour
 {
     [Header("Налаштування")]
     [Tooltip("Множник доходу за натискання (1 = базовий дохід гілки)")]
     public float tapMultiplier = 1f;
+
+    void Start() => UIFactory.SetLabel(GetComponent<Button>(), Loc.T("collect_revenue"));
 
     // Підключається до OnClick кнопки "Зібрати виручку"
     public void CollectRevenue()

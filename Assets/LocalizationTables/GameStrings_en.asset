@@ -230,6 +230,18 @@ MonoBehaviour:
     m_Localized: "Agro empire"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000180224
+    m_Localized: "Collect revenue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000184320
+    m_Localized: "Total"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000188416
+    m_Localized: "Diamonds"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
