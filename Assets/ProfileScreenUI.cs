@@ -30,6 +30,7 @@ public class ProfileScreenUI : MonoBehaviour
     {
         var content = UIFactory.ScrollList(transform);
 
+        LanguageUI.Create(content);
         UIFactory.Title(content, 41).text = Loc.T("protection_title");
         _payer = UIFactory.Text(content, 32);
         foreach (var definition in EventDefinitions.Protections)

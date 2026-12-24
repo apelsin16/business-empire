@@ -61,6 +61,7 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        Language.ApplySaved();
         branches = CreateBranches();
 
         // До Start інших скриптів, щоб UI одразу побачив завантажені дані

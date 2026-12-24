@@ -24,6 +24,7 @@ public class StartScreenUI : MonoBehaviour
 
         var logoCard = UIFactory.Card(content);
         LaunchScreenUI.Logo(logoCard).gameObject.AddComponent<LayoutElement>().preferredHeight = LOGO_HEIGHT;
+        LanguageUI.Create(content);
 
         var story = UIFactory.Card(content);
         UIFactory.Title(story, 50).text = Loc.T("start_title");
