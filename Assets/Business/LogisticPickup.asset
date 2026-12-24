@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: Garden
+  m_Name: LogisticPickup
   m_EditorClassIdentifier: 
-  businessName: "\u0413\u043E\u0440\u043E\u0434"
-  baseIncome: 6
-  upgradeCost: 30
-  cycleTime: 5
+  businessName: logistic_pickup
+  baseIncome: 30
+  upgradeCost: 250
+  cycleTime: 15
+  unlockCost: 0
+  cashRegisterMax: 1500
+  managerHireCost: 10000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

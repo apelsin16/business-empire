@@ -12,9 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
   m_Name: LogisticCompany
   m_EditorClassIdentifier: 
-  businessName: logisticCompany
-  baseIncome: 10
-  upgradeCost: 50
-  cycleTime: 5
+  businessName: logistic_company
+  baseIncome: 15000
+  upgradeCost: 80000
+  cycleTime: 15
+  unlockCost: 500000
+  cashRegisterMax: 600000
+  managerHireCost: 3000000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
   levelSprites: []

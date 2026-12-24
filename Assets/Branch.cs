@@ -5,8 +5,8 @@ public class Branch : MonoBehaviour
 {
     public BranchData data;
 
-    // Окремий рахунок гілки
     public double branchMoney = 0;
+    [HideInInspector] public bool isUnlocked = false;
 
     // Список бізнесів цієї гілки
     private Business[] businesses;
@@ -20,8 +20,7 @@ public class Branch : MonoBehaviour
     public void AddMoney(double amount)
     {
         branchMoney += amount;
-        // Сповіщаємо UI що гроші змінились
-        GameManager.Instance?.OnMoneyChanged?.Invoke();
+        GameManager.Instance?.NotifyMoneyChanged();
     }
 
     // Витратити гроші з рахунку гілки
@@ -30,7 +29,7 @@ public class Branch : MonoBehaviour
         if (branchMoney >= amount)
         {
             branchMoney -= amount;
-            GameManager.Instance?.OnMoneyChanged?.Invoke();
+            GameManager.Instance?.NotifyMoneyChanged();
             return true;
         }
         return false;

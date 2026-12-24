@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: Kiosk
+  m_Name: FoodCafe
   m_EditorClassIdentifier: 
-  businessName: "\u041A\u0456\u043E\u0441\u043A \u0437 \u0448\u0430\u0443\u0440\u043C\u043E\u044E"
-  baseIncome: 10
-  upgradeCost: 50
+  businessName: food_cafe
+  baseIncome: 150
+  upgradeCost: 500
   cycleTime: 5
+  unlockCost: 5000
+  cashRegisterMax: 10000
+  managerHireCost: 50000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

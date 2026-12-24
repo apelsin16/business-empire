@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: Restaurant
+  m_Name: TradeShop
   m_EditorClassIdentifier: 
-  businessName: "\u0420\u0435\u0441\u0442\u043E\u0440\u0430\u043D"
-  baseIncome: 1000
-  upgradeCost: 5000
-  cycleTime: 12
+  businessName: trade_shop
+  baseIncome: 100
+  upgradeCost: 350
+  cycleTime: 3
+  unlockCost: 4000
+  cashRegisterMax: 7000
+  managerHireCost: 35000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

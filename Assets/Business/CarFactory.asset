@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
   m_Name: CarFactory
   m_EditorClassIdentifier: 
-  businessName: "\u0410\u0432\u0442\u043E\u0437\u0430\u0432\u043E\u0434"
+  businessName: car_factory
   baseIncome: 15000
   upgradeCost: 75000
   cycleTime: 20
+  unlockCost: 0
+  cashRegisterMax: 500
+  managerHireCost: 1000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

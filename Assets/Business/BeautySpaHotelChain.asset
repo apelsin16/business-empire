@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: Supermarket
+  m_Name: BeautySpaHotelChain
   m_EditorClassIdentifier: 
-  businessName: "\u0421\u0443\u043F\u0435\u0440\u043C\u0430\u0440\u043A\u0435\u0442"
-  baseIncome: 800
-  upgradeCost: 4000
-  cycleTime: 12
+  businessName: beauty_spa_hotel_chain
+  baseIncome: 200000
+  upgradeCost: 1000000
+  cycleTime: 5
+  unlockCost: 25000000
+  cashRegisterMax: 25000000
+  managerHireCost: 30000000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: Farm
+  m_Name: LogisticTruck
   m_EditorClassIdentifier: 
-  businessName: "\u0424\u0435\u0440\u043C\u0430"
-  baseIncome: 60
-  upgradeCost: 300
-  cycleTime: 8
+  businessName: logistic_truck
+  baseIncome: 450
+  upgradeCost: 3000
+  cycleTime: 15
+  unlockCost: 15000
+  cashRegisterMax: 20000
+  managerHireCost: 100000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

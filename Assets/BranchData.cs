@@ -3,7 +3,14 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewBranch", menuName = "Business Empire/Branch Data")]
 public class BranchData : ScriptableObject
 {
-    public string branchNameKey;      // ключ локалізації (branch_food, branch_it, branch_logistics)
-    public string branchIcon;         // емодзі або назва іконки
-    public BusinessData[] businesses; // бізнеси в гілці по порядку
+    [Header("Ідентифікація")]
+    public string branchNameKey; // ключ локалізації
+    public string branchIcon;
+
+    [Header("Відкриття")]
+    public double unlockCost = 0;          // 0 = стартова гілка
+    public string unlockStoryKey = "";     // ключ локалізації стартової історії
+
+    [Header("Бізнеси (по порядку відкриття)")]
+    public BusinessData[] businesses;
 }
