@@ -14,9 +14,16 @@ public class BusinessState
     public double cashRegister;
     public bool   hasManager;
 
-    // Бонуси синергій, їх виставляє Synergies.Refresh
+    // Бонуси синергій і подій, їх виставляє GameManager.RefreshBonuses
     public double incomeFactor      = 1;
     public double upgradeCostFactor = 1;
+
+    // Наслідки подій: до якого часу (unix), 0 = не діє
+    public long stoppedUntil;
+    public long frozenUntil;
+
+    public bool IsStopped    => stoppedUntil > 0; // не заробляє
+    public bool IsCashFrozen => frozenUntil > 0;  // касу не можна забрати
 
     private double _cycleTimer;
     private double _managerTimer;
@@ -34,9 +41,9 @@ public class BusinessState
     {
         if (!isUnlocked || data.cycleTime <= 0) return 0;
 
-        if (IsCashFull)
+        if (IsCashFull || IsStopped)
         {
-            _cycleTimer = 0; // каса повна — бізнес стоїть
+            _cycleTimer = 0; // бізнес стоїть
         }
         else
         {
@@ -49,7 +56,7 @@ public class BusinessState
             }
         }
 
-        if (!hasManager) return 0;
+        if (!hasManager || IsCashFrozen) return 0;
 
         _managerTimer += dt;
         if (_managerTimer < MANAGER_COLLECT_INTERVAL) return 0;
@@ -63,16 +70,17 @@ public class BusinessState
     {
         if (!isUnlocked || seconds <= 0) return 0;
 
-        if (!hasManager)
+        double perSecond = IsStopped ? 0 : IncomePerSecond;
+        if (!hasManager || IsCashFrozen)
         {
-            AddToCash(IncomePerSecond * seconds);
+            AddToCash(perSecond * seconds);
             return 0;
         }
 
         // Каса обмежує те, скільки можна зібрати за один прихід менеджера.
         // Якщо цикл довший за хвилину, за один прихід буває цілий цикл.
         double interval = Math.Max(MANAGER_COLLECT_INTERVAL, data.cycleTime);
-        double perVisit = Math.Min(IncomePerSecond * interval, data.cashRegisterMax);
+        double perVisit = Math.Min(perSecond * interval, data.cashRegisterMax);
         return TakeCash() + perVisit * (seconds / interval);
     }
 

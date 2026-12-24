@@ -1,0 +1,30 @@
+using UnityEditor;
+using UnityEngine;
+
+// Меню для перевірки: справжні події трапляються раз на кілька днів.
+// Працює лише під час Play, у збірку гри не потрапляє.
+public static class EventsMenu
+{
+    private const string ROOT = "Business Empire/Викликати подію/";
+
+    [MenuItem(ROOT + "Санепідемстанція")]    static void Sanitary() => Trigger("sanitary");
+    [MenuItem(ROOT + "Пожежна перевірка")]   static void Fire()     => Trigger("fire");
+    [MenuItem(ROOT + "Податкова")]           static void Tax()      => Trigger("tax");
+    [MenuItem(ROOT + "Погана погода")]       static void Weather()  => Trigger("weather");
+    [MenuItem(ROOT + "Репортаж на ТБ")]      static void Tv()       => Trigger("tv");
+    [MenuItem(ROOT + "Огляд блогера")]       static void Blogger()  => Trigger("blogger");
+    [MenuItem(ROOT + "Кращий бізнес району")] static void Award()   => Trigger("award");
+    [MenuItem(ROOT + "Вигідний постачальник")] static void Supplier() => Trigger("supplier");
+
+    static void Trigger(string id)
+    {
+        if (!Application.isPlaying || GameManager.Instance == null)
+        {
+            EditorUtility.DisplayDialog("Події", "Спершу натисніть Play.", "OK");
+            return;
+        }
+        if (!GameManager.Instance.TriggerEvent(id))
+            EditorUtility.DisplayDialog("Події",
+                "Зараз не вийде: вікно події вже відкрите або немає бізнесу, на який вона ще не діє.", "OK");
+    }
+}

@@ -255,6 +255,198 @@ MonoBehaviour:
     m_Key: synergy_transfer_tax
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000208896
+    m_Key: synergy_fines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000212992
+    m_Key: event_sanitary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000217088
+    m_Key: event_sanitary_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000221184
+    m_Key: event_sanitary_refuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000225280
+    m_Key: event_fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000229376
+    m_Key: event_fire_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000233472
+    m_Key: event_fire_refuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000237568
+    m_Key: event_tax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000241664
+    m_Key: event_tax_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000245760
+    m_Key: event_tax_refuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000249856
+    m_Key: event_weather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000253952
+    m_Key: event_weather_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000258048
+    m_Key: event_tv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000262144
+    m_Key: event_tv_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000266240
+    m_Key: event_blogger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000270336
+    m_Key: event_blogger_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000274432
+    m_Key: event_award
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000278528
+    m_Key: event_award_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000282624
+    m_Key: event_supplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000286720
+    m_Key: event_supplier_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000290816
+    m_Key: event_pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000294912
+    m_Key: event_ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000299008
+    m_Key: event_blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000303104
+    m_Key: outcome_paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000307200
+    m_Key: outcome_refused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000311296
+    m_Key: outcome_blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000315392
+    m_Key: outcome_happened
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000319488
+    m_Key: protection_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000323584
+    m_Key: protection_payer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000327680
+    m_Key: protection_cleaning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000331776
+    m_Key: protection_cleaning_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000335872
+    m_Key: protection_accountant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000339968
+    m_Key: protection_accountant_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000344064
+    m_Key: protection_extinguisher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000348160
+    m_Key: protection_extinguisher_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000352256
+    m_Key: protection_tent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000356352
+    m_Key: protection_tent_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000360448
+    m_Key: protection_active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000364544
+    m_Key: protection_active_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000368640
+    m_Key: effects_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000372736
+    m_Key: journal_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000376832
+    m_Key: list_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000380928
+    m_Key: forever
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000385024
+    m_Key: days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000389120
+    m_Key: duration_days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000393216
+    m_Key: duration_hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000397312
+    m_Key: status_stopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000401408
+    m_Key: status_frozen
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

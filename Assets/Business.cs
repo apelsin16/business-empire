@@ -20,6 +20,7 @@ public class Business : MonoBehaviour
     private Branch _branch;
     private BusinessState _state;
     private double _shownCash = -1;
+    private long _shownMinute;
     private Button _upgradeButton;
     private Button _collectButton;
     private Button _unlockButton;
@@ -51,7 +52,11 @@ public class Business : MonoBehaviour
     void Update()
     {
         // Каса росте без подій про гроші, тому стежимо за нею тут
-        if (_state != null && _state.cashRegister != _shownCash) UpdateCashRegisterUI();
+        if (_state == null) return;
+        if (_state.cashRegister != _shownCash) UpdateCashRegisterUI();
+
+        // Поки діє наслідок події, показуємо, скільки лишилося
+        if ((_state.IsStopped || _state.IsCashFrozen) && GameManager.Now / 60 != _shownMinute) UpdateUI();
     }
 
     // ---- Кнопки (підключені в prefab) ----
@@ -68,7 +73,7 @@ public class Business : MonoBehaviour
         if (cashRegisterText != null)
             cashRegisterText.text = $"{HeaderUI.FormatMoney(_state.cashRegister)} / {Loc.Money(_state.data.cashRegisterMax)}";
         if (_collectButton != null)
-            _collectButton.interactable = _state.cashRegister > 0;
+            _collectButton.interactable = _state.cashRegister > 0 && !_state.IsCashFrozen;
     }
 
     void UpdateUI()
@@ -82,7 +87,7 @@ public class Business : MonoBehaviour
         if (!_state.isUnlocked) UpdateLockedUI();
 
         if (incomeText != null)
-            incomeText.text = $"{Loc.T("level")} {_state.level}   +{Loc.Money(_state.IncomePerCycle)}";
+            incomeText.text = StatusText();
         if (upgradeButtonText != null)
             upgradeButtonText.text = $"{Loc.T("upgrade")} ({Loc.Money(_state.UpgradeCost)})";
         if (_upgradeButton != null)
@@ -99,6 +104,15 @@ public class Business : MonoBehaviour
             if (data.levelSprites[index] != null)
                 businessImage.sprite = data.levelSprites[index];
         }
+    }
+
+    string StatusText()
+    {
+        long now = GameManager.Now;
+        _shownMinute = now / 60;
+        if (_state.IsStopped)    return Loc.T("status_stopped", Loc.Duration(_state.stoppedUntil - now));
+        if (_state.IsCashFrozen) return Loc.T("status_frozen", Loc.Duration(_state.frozenUntil - now));
+        return $"{Loc.T("level")} {_state.level}   +{Loc.Money(_state.IncomePerCycle)}";
     }
 
     void UpdateLockedUI()

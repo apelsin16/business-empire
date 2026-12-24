@@ -64,7 +64,7 @@ public static class UIFactory
     public static Button Button(Transform parent, UnityAction onClick, float width = 0)
     {
         var rect = Create("Button", parent, typeof(Image), typeof(Button), typeof(LayoutElement));
-        SetSize(rect, width, 0);
+        SetSize(rect, width, 110);
         rect.GetComponent<Image>().color = ButtonColor;
 
         var label = Text(rect, 30);
@@ -78,6 +78,43 @@ public static class UIFactory
 
     public static void SetLabel(Button button, string text) =>
         button.GetComponentInChildren<TMP_Text>(true).text = text;
+
+    public static Transform MainCanvas()
+    {
+        var canvas = Object.FindObjectOfType<Canvas>();
+        return canvas != null ? canvas.rootCanvas.transform : null;
+    }
+
+    // Вікно по центру із затемненням. root — що знищити, щоб закрити; null, якщо немає Canvas
+    public static RectTransform Popup(string name, float height, out GameObject root)
+    {
+        root = null;
+        var canvas = MainCanvas();
+        if (canvas == null) return null;
+
+        var background = Create(name, canvas, typeof(Image));
+        Stretch(background);
+        background.GetComponent<Image>().color = new Color(0, 0, 0, 0.7f);
+        root = background.gameObject;
+
+        var panel = Create("Panel", background, typeof(Image), typeof(VerticalLayoutGroup));
+        panel.sizeDelta = new Vector2(780, height);
+        panel.GetComponent<Image>().color = PanelColor;
+        var layout = panel.GetComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset(40, 40, 40, 40);
+        layout.spacing = 30;
+        layout.childForceExpandHeight = false;
+        return panel;
+    }
+
+    // Текст займає у вікні все місце, що лишилося від кнопок
+    public static TMP_Text PopupText(Transform panel)
+    {
+        var text = Text(panel, 36);
+        text.alignment = TextAlignmentOptions.Center;
+        text.GetComponent<LayoutElement>().flexibleHeight = 1;
+        return text;
+    }
 
     public static RectTransform Create(string name, Transform parent, params System.Type[] components)
     {
