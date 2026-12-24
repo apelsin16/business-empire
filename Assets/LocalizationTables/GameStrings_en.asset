@@ -610,6 +610,46 @@ MonoBehaviour:
     m_Localized: "The easiest start is at the top, the hardest at the bottom."
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000569344
+    m_Localized: "Medicine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000573440
+    m_Localized: "Entertainment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000577536
+    m_Localized: "Pharmacy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000581632
+    m_Localized: "Dentistry"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000585728
+    m_Localized: "Medical center"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000589824
+    m_Localized: "Clinic chain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000593920
+    m_Localized: "Quest room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000598016
+    m_Localized: "Cinema"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000602112
+    m_Localized: "Concert hall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000606208
+    m_Localized: "Amusement park"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

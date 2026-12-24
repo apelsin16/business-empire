@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
+  m_Name: MedDentistry
+  m_EditorClassIdentifier: 
+  businessName: med_dentistry
+  baseIncome: 930
+  upgradeCost: 6000
+  cycleTime: 25
+  unlockCost: 25000
+  cashRegisterMax: 43000
+  managerHireCost: 180000
+  collectionCostPercent: 0.05
+  icon: {fileID: 21300000, guid: 86d34e3555cfad8b840456453e927bb9, type: 3}
+  levelSprites:
+  - {fileID: 21300000, guid: 320ba02bfc0fa205fda255d71c9817ce, type: 3}
+  - {fileID: 21300000, guid: df9f4a111190517bf8ad080787d8155d, type: 3}

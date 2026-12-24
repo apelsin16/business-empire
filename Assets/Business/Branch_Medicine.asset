@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1df2e3bab3f8504d97f9729736bd279, type: 3}
+  m_Name: Branch_Medicine
+  m_EditorClassIdentifier: 
+  branchNameKey: branch_medicine
+  branchIcon: 
+  businesses:
+  - {fileID: 11400000, guid: 689c8feced74d32b2e267167eb9fa98b, type: 2}
+  - {fileID: 11400000, guid: 02ebfccbe337839e6b8be4a8aa85c770, type: 2}
+  - {fileID: 11400000, guid: a36ff719a5298ec46387b21868954ceb, type: 2}
+  - {fileID: 11400000, guid: 2e393221efd721a5ab922a58b8cfa34d, type: 2}

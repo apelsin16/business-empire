@@ -9,8 +9,9 @@ public class GameManager : MonoBehaviour
     public int diamonds = 0;
     public int forbesRank = 999;
 
-    public Branch[] branches;
-    public Branch currentBranch;
+    // Створюються зі списку BranchList, а не зі сцени
+    [NonSerialized] public Branch[] branches;
+    [NonSerialized] public Branch currentBranch;
 
     // Бабусин спадок: перші гроші обраної гілки
     public const double INHERITANCE = 10000;
@@ -56,6 +57,7 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        branches = CreateBranches();
 
         // До Start інших скриптів, щоб UI одразу побачив завантажені дані
         Synergies = new Synergies(branches);
@@ -65,6 +67,14 @@ public class GameManager : MonoBehaviour
         ApplyOffline(away);
         RefreshBonuses(Now);
     }
+
+    Branch[] CreateBranches() => Array.ConvertAll(BranchList.Load(), data =>
+    {
+        var branch = new GameObject(data.name).AddComponent<Branch>();
+        branch.transform.SetParent(transform);
+        branch.data = data;
+        return branch;
+    });
 
     void Start()
     {

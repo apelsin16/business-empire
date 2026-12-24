@@ -607,6 +607,46 @@ MonoBehaviour:
     m_Key: start_hint
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000569344
+    m_Key: branch_medicine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000573440
+    m_Key: branch_entertainment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000577536
+    m_Key: med_pharmacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000581632
+    m_Key: med_dentistry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000585728
+    m_Key: med_center
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000589824
+    m_Key: med_clinics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000593920
+    m_Key: fun_quest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000598016
+    m_Key: fun_cinema
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000602112
+    m_Key: fun_concert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000606208
+    m_Key: fun_park
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
