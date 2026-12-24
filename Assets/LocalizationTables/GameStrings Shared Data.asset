@@ -1683,6 +1683,10 @@ MonoBehaviour:
     m_Key: agro_empire_manager
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001671168
+    m_Key: logo_image
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

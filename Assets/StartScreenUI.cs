@@ -9,6 +9,7 @@ public class StartScreenUI : MonoBehaviour
 {
     private const float ROW_HEIGHT   = 170f;
     private const float ACTION_WIDTH = 220f;
+    private const float LOGO_HEIGHT  = 360f;
 
     public static void Create(Transform parent, Action onChosen)
     {
@@ -20,6 +21,9 @@ public class StartScreenUI : MonoBehaviour
     void Build(Action onChosen)
     {
         var content = UIFactory.ScrollList(transform);
+
+        var logoCard = UIFactory.Card(content);
+        LaunchScreenUI.Logo(logoCard).gameObject.AddComponent<LayoutElement>().preferredHeight = LOGO_HEIGHT;
 
         var story = UIFactory.Card(content);
         UIFactory.Title(story, 50).text = Loc.T("start_title");
