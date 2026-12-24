@@ -506,6 +506,26 @@ MonoBehaviour:
     m_Localized: "Open another branch to transfer money"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000462848
+    m_Localized: "A manager moves the cash to the branch account every minute, even while the game is closed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000466944
+    m_Localized: "Collects the cash for you"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000471040
+    m_Localized: "You collect the cash"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000475136
+    m_Localized: "Branch accounts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000479232
+    m_Localized: "Transfer between branches"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -503,6 +503,26 @@ MonoBehaviour:
     m_Key: transfer_locked
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000462848
+    m_Key: managers_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000466944
+    m_Key: manager_collects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000471040
+    m_Key: manager_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000475136
+    m_Key: accounts_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000479232
+    m_Key: transfer_title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

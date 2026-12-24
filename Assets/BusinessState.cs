@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 // Стан одного бізнесу. Живе у Branch, а не в UI-панелі:
 // панелі знищуються при зміні таба, а бізнес має працювати далі.
@@ -34,6 +35,11 @@ public class BusinessState
     public double IncomePerSecond => data.cycleTime > 0 ? IncomePerCycle / data.cycleTime : 0;
     public double UpgradeCost     => data.upgradeCost * level * upgradeCostFactor;
     public double ManagerCost     => data.managerHireCost * level;
+
+    // Кожні 5 рівнів — наступний малюнок (GDD 6)
+    public Sprite Picture => data.levelSprites == null || data.levelSprites.Length == 0
+        ? null : data.levelSprites[Math.Min(level / 5, data.levelSprites.Length - 1)];
+
     public bool   IsCashFull      => cashRegister >= data.cashRegisterMax;
 
     // Просуває бізнес на dt секунд. Повертає суму, яку менеджер переніс на рахунок гілки.

@@ -93,8 +93,22 @@ public class BusinessCard : MonoBehaviour
         var frame = UIFactory.Create("Art", card, typeof(Image), typeof(Mask));
         UIFactory.Top(frame, 0, ART_HEIGHT);
         UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS, true);
-        frame.GetComponent<Mask>().showMaskGraphic = false;
+        return FillWithArt(frame);
+    }
 
+    // Квадратний малюнок для рядка списку: середина великого малюнка
+    public static Image BuildThumbnail(Transform row, float size)
+    {
+        var frame = UIFactory.Create("Art", row, typeof(Image), typeof(Mask), typeof(LayoutElement));
+        UIFactory.Round(frame.GetComponent<Image>(), Color.white, 24);
+        var layout = frame.GetComponent<LayoutElement>();
+        layout.minWidth = layout.preferredWidth = size;
+        return FillWithArt(frame);
+    }
+
+    static Image FillWithArt(RectTransform frame)
+    {
+        frame.GetComponent<Mask>().showMaskGraphic = false;
         var art = UIFactory.Create("Image", frame, typeof(Image), typeof(AspectRatioFitter)).GetComponent<Image>();
         art.raycastTarget = false;
         var fitter = art.GetComponent<AspectRatioFitter>();
@@ -108,12 +122,8 @@ public class BusinessCard : MonoBehaviour
         var bar = UIFactory.Create("Cash", root);
         UIFactory.Top(bar, 336, 55, SIDE, SIDE);
 
-        var track = UIFactory.Create("Track", bar, typeof(Image), typeof(Mask));
-        UIFactory.Stretch(track);
-        UIFactory.Round(track.GetComponent<Image>(), Theme.Track, 27);
-        _cashFill = UIFactory.Create("Fill", track, typeof(Image));
-        UIFactory.Stretch(_cashFill);
-        _cashFill.GetComponent<Image>().color = Theme.Money;
+        _cashFill = UIFactory.Bar(bar, Theme.Money, 27);
+        UIFactory.Stretch((RectTransform)_cashFill.parent);
 
         _cash = UIFactory.Text(bar, 30);
         UIFactory.Stretch(_cash.rectTransform);
@@ -189,10 +199,7 @@ public class BusinessCard : MonoBehaviour
         UIFactory.SetLabel(_upgrade, $"{Loc.T("upgrade")}\n{Loc.Money(_state.UpgradeCost)}");
         _upgrade.interactable = _branch.branchMoney >= _state.UpgradeCost;
 
-        // Кожні 5 рівнів — наступний малюнок (GDD 6)
-        var sprites = _state.data.levelSprites;
-        if (sprites != null && sprites.Length > 0)
-            _art.sprite = sprites[Mathf.Min(_state.level / 5, sprites.Length - 1)];
+        _art.sprite = _state.Picture;
 
         RefreshCash();
     }
@@ -202,7 +209,7 @@ public class BusinessCard : MonoBehaviour
         _shownCash = _state.cashRegister;
         double max = _state.data.cashRegisterMax;
         _cash.text = $"{HeaderUI.FormatMoney(_state.cashRegister)} / {Loc.Money(max)}";
-        _cashFill.anchorMax = new Vector2(max > 0 ? Mathf.Clamp01((float)(_state.cashRegister / max)) : 0, 1);
+        UIFactory.SetFill(_cashFill, max > 0 ? _state.cashRegister / max : 0);
         _collect.interactable = _state.cashRegister > 0 && !_state.IsCashFrozen;
         _note.text = Note();
     }

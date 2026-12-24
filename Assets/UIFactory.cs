@@ -54,6 +54,78 @@ public static class UIFactory
         return row;
     }
 
+    // Картка, висота якої залежить від вмісту; рядки йдуть зверху вниз
+    public static RectTransform Card(Transform parent)
+    {
+        var card = Create("Card", parent, typeof(Image), typeof(VerticalLayoutGroup));
+        Round(card.GetComponent<Image>(), Theme.Card, CARD_RADIUS);
+
+        var layout = card.GetComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset((int)ROW_PADDING, (int)ROW_PADDING, 28, 32);
+        layout.spacing = 18;
+        layout.childForceExpandHeight = false;
+        return card;
+    }
+
+    // Рядок без тла: елементи поруч, висота за найвищим
+    public static RectTransform Line(Transform parent)
+    {
+        var line = Create("Line", parent, typeof(HorizontalLayoutGroup));
+        var layout = line.GetComponent<HorizontalLayoutGroup>();
+        layout.spacing = 20;
+        layout.childForceExpandWidth = false;
+        return line;
+    }
+
+    // Рядок "назва — значення": назва зліва, значення справа
+    public static TMP_Text Pair(Transform parent, float size, string name, bool bold = false)
+    {
+        var line = Line(parent);
+        Text(line, size).text = name;
+        return bold ? Title(line, size, AUTO) : Text(line, size, AUTO);
+    }
+
+    // Назва й підпис під нею; займає вільне місце рядка
+    public static TMP_Text Caption(Transform row, string name)
+    {
+        var stack = Create("Caption", row, typeof(VerticalLayoutGroup), typeof(LayoutElement));
+        SetSize(stack, 0, 0);
+        var layout = stack.GetComponent<VerticalLayoutGroup>();
+        layout.childAlignment         = TextAnchor.MiddleLeft;
+        layout.childForceExpandHeight = false;
+
+        var title = Title(stack, 36, 0, 46);
+        ShrinkToFit(title, 24);
+        title.text = name;
+        var caption = Text(stack, 30);
+        caption.color = Theme.Muted;
+        return caption;
+    }
+
+    // Смужка, заповнена на частину; повертає заповнення, частку задає SetFill
+    public static RectTransform Bar(Transform parent, Color color, float radius)
+    {
+        var track = Create("Track", parent, typeof(Image), typeof(Mask));
+        Round(track.GetComponent<Image>(), Theme.Track, radius);
+        var fill = Create("Fill", track, typeof(Image));
+        Stretch(fill);
+        fill.GetComponent<Image>().color = color;
+        return fill;
+    }
+
+    public static void SetFill(RectTransform fill, double part) =>
+        fill.anchorMax = new Vector2(Mathf.Clamp01((float)part), 1);
+
+    // Прибирає всі дочірні елементи перед повторною побудовою
+    public static void Clear(Transform parent)
+    {
+        foreach (Transform child in parent)
+        {
+            child.gameObject.SetActive(false); // Destroy спрацює лише в кінці кадру
+            Object.Destroy(child.gameObject);
+        }
+    }
+
     // width = 0: елемент займає вільне місце рядка, AUTO: рівно стільки, скільки текст
     public static TMP_Text Text(Transform parent, float size, float width = 0, float height = 0)
     {

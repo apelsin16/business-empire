@@ -31,14 +31,8 @@ public class LockedBranchCard : MonoBehaviour
 
     void Build(Action onOpened)
     {
-        string first = "";
-        var art = BusinessCard.BuildArt(transform);
-        if (_branch.Businesses.Count > 0)
-        {
-            var data = _branch.Businesses[0].data;
-            first = Loc.T(data.businessName);
-            if (data.levelSprites != null && data.levelSprites.Length > 0) art.sprite = data.levelSprites[0];
-        }
+        var first = _branch.Businesses[0];
+        BusinessCard.BuildArt(transform).sprite = first.Picture;
 
         var title = UIFactory.Title(transform, 41);
         UIFactory.Top(title.rectTransform, 268, 52, SIDE, SIDE);
@@ -48,7 +42,7 @@ public class LockedBranchCard : MonoBehaviour
         var text = UIFactory.Text(transform, 32);
         UIFactory.Top(text.rectTransform, 324, 44, SIDE, SIDE);
         UIFactory.ShrinkToFit(text, 24);
-        text.text = Loc.T("branch_locked_text", first);
+        text.text = Loc.T("branch_locked_text", Loc.T(first.data.businessName));
 
         _payer = UIFactory.Text(transform, 32);
         UIFactory.Top(_payer.rectTransform, 370, 44, SIDE, SIDE);
