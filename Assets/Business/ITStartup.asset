@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: Barbershop
+  m_Name: ITStartup
   m_EditorClassIdentifier: 
-  businessName: "\u041F\u0435\u0440\u0443\u043A\u0430\u0440\u043D\u044F"
-  baseIncome: 12
-  upgradeCost: 60
-  cycleTime: 5
+  businessName: it_startup
+  baseIncome: 2200
+  upgradeCost: 15000
+  cycleTime: 60
+  unlockCost: 50000
+  cashRegisterMax: 100000
+  managerHireCost: 350000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

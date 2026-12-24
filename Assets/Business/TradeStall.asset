@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: SpaHotel
+  m_Name: TradeStall
   m_EditorClassIdentifier: 
-  businessName: HotelChain
-  baseIncome: 12000
-  upgradeCost: 60000
-  cycleTime: 20
+  businessName: trade_stall
+  baseIncome: 7
+  upgradeCost: 70
+  cycleTime: 3
+  unlockCost: 0
+  cashRegisterMax: 700
+  managerHireCost: 4000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

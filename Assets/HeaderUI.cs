@@ -17,7 +17,7 @@ public class HeaderUI : MonoBehaviour
         if (GameManager.Instance == null) return;
 
         // Підписуємось на події — оновлюємось тільки при змінах
-        GameManager.Instance.OnMoneyChanged    += RefreshMoney;
+        GameManager.Instance.OnMoneyChanged    += RefreshAll;
         GameManager.Instance.OnDiamondsChanged += RefreshDiamonds;
         GameManager.Instance.OnBranchChanged   += RefreshAll;
 
@@ -28,7 +28,7 @@ public class HeaderUI : MonoBehaviour
     void OnDestroy()
     {
         if (GameManager.Instance == null) return;
-        GameManager.Instance.OnMoneyChanged    -= RefreshMoney;
+        GameManager.Instance.OnMoneyChanged    -= RefreshAll;
         GameManager.Instance.OnDiamondsChanged -= RefreshDiamonds;
         GameManager.Instance.OnBranchChanged   -= RefreshAll;
     }
@@ -43,7 +43,7 @@ public class HeaderUI : MonoBehaviour
     void RefreshMoney()
     {
         if (moneyText != null)
-            moneyText.text = FormatMoney(GameManager.Instance.GetTotalAssets());
+            moneyText.text = $"{Loc.T("total")}: {Loc.Money(GameManager.Instance.GetTotalAssets())}";
 
         // Каса теж залежить від грошей гілки
         if (cashText != null && GameManager.Instance.currentBranch != null)
@@ -53,7 +53,7 @@ public class HeaderUI : MonoBehaviour
     void RefreshDiamonds()
     {
         if (diamondsText != null)
-            diamondsText.text = GameManager.Instance.diamonds.ToString();
+            diamondsText.text = $"{Loc.T("diamonds")}: {GameManager.Instance.diamonds}";
     }
 
     void RefreshStatsBar()

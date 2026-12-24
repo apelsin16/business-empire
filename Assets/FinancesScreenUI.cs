@@ -1,0 +1,95 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Екран "Фінанси": рахунки гілок і переказ між ними з податком
+public class FinancesScreenUI : MonoBehaviour
+{
+    private static readonly double[] Shares = { 0.1, 0.25, 0.5, 1 };
+
+    private Branch[] _branches;
+    private readonly List<TMP_Text> _balances = new List<TMP_Text>();
+    private Button _fromButton;
+    private Button _toButton;
+    private Button _transferButton;
+    private readonly List<Button> _shareButtons = new List<Button>();
+    private TMP_Text _preview;
+
+    private int _from = 0;
+    private int _to = 1;
+    private int _share = 1;
+
+    private double Amount => System.Math.Floor(_branches[_from].branchMoney * Shares[_share]);
+
+    void Awake()
+    {
+        _branches = System.Array.FindAll(GameManager.Instance.branches, b => b != null);
+        var content = UIFactory.ScrollList(transform);
+
+        foreach (var branch in _branches)
+            _balances.Add(UIFactory.Text(UIFactory.Row(content, 90), 34));
+
+        if (_branches.Length < 2) return; // переказувати нікуди
+
+        var direction = UIFactory.Row(content, 130);
+        _fromButton = UIFactory.Button(direction, () => { _from = Next(_from, _to); Refresh(); });
+        _toButton   = UIFactory.Button(direction, () => { _to = Next(_to, _from); Refresh(); });
+
+        var shares = UIFactory.Row(content, 110);
+        for (int i = 0; i < Shares.Length; i++)
+        {
+            int index = i;
+            var button = UIFactory.Button(shares, () => { _share = index; Refresh(); });
+            UIFactory.SetLabel(button, $"{Shares[i] * 100:F0}%");
+            _shareButtons.Add(button);
+        }
+
+        _preview = UIFactory.Text(UIFactory.Row(content, 200), 32);
+
+        _transferButton = UIFactory.Button(UIFactory.Row(content, 130),
+            () => _branches[_from].TransferTo(_branches[_to], Amount));
+    }
+
+    void OnEnable()
+    {
+        GameManager.Instance.OnMoneyChanged += Refresh;
+        Refresh();
+    }
+
+    void OnDisable()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.OnMoneyChanged -= Refresh;
+    }
+
+    // Наступна гілка по колу, крім тієї, що вибрана з іншого боку
+    int Next(int index, int other)
+    {
+        do index = (index + 1) % _branches.Length;
+        while (index == other);
+        return index;
+    }
+
+    void Refresh()
+    {
+        for (int i = 0; i < _branches.Length; i++)
+            _balances[i].text = $"{_branches[i].GetLocalizedName()}: {Loc.Money(_branches[i].branchMoney)}";
+
+        if (_transferButton == null) return;
+
+        UIFactory.SetLabel(_fromButton, $"{Loc.T("transfer_from")}\n{_branches[_from].GetLocalizedName()}");
+        UIFactory.SetLabel(_toButton,   $"{Loc.T("transfer_to")}\n{_branches[_to].GetLocalizedName()}");
+        for (int i = 0; i < _shareButtons.Count; i++)
+            _shareButtons[i].image.color = i == _share ? UIFactory.ButtonColor : Color.gray;
+
+        double amount   = Amount;
+        double received = TransferTax.GetReceived(amount);
+        _preview.text =
+            $"{Loc.T("transfer_amount")}: {Loc.Money(amount)}\n" +
+            $"{Loc.T("transfer_tax")} {TransferTax.GetRate(amount) * 100:F0}%: {Loc.Money(amount - received)}\n" +
+            $"{Loc.T("transfer_received")}: {Loc.Money(received)}";
+
+        UIFactory.SetLabel(_transferButton, Loc.T("transfer"));
+        _transferButton.interactable = amount > 0;
+    }
+}

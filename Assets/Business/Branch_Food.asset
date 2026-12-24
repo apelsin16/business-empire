@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   branchNameKey: branch_food
   branchIcon: "\U0001F354"
+  unlockCost: 1000
+  unlockStoryKey: 
   businesses:
   - {fileID: 11400000, guid: a7a7f6bb04dbfa14d8952d8490884ad7, type: 2}
   - {fileID: 11400000, guid: 1d6d4753cfcbb8e4888f8a62b8bde558, type: 2}

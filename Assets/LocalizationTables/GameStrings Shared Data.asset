@@ -51,6 +51,194 @@ MonoBehaviour:
     m_Key: branch_logistics
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000000000
+    m_Key: currency
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000004096
+    m_Key: hire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000008192
+    m_Key: manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000012288
+    m_Key: manager_hired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000016384
+    m_Key: unlock_requirement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000020480
+    m_Key: transfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000024576
+    m_Key: transfer_from
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000028672
+    m_Key: transfer_to
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000032768
+    m_Key: transfer_amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000036864
+    m_Key: transfer_tax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000040960
+    m_Key: transfer_received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000045056
+    m_Key: offline_income
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000049152
+    m_Key: branch_trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000053248
+    m_Key: branch_beauty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000057344
+    m_Key: branch_cars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000061440
+    m_Key: branch_agro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000065536
+    m_Key: trade_kiosk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000069632
+    m_Key: food_cafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000073728
+    m_Key: food_restaurant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000077824
+    m_Key: food_restaurant_chain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000081920
+    m_Key: it_freelance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000086016
+    m_Key: it_startup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000090112
+    m_Key: it_company
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000094208
+    m_Key: it_corporation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000098304
+    m_Key: logistic_pickup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000102400
+    m_Key: logistic_truck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000106496
+    m_Key: logistic_company
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000110592
+    m_Key: logistic_corporation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000114688
+    m_Key: trade_stall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000118784
+    m_Key: trade_shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000122880
+    m_Key: trade_supermarkt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000126976
+    m_Key: trade_supermarkt_chain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000131072
+    m_Key: beauty_barbershop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000135168
+    m_Key: beauty_spa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000139264
+    m_Key: beauty_spa_hotel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000143360
+    m_Key: beauty_spa_hotel_chain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000147456
+    m_Key: car_tire_service
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000151552
+    m_Key: car_service
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000155648
+    m_Key: car_dealer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000159744
+    m_Key: car_factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000163840
+    m_Key: agro_garten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000167936
+    m_Key: agro_farm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000172032
+    m_Key: agro_holding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000176128
+    m_Key: agro_empire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000180224
+    m_Key: collect_revenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000184320
+    m_Key: total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000188416
+    m_Key: diamonds
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

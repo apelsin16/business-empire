@@ -21,59 +21,62 @@ public class BranchUI : MonoBehaviour
 
     void Start()
     {
+        GameManager.Instance.OnMoneyChanged += RefreshBalance;
         // Показуємо першу гілку при старті
         ShowBranch(0);
     }
 
-    void Update()
+    void OnDestroy()
     {
-        // Оновлюємо баланс поточної гілки
-        if (branchBalanceText != null && branches != null && branches.Length > currentBranchIndex)
-        {
-            Branch current = branches[currentBranchIndex];
-            if (current != null)
-                branchBalanceText.text = $"{current.branchMoney:F0}\u20B4";
-        }
+        if (GameManager.Instance != null) GameManager.Instance.OnMoneyChanged -= RefreshBalance;
+    }
+
+    void RefreshBalance()
+    {
+        Branch current = branches[currentBranchIndex];
+        if (branchBalanceText != null && current != null)
+            branchBalanceText.text = Loc.Money(current.branchMoney);
     }
 
     // Викликається при натисканні на таб
     public void ShowBranch(int index)
     {
+        Branch branch = branches[index];
+        if (branch == null || branch.data == null) return;
         currentBranchIndex = index;
 
-        // Видаляємо старі панелі
+        // Видаляємо старі панелі. Стан бізнесів лишається в Branch
         if (spawnedPanels != null)
             foreach (var panel in spawnedPanels)
                 if (panel != null) Destroy(panel);
-
-        Branch branch = branches[index];
-        if (branch == null || branch.data == null) return;
 
         // Оновлюємо назву гілки
         if (branchNameText != null)
             branchNameText.text = branch.GetLocalizedName();
 
         // Створюємо панелі для кожного бізнесу в гілці
-        spawnedPanels = new GameObject[branch.data.businesses.Length];
-        for (int i = 0; i < branch.data.businesses.Length; i++)
+        spawnedPanels = new GameObject[branch.Businesses.Count];
+        for (int i = 0; i < spawnedPanels.Length; i++)
         {
-            GameObject panel = Instantiate(businessPanelPrefab, businessListContainer);
-            Business business = panel.GetComponent<Business>();
-            if (business != null)
-                business.data = branch.data.businesses[i];
-
-            spawnedPanels[i] = panel;
+            spawnedPanels[i] = Instantiate(businessPanelPrefab, businessListContainer);
+            spawnedPanels[i].GetComponent<Business>().Bind(branch, branch.Businesses[i]);
         }
 
-        // Підсвічуємо активний таб
-        for (int i = 0; i < tabButtons.Length; i++)
+        // Тап і шапка мають працювати з гілкою, яку видно
+        GameManager.Instance.SetCurrentBranch(branch);
+
+        RefreshTabs();
+    }
+
+    void RefreshTabs()
+    {
+        for (int i = 0; i < tabButtons.Length && i < branches.Length; i++)
         {
-            if (tabButtons[i] != null)
-            {
-                ColorBlock colors = tabButtons[i].colors;
-                colors.normalColor = (i == index) ? new Color(0.2f, 0.6f, 1f) : Color.white;
-                tabButtons[i].colors = colors;
-            }
+            if (tabButtons[i] == null || branches[i] == null) continue;
+            UIFactory.SetLabel(tabButtons[i], branches[i].GetLocalizedName());
+
+            // Підсвічуємо активний таб. Фон, а не ColorBlock: його перекриває стан "вибрано"
+            tabButtons[i].image.color = i == currentBranchIndex ? new Color(0.45f, 0.75f, 1f) : Color.white;
         }
     }
 }

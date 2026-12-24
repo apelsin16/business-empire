@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
   m_Name: AgroHolding
   m_EditorClassIdentifier: 
-  businessName: "\u0410\u0433\u0440\u043E\u0445\u043E\u043B\u0434\u0438\u043D\u0433"
-  baseIncome: 600
-  upgradeCost: 3000
-  cycleTime: 12
+  businessName: agro_holding
+  baseIncome: 300000
+  upgradeCost: 1500000
+  cycleTime: 300
+  unlockCost: 5000000
+  cashRegisterMax: 7000000
+  managerHireCost: 20000000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: SupermarketChain
+  m_Name: AgroGarden
   m_EditorClassIdentifier: 
-  businessName: "\u041C\u0435\u0440\u0435\u0436\u0430 \u0441\u0443\u043F\u0435\u0440\u043C\u0430\u0440\u043A\u0435\u0442\u0456\u0432"
-  baseIncome: 8000
-  upgradeCost: 40000
-  cycleTime: 20
+  businessName: agro_garten
+  baseIncome: 700
+  upgradeCost: 5000
+  cycleTime: 300
+  unlockCost: 0
+  cashRegisterMax: 20000
+  managerHireCost: 50000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

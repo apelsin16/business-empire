@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0832e7a1f250975468fc0e26aae89b25, type: 3}
-  m_Name: Startup
+  m_Name: AgroFarm
   m_EditorClassIdentifier: 
-  businessName: "IT \u0441\u0442\u0430\u0440\u0442\u0430\u043F"
-  baseIncome: 200
-  upgradeCost: 1000
-  cycleTime: 8
+  businessName: agro_farm
+  baseIncome: 10000
+  upgradeCost: 60000
+  cycleTime: 300
+  unlockCost: 100000
+  cashRegisterMax: 250000
+  managerHireCost: 700000
+  collectionCostPercent: 0.05
   icon: {fileID: 0}
+  levelSprites: []

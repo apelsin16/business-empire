@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1df2e3bab3f8504d97f9729736bd279, type: 3}
+  m_Name: Branch_Agro
+  m_EditorClassIdentifier: 
+  branchNameKey: branch_agro
+  branchIcon: 
+  unlockCost: 1000
+  unlockStoryKey: 
+  businesses:
+  - {fileID: 11400000, guid: 682c9d63bf0a0a04ba42a4bc2454af23, type: 2}
+  - {fileID: 11400000, guid: cf7f80555060f064a8d40c7c9511e43f, type: 2}
+  - {fileID: 11400000, guid: b6a325f4752aa2c4aa695845e752672d, type: 2}
+  - {fileID: 11400000, guid: aee1e60fd6197804093f8408d44d1919, type: 2}
