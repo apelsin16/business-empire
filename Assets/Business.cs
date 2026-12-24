@@ -21,6 +21,7 @@ public class Business : MonoBehaviour
     private BusinessState _state;
     private double _shownCash = -1;
     private Button _upgradeButton;
+    private Button _collectButton;
     private Button _unlockButton;
 
     public void Bind(Branch branch, BusinessState state)
@@ -28,6 +29,7 @@ public class Business : MonoBehaviour
         _branch = branch;
         _state  = state;
         if (upgradeButtonText != null) _upgradeButton = upgradeButtonText.GetComponentInParent<Button>(true);
+        if (collectButtonText != null) _collectButton = collectButtonText.GetComponentInParent<Button>(true);
         if (lockedOverlay != null)     _unlockButton  = lockedOverlay.GetComponentInChildren<Button>(true);
         UpdateUI();
     }
@@ -65,6 +67,8 @@ public class Business : MonoBehaviour
         _shownCash = _state.cashRegister;
         if (cashRegisterText != null)
             cashRegisterText.text = $"{HeaderUI.FormatMoney(_state.cashRegister)} / {Loc.Money(_state.data.cashRegisterMax)}";
+        if (_collectButton != null)
+            _collectButton.interactable = _state.cashRegister > 0;
     }
 
     void UpdateUI()
