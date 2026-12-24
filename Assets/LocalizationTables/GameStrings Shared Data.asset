@@ -228,7 +228,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000180224
-    m_Key: collect_revenue
+    m_Key: earn_per_tap
     m_Metadata:
       m_Items: []
   - m_Id: 9000000184320

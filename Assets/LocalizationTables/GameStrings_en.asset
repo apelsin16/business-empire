@@ -231,7 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000180224
-    m_Localized: "Collect revenue"
+    m_Localized: "Earn +{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000184320
