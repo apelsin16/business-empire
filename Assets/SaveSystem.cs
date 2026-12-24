@@ -43,6 +43,7 @@ public static class SaveSystem
         public int level;
         public double cash;
         public bool manager;
+        public int till;
     }
 
     public static void Save()
@@ -76,7 +77,8 @@ public static class SaveSystem
                     unlocked = b.isUnlocked,
                     level = b.level,
                     cash = b.cashRegister,
-                    manager = b.hasManager
+                    manager = b.hasManager,
+                    till = b.tillLevel
                 });
             save.branches.Add(branchSave);
         }
@@ -118,6 +120,7 @@ public static class SaveSystem
                 b.level        = Math.Max(1, businessSave.level);
                 b.cashRegister = businessSave.cash;
                 b.hasManager   = businessSave.manager;
+                b.tillLevel    = businessSave.till;
             }
         }
 

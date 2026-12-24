@@ -115,6 +115,14 @@ public class Branch : MonoBehaviour
         return true;
     }
 
+    public bool ExpandTill(BusinessState business)
+    {
+        if (!business.isUnlocked || !SpendMoney(business.TillCost)) return false;
+        business.tillLevel++;
+        GameManager.Instance?.NotifyMoneyChanged();
+        return true;
+    }
+
     public bool HireManager(BusinessState business)
     {
         if (!business.isUnlocked || business.hasManager) return false;

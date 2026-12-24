@@ -8,12 +8,17 @@ public class BusinessState
     public const int    LEVEL_TO_UNLOCK_NEXT     = 10;  // GDD 2.2: наступний бізнес після 10 рівня
     public const double MANAGER_COLLECT_INTERVAL = 60;  // менеджер збирає касу раз на хвилину
 
+    // GDD 10.3: касу розширюють окремою покупкою, для кіоску "до 2000 за 300"
+    private const double TILL_GROWTH     = 2;
+    private const double TILL_COST_SHARE = 0.3; // частка від поточного розміру каси
+
     public readonly BusinessData data;
 
     public bool   isUnlocked;
     public int    level = 1;
     public double cashRegister;
     public bool   hasManager;
+    public int    tillLevel;    // скільки разів розширено касу
 
     // Бонуси синергій і подій, їх виставляє GameManager.RefreshBonuses
     public double incomeFactor      = 1;
@@ -40,7 +45,9 @@ public class BusinessState
     public Sprite Picture => data.levelSprites == null || data.levelSprites.Length == 0
         ? null : data.levelSprites[Math.Min(level / 5, data.levelSprites.Length - 1)];
 
-    public bool   IsCashFull      => cashRegister >= data.cashRegisterMax;
+    public double CashMax    => data.cashRegisterMax * Math.Pow(TILL_GROWTH, tillLevel);
+    public double TillCost   => CashMax * TILL_COST_SHARE;
+    public bool   IsCashFull => cashRegister >= CashMax;
 
     // Просуває бізнес на dt секунд. Повертає суму, яку менеджер переніс на рахунок гілки.
     public double Tick(double dt)
@@ -86,7 +93,7 @@ public class BusinessState
         // Каса обмежує те, скільки можна зібрати за один прихід менеджера.
         // Якщо цикл довший за хвилину, за один прихід буває цілий цикл.
         double interval = Math.Max(MANAGER_COLLECT_INTERVAL, data.cycleTime);
-        double perVisit = Math.Min(perSecond * interval, data.cashRegisterMax);
+        double perVisit = Math.Min(perSecond * interval, CashMax);
         return TakeCash() + perVisit * (seconds / interval);
     }
 
@@ -100,6 +107,6 @@ public class BusinessState
     private void AddToCash(double amount)
     {
         // Math.Max: якщо ліміт зменшили в балансі, вже накопичене не згорає
-        cashRegister = Math.Max(cashRegister, Math.Min(cashRegister + amount, data.cashRegisterMax));
+        cashRegister = Math.Max(cashRegister, Math.Min(cashRegister + amount, CashMax));
     }
 }
