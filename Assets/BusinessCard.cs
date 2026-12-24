@@ -1,0 +1,225 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Картка бізнесу: лише показує BusinessState і передає натискання в гілку
+public class BusinessCard : MonoBehaviour
+{
+    private const float OPEN_HEIGHT   = 546f;
+    private const float LOCKED_HEIGHT = 200f;
+    private const float ART_HEIGHT    = 246f;
+    private const float ART_RATIO     = 480f / 108f;
+    private const float RADIUS        = 40f;
+    private const float SIDE          = 32f;
+    private const float UNLOCK_WIDTH  = 290f;
+
+    private Branch _branch;
+    private BusinessState _state;
+    private double _shownCash = -1;
+    private long _shownMinute;
+
+    // Відкритий бізнес
+    private GameObject _open;
+    private Image _art;
+    private TMP_Text _level;
+    private RectTransform _cashFill;
+    private TMP_Text _cash;
+    private TMP_Text _note;
+    private GameButton _collect;
+    private GameButton _upgrade;
+
+    // Закритий бізнес
+    private GameObject _locked;
+    private TMP_Text _requirement;
+    private GameButton _unlock;
+
+    public static BusinessCard Create(Transform list, Branch branch, BusinessState state)
+    {
+        var rect = UIFactory.Create("BusinessCard", list, typeof(Image), typeof(LayoutElement));
+        var card = rect.gameObject.AddComponent<BusinessCard>();
+        card._branch = branch;
+        card._state  = state;
+        card._open   = card.BuildOpen();
+        card._locked = card.BuildLocked();
+        card.Refresh();
+        return card;
+    }
+
+    void Start()     => GameManager.Instance.OnMoneyChanged += Refresh;
+    void OnDestroy() { if (GameManager.Instance != null) GameManager.Instance.OnMoneyChanged -= Refresh; }
+
+    void Update()
+    {
+        // Каса росте без подій про гроші, тому стежимо за нею тут
+        if (_state.cashRegister != _shownCash) RefreshCash();
+
+        // Поки діє наслідок події, показуємо, скільки лишилося
+        if ((_state.IsStopped || _state.IsCashFrozen) && GameManager.Now / 60 != _shownMinute) Refresh();
+    }
+
+    // ---- Побудова ----
+
+    GameObject BuildOpen()
+    {
+        var root = UIFactory.Create("Open", transform);
+        UIFactory.Stretch(root);
+
+        // Малюнок заповнює верх картки; зайве по краях обрізає маска
+        var frame = UIFactory.Create("Art", root, typeof(Image), typeof(Mask));
+        UIFactory.Top(frame, 0, ART_HEIGHT);
+        UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS, true);
+        frame.GetComponent<Mask>().showMaskGraphic = false;
+        _art = UIFactory.Create("Image", frame, typeof(Image), typeof(AspectRatioFitter)).GetComponent<Image>();
+        _art.raycastTarget = false;
+        var fitter = _art.GetComponent<AspectRatioFitter>();
+        fitter.aspectRatio = ART_RATIO;
+        fitter.aspectMode  = AspectRatioFitter.AspectMode.EnvelopeParent;
+
+        var title = UIFactory.Title(root, 41);
+        UIFactory.Top(title.rectTransform, 268, 52, SIDE, 230);
+        UIFactory.ShrinkToFit(title, 28);
+        title.text = Loc.T(_state.data.businessName);
+
+        _level = UIFactory.Text(root, 32);
+        UIFactory.Top(_level.rectTransform, 268, 52, SIDE, SIDE);
+        _level.alignment = TextAlignmentOptions.MidlineRight;
+        _level.color     = Theme.Muted;
+
+        BuildCashBar(root);
+
+        _collect = UIFactory.Button(root, () => _branch.Collect(_state));
+        _collect.SetStyle(Theme.Earn);
+        _collect.SetFont(Theme.Bold, 36);
+        PlaceHalf(_collect, 0);
+        _upgrade = UIFactory.Button(root, () => _branch.Upgrade(_state));
+        PlaceHalf(_upgrade, 1);
+        return root.gameObject;
+    }
+
+    void BuildCashBar(Transform root)
+    {
+        var bar = UIFactory.Create("Cash", root);
+        UIFactory.Top(bar, 336, 55, SIDE, SIDE);
+
+        var track = UIFactory.Create("Track", bar, typeof(Image), typeof(Mask));
+        UIFactory.Stretch(track);
+        UIFactory.Round(track.GetComponent<Image>(), Theme.Track, 27);
+        _cashFill = UIFactory.Create("Fill", track, typeof(Image));
+        UIFactory.Stretch(_cashFill);
+        _cashFill.GetComponent<Image>().color = Theme.Money;
+
+        _cash = UIFactory.Text(bar, 30);
+        UIFactory.Stretch(_cash.rectTransform);
+        _cash.rectTransform.offsetMin = new Vector2(27, 0);
+        _cash.enableWordWrapping = false;
+
+        _note = UIFactory.Text(bar, 30);
+        UIFactory.Stretch(_note.rectTransform);
+        _note.rectTransform.anchorMin = new Vector2(0.42f, 0);
+        _note.rectTransform.offsetMax = new Vector2(-27, 0);
+        _note.alignment = TextAlignmentOptions.MidlineRight;
+        UIFactory.ShrinkToFit(_note, 20);
+    }
+
+    static void PlaceHalf(GameButton button, int half)
+    {
+        const float gap = 11f;
+        var rect = (RectTransform)button.transform;
+        UIFactory.Top(rect, 410, 106, half == 0 ? SIDE : gap, half == 0 ? gap : SIDE);
+        rect.anchorMin = new Vector2(half * 0.5f, 1);
+        rect.anchorMax = new Vector2(half * 0.5f + 0.5f, 1);
+    }
+
+    GameObject BuildLocked()
+    {
+        var root = UIFactory.Create("Locked", transform, typeof(HorizontalLayoutGroup));
+        UIFactory.Stretch(root);
+        var layout = root.GetComponent<HorizontalLayoutGroup>();
+        layout.padding = new RectOffset((int)SIDE, (int)SIDE, 32, 32);
+        layout.spacing = 28;
+        layout.childForceExpandWidth = false;
+
+        var icon = UIFactory.Create("Icon", root, typeof(Image), typeof(LayoutElement)).GetComponent<Image>();
+        icon.sprite         = _state.data.icon;
+        icon.enabled        = icon.sprite != null;
+        icon.preserveAspect = true;
+        var iconSize = icon.GetComponent<LayoutElement>();
+        iconSize.minWidth = iconSize.preferredWidth = 163;
+
+        var texts = UIFactory.Create("Texts", root, typeof(VerticalLayoutGroup), typeof(LayoutElement));
+        texts.GetComponent<LayoutElement>().preferredWidth = 0;
+        texts.GetComponent<LayoutElement>().flexibleWidth  = 1;
+        var textLayout = texts.GetComponent<VerticalLayoutGroup>();
+        textLayout.childAlignment         = TextAnchor.MiddleLeft;
+        textLayout.childForceExpandHeight = false;
+        var title = UIFactory.Title(texts, 41, 0, 50);
+        UIFactory.ShrinkToFit(title, 24);
+        title.text   = Loc.T(_state.data.businessName);
+        _requirement = UIFactory.Text(texts, 32);
+
+        _unlock = UIFactory.Button(root, () => _branch.Unlock(_state), UNLOCK_WIDTH);
+        return root.gameObject;
+    }
+
+    // ---- Відображення ----
+
+    void Refresh()
+    {
+        bool open = _state.isUnlocked;
+        _open.SetActive(open);
+        _locked.SetActive(!open);
+        GetComponent<LayoutElement>().preferredHeight = open ? OPEN_HEIGHT : LOCKED_HEIGHT;
+        UIFactory.Round(GetComponent<Image>(), open ? Theme.Card : Theme.Locked, RADIUS);
+
+        if (open) RefreshOpen();
+        else RefreshLocked();
+    }
+
+    void RefreshOpen()
+    {
+        _level.text = $"{Loc.T("level")} {_state.level}";
+        UIFactory.SetLabel(_collect, Loc.T(_state.hasManager ? "manager" : "collect"));
+        UIFactory.SetLabel(_upgrade, $"{Loc.T("upgrade")}\n{Loc.Money(_state.UpgradeCost)}");
+        _upgrade.interactable = _branch.branchMoney >= _state.UpgradeCost;
+
+        // Кожні 5 рівнів — наступний малюнок (GDD 6)
+        var sprites = _state.data.levelSprites;
+        if (sprites != null && sprites.Length > 0)
+            _art.sprite = sprites[Mathf.Min(_state.level / 5, sprites.Length - 1)];
+
+        RefreshCash();
+    }
+
+    void RefreshCash()
+    {
+        _shownCash = _state.cashRegister;
+        double max = _state.data.cashRegisterMax;
+        _cash.text = $"{HeaderUI.FormatMoney(_state.cashRegister)} / {Loc.Money(max)}";
+        _cashFill.anchorMax = new Vector2(max > 0 ? Mathf.Clamp01((float)(_state.cashRegister / max)) : 0, 1);
+        _collect.interactable = _state.cashRegister > 0 && !_state.IsCashFrozen;
+        _note.text = Note();
+    }
+
+    string Note()
+    {
+        long now = GameManager.Now;
+        _shownMinute = now / 60;
+        if (_state.IsStopped)    return Loc.T("status_stopped", Loc.Duration(_state.stoppedUntil - now));
+        if (_state.IsCashFrozen) return Loc.T("status_frozen", Loc.Duration(_state.frozenUntil - now));
+        if (_state.IsCashFull)   return Loc.T("cash_full");
+        return Loc.T("income_per_cycle", HeaderUI.FormatMoney(_state.IncomePerCycle), _state.data.cycleTime);
+    }
+
+    void RefreshLocked()
+    {
+        var blocking = _branch.GetBlockingBusiness(_state);
+        _requirement.gameObject.SetActive(blocking != null);
+        if (blocking != null)
+            _requirement.text = Loc.T("unlock_requirement",
+                Loc.T(blocking.data.businessName), BusinessState.LEVEL_TO_UNLOCK_NEXT);
+
+        _unlock.gameObject.SetActive(blocking == null);
+        _unlock.interactable = _branch.branchMoney >= _state.data.unlockCost;
+        UIFactory.SetLabel(_unlock, $"{Loc.T("unlock")}\n{Loc.Money(_state.data.unlockCost)}");
+    }
+}

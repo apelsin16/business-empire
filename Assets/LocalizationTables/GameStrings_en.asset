@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000016384
-    m_Localized: "{0}: level {1} required"
+    m_Localized: "Opens when {0} reaches level {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000020480
@@ -448,6 +448,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000000401408
     m_Localized: "Cash frozen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000405504
+    m_Localized: "{0} branch cash"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000409600
+    m_Localized: "Branches help each other"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000413696
+    m_Localized: "+{0} per {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000417792
+    m_Localized: "Register is full"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000421888
+    m_Localized: "The Forbes ranking is coming in a later version"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000425984
+    m_Localized: "Businesses"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000430080
+    m_Localized: "Managers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000434176
+    m_Localized: "Finances"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000438272
+    m_Localized: "Forbes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000442368
+    m_Localized: "Profile"
     m_Metadata:
       m_Items: []
   references:

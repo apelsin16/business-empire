@@ -27,7 +27,7 @@ public class ManagersScreenUI : MonoBehaviour
             {
                 var row  = UIFactory.Row(content, 130);
                 var view = new RowView { branch = branch, state = state, root = row.gameObject };
-                view.label  = UIFactory.Text(row, 32);
+                view.label  = UIFactory.Text(row, 36);
                 view.button = UIFactory.Button(row, () => view.branch.HireManager(view.state), 340);
                 _rows.Add(view);
             }
@@ -52,7 +52,7 @@ public class ManagersScreenUI : MonoBehaviour
             row.root.SetActive(row.state.isUnlocked);
             if (!row.state.isUnlocked) continue;
 
-            row.label.text = $"{Loc.T(row.state.data.businessName)}\n<size=75%>{row.branch.GetLocalizedName()}: {Loc.Money(row.branch.branchMoney)}</size>";
+            row.label.text = $"{Loc.T(row.state.data.businessName)}\n<size=80%>{row.branch.GetLocalizedName()}: {Loc.Money(row.branch.branchMoney)}</size>";
             UIFactory.SetLabel(row.button, row.state.hasManager
                 ? Loc.T("manager_hired")
                 : $"{Loc.T("hire")}\n{Loc.Money(row.state.ManagerCost)}");

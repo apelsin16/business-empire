@@ -1,39 +1,51 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
+// Велика кнопка внизу: тап заробляє нові гроші, каси бізнесів він не чіпає
 public class TapController : MonoBehaviour
 {
-    [Header("Налаштування")]
-    [Tooltip("Множник доходу за натискання (1 = базовий дохід гілки)")]
-    public float tapMultiplier = 1f;
+    private const float SIDE = 27f;
 
-    private double Income => GameManager.Instance.GetIncomePerTap() * tapMultiplier;
+    private GameButton _button;
+    private int _taps;
+
+    void Awake()
+    {
+        _button = UIFactory.Button(transform, Earn);
+        UIFactory.Stretch((RectTransform)_button.transform);
+        ((RectTransform)_button.transform).offsetMin = new Vector2(SIDE, 19);
+        ((RectTransform)_button.transform).offsetMax = new Vector2(-SIDE, -23);
+        _button.SetStyle(Theme.Earn);
+        _button.SetFont(Theme.Bold, 45);
+    }
 
     void Start()
     {
-        GameManager.Instance.OnMoneyChanged += RefreshLabel;
+        GameManager.Instance.OnMoneyChanged  += RefreshLabel;
+        GameManager.Instance.OnBranchChanged += RefreshLabel;
         RefreshLabel();
     }
 
     void OnDestroy()
     {
-        if (GameManager.Instance != null) GameManager.Instance.OnMoneyChanged -= RefreshLabel;
+        if (GameManager.Instance == null) return;
+        GameManager.Instance.OnMoneyChanged  -= RefreshLabel;
+        GameManager.Instance.OnBranchChanged -= RefreshLabel;
     }
 
     // Сума залежить від гілки, відкритих бізнесів і синергій
     void RefreshLabel() =>
-        UIFactory.SetLabel(GetComponent<Button>(), Loc.T("earn_per_tap", Loc.Money(Income)));
+        UIFactory.SetLabel(_button, Loc.T("earn_per_tap", Loc.Money(GameManager.Instance.GetIncomePerTap())));
 
-    // Підключається до OnClick великої кнопки внизу. Тап заробляє нові гроші,
-    // каси бізнесів він не чіпає
-    public void CollectRevenue()
+    void Earn()
     {
         var gm = GameManager.Instance;
-        if (gm == null) return;
+        double income = gm.GetIncomePerTap();
+        if (income <= 0) return; // усі бізнеси гілки зупинено
+        gm.currentBranch.AddMoney(income);
 
-        if (gm.currentBranch != null)
-            gm.currentBranch.AddMoney(Income);
-        else
-            gm.AddMoney(Income);
+        // Кожна наступна сума трохи збоку, щоб швидкі тапи не зливалися
+        float x = (_taps++ * 97) % 300 - 150;
+        FlyingText.Show(transform, $"+{HeaderUI.FormatMoney(income)}", new Vector2(x, 100));
     }
 }

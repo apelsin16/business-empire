@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewBusiness", menuName = "Business Empire/Business Data")]
+[CreateAssetMenu(fileName = "NewBusiness", menuName = "Бізнес по-українськи/Business Data")]
 public class BusinessData : ScriptableObject
 {
     [Header("Основне")]

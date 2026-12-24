@@ -10,10 +10,10 @@ public class FinancesScreenUI : MonoBehaviour
 
     private Branch[] _branches;
     private readonly List<TMP_Text> _balances = new List<TMP_Text>();
-    private Button _fromButton;
-    private Button _toButton;
-    private Button _transferButton;
-    private readonly List<Button> _shareButtons = new List<Button>();
+    private GameButton _fromButton;
+    private GameButton _toButton;
+    private GameButton _transferButton;
+    private readonly List<GameButton> _shareButtons = new List<GameButton>();
     private TMP_Text _preview;
 
     private int _from = 0;
@@ -35,6 +35,9 @@ public class FinancesScreenUI : MonoBehaviour
         var direction = UIFactory.Row(content, 130);
         _fromButton = UIFactory.Button(direction, () => { _from = Next(_from, _to); Refresh(); });
         _toButton   = UIFactory.Button(direction, () => { _to = Next(_to, _from); Refresh(); });
+
+        _fromButton.SetStyle(Theme.Quiet);
+        _toButton.SetStyle(Theme.Quiet);
 
         var shares = UIFactory.Row(content, 110);
         for (int i = 0; i < Shares.Length; i++)
@@ -80,7 +83,7 @@ public class FinancesScreenUI : MonoBehaviour
         UIFactory.SetLabel(_fromButton, $"{Loc.T("transfer_from")}\n{_branches[_from].GetLocalizedName()}");
         UIFactory.SetLabel(_toButton,   $"{Loc.T("transfer_to")}\n{_branches[_to].GetLocalizedName()}");
         for (int i = 0; i < _shareButtons.Count; i++)
-            _shareButtons[i].image.color = i == _share ? UIFactory.ButtonColor : Color.gray;
+            _shareButtons[i].SetStyle(i == _share ? Theme.Spend : Theme.Quiet);
 
         double amount   = Amount;
         double factor   = GameManager.Instance.Synergies.TaxFactor;

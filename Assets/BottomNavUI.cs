@@ -1,108 +1,67 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
+// Нижнє меню: перемикає екрани
 public class BottomNavUI : MonoBehaviour
 {
-    [Header("Панелі екранів")]
-    public GameObject businessScreen;
-    public GameObject managersScreen;
-    public GameObject financesScreen;
-    public GameObject forbesScreen;
-    public GameObject profileScreen;
+    public const float HEIGHT = 124f;
 
-    [Header("Кнопки навігації")]
-    public Button navBusiness;
-    public Button navManagers;
-    public Button navFinances;
-    public Button navForbes;
-    public Button navProfile;
+    // Порядок екранів у MainUI. Іконка: Resources/UI/nav_*, напис: ключ nav_* у GameStrings
+    private static readonly string[] Items =
+        { "nav_business", "nav_managers", "nav_finances", "nav_forbes", "nav_profile" };
 
-    [Header("Кольори табів")]
-    public Color activeColor = new Color(0.13f, 0.59f, 0.95f);   // синій
-    public Color inactiveColor = new Color(0.6f, 0.6f, 0.6f);     // сірий текст
+    private GameObject[] _screens;
+    private Image[] _icons;
+    private TMP_Text[] _labels;
 
-    private const float BAR_HEIGHT = 100f;
-
-    private Button[] allButtons;
-    private GameObject[] allScreens;
-
-    void Start()
+    public void Init(GameObject[] screens)
     {
-        allButtons = new Button[] { navBusiness, navManagers, navFinances, navForbes, navProfile };
-        allScreens = new GameObject[] { businessScreen, managersScreen, financesScreen, forbesScreen, profileScreen };
+        _screens = screens;
+        _icons   = new Image[Items.Length];
+        _labels  = new TMP_Text[Items.Length];
 
-        ExtendToScreenEdge();
-        AddScreen<ManagersScreenUI>(managersScreen);
-        AddScreen<FinancesScreenUI>(financesScreen);
-        AddScreen<ProfileScreenUI>(profileScreen);
+        var background = UIFactory.Create("Background", transform, typeof(Image));
+        UIFactory.Stretch(background);
+        background.offsetMin = new Vector2(-MainUI.BLEED, -MainUI.BLEED);
+        background.offsetMax = new Vector2(MainUI.BLEED, 0);
+        background.GetComponent<Image>().color = Theme.Card;
 
-        // Показуємо перший екран за замовчуванням
+        for (int i = 0; i < Items.Length; i++) BuildItem(i);
         ShowScreen(0);
     }
 
-    // Кнопки тягнуться до самого низу екрана, а написи лишаються в безпечній зоні
-    void ExtendToScreenEdge()
+    void BuildItem(int index)
     {
-        var safeArea = (RectTransform)transform.parent;
-        var screen   = (RectTransform)GetComponentInParent<Canvas>().rootCanvas.transform;
-        float inset  = safeArea.anchorMin.y * screen.rect.height;
+        var item = UIFactory.Create(Items[index], transform, typeof(Image), typeof(Button));
+        item.anchorMin = new Vector2((float)index / Items.Length, 0);
+        item.anchorMax = new Vector2((index + 1f) / Items.Length, 1);
+        item.offsetMin = item.offsetMax = Vector2.zero;
+        item.GetComponent<Image>().color = Color.clear; // ловить натискання
+        item.GetComponent<Button>().onClick.AddListener(() => ShowScreen(index));
 
-        var bar = (RectTransform)transform;
-        bar.sizeDelta        = new Vector2(bar.sizeDelta.x, BAR_HEIGHT + inset);
-        bar.anchoredPosition = new Vector2(bar.anchoredPosition.x, (BAR_HEIGHT - inset) / 2);
+        _icons[index] = UIFactory.Create("Icon", item, typeof(Image)).GetComponent<Image>();
+        _icons[index].sprite         = Theme.Icon(Items[index]);
+        _icons[index].preserveAspect = true;
+        _icons[index].raycastTarget  = false;
+        UIFactory.Top(_icons[index].rectTransform, 16, 50);
 
-        foreach (var button in allButtons)
-        {
-            var label = button != null ? button.GetComponentInChildren<TMP_Text>() : null;
-            if (label == null) continue;
-            UIFactory.Stretch(label.rectTransform);
-            label.rectTransform.offsetMin = new Vector2(0, inset);
-        }
+        _labels[index] = UIFactory.Text(item, 27);
+        _labels[index].alignment = TextAlignmentOptions.Center;
+        _labels[index].text      = Loc.T(Items[index]);
+        UIFactory.ShrinkToFit(_labels[index], 20);
+        UIFactory.Top(_labels[index].rectTransform, 70, 38, 4, 4);
     }
-
-    // Вміст екрана будується кодом; займає те саме місце, що й екран бізнесів
-    void AddScreen<T>(GameObject screen) where T : Component
-    {
-        if (screen == null || businessScreen == null) return;
-        var source = (RectTransform)businessScreen.transform;
-        var rect   = (RectTransform)screen.transform;
-        rect.anchorMin        = source.anchorMin;
-        rect.anchorMax        = source.anchorMax;
-        rect.anchoredPosition = source.anchoredPosition;
-        rect.sizeDelta        = source.sizeDelta;
-        screen.AddComponent<T>();
-    }
-
-    public void ShowBusiness()  => ShowScreen(0);
-    public void ShowManagers()  => ShowScreen(1);
-    public void ShowFinances()  => ShowScreen(2);
-    public void ShowForbes()    => ShowScreen(3);
-    public void ShowProfile()   => ShowScreen(4);
 
     void ShowScreen(int index)
     {
-        // Ховаємо всі екрани
-        for (int i = 0; i < allScreens.Length; i++)
+        for (int i = 0; i < Items.Length; i++)
         {
-            if (allScreens[i] != null)
-                allScreens[i].SetActive(i == index);
-        }
-
-        // Підсвічуємо активну кнопку
-        for (int i = 0; i < allButtons.Length; i++)
-        {
-            if (allButtons[i] == null) continue;
-
             bool active = i == index;
-
-            TMP_Text label = allButtons[i].GetComponentInChildren<TMP_Text>();
-            if (label != null)
-                label.color = active ? Color.white : inactiveColor;
-
-            // Image самої кнопки — це її фон, він має відрізнятися від тексту
-            if (allButtons[i].image != null)
-                allButtons[i].image.color = active ? activeColor : UIFactory.PanelColor;
+            _screens[i].SetActive(active);
+            _icons[i].color  = active ? Theme.Accent : Theme.Muted;
+            _labels[i].color = active ? Theme.Accent : Theme.Muted;
+            _labels[i].font  = active ? Theme.Bold : Theme.Regular;
         }
     }
 }

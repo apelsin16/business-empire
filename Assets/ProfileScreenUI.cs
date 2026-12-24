@@ -31,13 +31,13 @@ public class ProfileScreenUI : MonoBehaviour
         foreach (var definition in EventDefinitions.Protections)
         {
             var row  = UIFactory.Row(content, 130);
-            var view = new ProtectionRow { definition = definition, label = UIFactory.Text(row, 30) };
+            var view = new ProtectionRow { definition = definition, label = UIFactory.Text(row, 35) };
             view.button = UIFactory.Button(row, () => GameManager.Instance.BuyProtection(view.definition), 300);
             _protections.Add(view);
         }
 
-        _effects = UIFactory.Text(UIFactory.Row(content, 0), 28);
-        _journal = UIFactory.Text(UIFactory.Row(content, 0), 28);
+        _effects = UIFactory.Text(UIFactory.Row(content, 0), 31);
+        _journal = UIFactory.Text(UIFactory.Row(content, 0), 31);
     }
 
     void OnEnable()
@@ -116,7 +116,8 @@ public class ProfileScreenUI : MonoBehaviour
 
         // Висота рядка списку — за текстом, довгі рядки переносяться
         var row = (RectTransform)text.transform.parent;
-        float width = Mathf.Max(100, ((RectTransform)row.parent).rect.width - 100);
+        float width = Mathf.Max(100, ((RectTransform)row.parent).rect.width
+            - 2 * (UIFactory.LIST_PADDING + UIFactory.ROW_PADDING));
         row.GetComponent<LayoutElement>().preferredHeight = text.GetPreferredValues(text.text, width, 0).y + 40;
     }
 }
