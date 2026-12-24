@@ -258,6 +258,198 @@ MonoBehaviour:
     m_Localized: "-{0}% transfer tax"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000208896
+    m_Localized: "-{0}% inspection fines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000212992
+    m_Localized: "Sanitary inspection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000217088
+    m_Localized: "{0}: the inspectors found violations. A cleaning company would have prevented this."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000221184
+    m_Localized: "Refuse: closed for {0} h"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000225280
+    m_Localized: "Fire inspection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000229376
+    m_Localized: "{0}: no fire extinguishers found! You can buy them in your profile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000233472
+    m_Localized: "Refuse: closed for {0} h"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000237568
+    m_Localized: "Tax office"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000241664
+    m_Localized: "{0}: the tax office wants to freeze the cash register. An accountant would have handled it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000245760
+    m_Localized: "Refuse: cash frozen for {0} h"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000249856
+    m_Localized: "Bad weather"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000253952
+    m_Localized: "{0}: heavy rain drove customers away. 30% less income for 2 hours."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000258048
+    m_Localized: "TV report"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000262144
+    m_Localized: "{0}: you were on TV! Triple income for an hour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000266240
+    m_Localized: "Blogger review"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000270336
+    m_Localized: "{0}: a blogger loved it! 50% more income for a day."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000274432
+    m_Localized: "Best local business"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000278528
+    m_Localized: "{0}: you won an award! 5% more income forever."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000282624
+    m_Localized: "Good supplier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000286720
+    m_Localized: "You found a good supplier. All upgrades are 20% cheaper for a week."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000290816
+    m_Localized: "Pay the {0} fine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000294912
+    m_Localized: "Got it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000299008
+    m_Localized: "{0} ({1}): protection worked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000303104
+    m_Localized: "fine paid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000307200
+    m_Localized: "refused to pay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000311296
+    m_Localized: "protection worked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000315392
+    m_Localized: "happened"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000319488
+    m_Localized: "Protection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000323584
+    m_Localized: "Paid by {0}: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000327680
+    m_Localized: "Cleaning company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000331776
+    m_Localized: "Against sanitary inspections"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000335872
+    m_Localized: "Accountant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000339968
+    m_Localized: "Against the tax office"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000344064
+    m_Localized: "Fire extinguishers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000348160
+    m_Localized: "Against fire inspections"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000352256
+    m_Localized: "Kiosk tent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000356352
+    m_Localized: "Against bad weather"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000360448
+    m_Localized: "Active"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000364544
+    m_Localized: "Active for\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000368640
+    m_Localized: "Active now"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000372736
+    m_Localized: "Event log"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000376832
+    m_Localized: "Nothing yet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000380928
+    m_Localized: "forever"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000385024
+    m_Localized: "for {0} days"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000389120
+    m_Localized: "{0} d {1} h"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000393216
+    m_Localized: "{0} h {1} min"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000397312
+    m_Localized: "Closed: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000401408
+    m_Localized: "Cash frozen: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

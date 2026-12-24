@@ -15,6 +15,7 @@ public static class SaveSystem
         public double personalMoney;
         public int diamonds;
         public int forbesRank;
+        public EventsState events;
         public List<BranchSave> branches = new List<BranchSave>();
     }
 
@@ -47,7 +48,8 @@ public static class SaveSystem
             savedAtUnix   = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
             personalMoney = gm.personalMoney,
             diamonds      = gm.diamonds,
-            forbesRank    = gm.forbesRank
+            forbesRank    = gm.forbesRank,
+            events        = gm.Events.State
         };
 
         foreach (var branch in gm.branches)
@@ -79,9 +81,12 @@ public static class SaveSystem
     public static double Load()
     {
         var gm = GameManager.Instance;
-        if (gm == null || !PlayerPrefs.HasKey(KEY_SAVE)) return 0;
+        if (gm == null) return 0;
 
-        var save = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(KEY_SAVE));
+        var save = PlayerPrefs.HasKey(KEY_SAVE)
+            ? JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(KEY_SAVE))
+            : null;
+        gm.Events.Init(save?.events, GameManager.Now);
         if (save == null) return 0;
 
         gm.personalMoney = save.personalMoney;

@@ -35,6 +35,7 @@ public class BottomNavUI : MonoBehaviour
         ExtendToScreenEdge();
         AddScreen<ManagersScreenUI>(managersScreen);
         AddScreen<FinancesScreenUI>(financesScreen);
+        AddScreen<ProfileScreenUI>(profileScreen);
 
         // Показуємо перший екран за замовчуванням
         ShowScreen(0);

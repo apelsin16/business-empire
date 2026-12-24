@@ -13,12 +13,16 @@ public class GameManager : MonoBehaviour
     public Branch currentBranch;
 
     public Synergies Synergies { get; private set; }
+    public GameEvents Events { get; private set; }
+
+    public static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
     // Події — UI підписується і оновлюється тільки при змінах
     public event Action OnMoneyChanged;
     public event Action OnDiamondsChanged;
     public event Action OnBranchChanged;
 
+    private float _eventTimer = -5f; // даємо гравцю роздивитися після запуску
     private float _saveTimer = 0f;
     private const float AUTO_SAVE_INTERVAL = 30f;
 
@@ -37,18 +41,30 @@ public class GameManager : MonoBehaviour
 
         // До Start інших скриптів, щоб UI одразу побачив завантажені дані
         Synergies = new Synergies(branches);
-        double secondsAway = SaveSystem.Load();
-        Synergies.Refresh(); // офлайн-дохід теж рахується з бонусами
-        ApplyOffline(secondsAway);
+        Events    = new GameEvents(branches, Synergies);
+        ApplyOffline(SaveSystem.Load());
+        RefreshBonuses(Now);
     }
 
     void Start()
     {
         ShowOfflinePopup();
+
+        Events.OnPending += EventPopup.Show;
+        Events.OnBlocked += entry => Toast.Show(
+            Loc.T("event_blocked", Loc.T("event_" + entry.eventId), Loc.T(entry.business)));
+        EventPopup.Show(); // гру закрили, не вирішивши щось із подією
     }
 
     void Update()
     {
+        _eventTimer += Time.deltaTime;
+        if (_eventTimer >= 1f)
+        {
+            _eventTimer = 0f;
+            if (Events.Tick(Now)) OnEventsChanged();
+        }
+
         foreach (var branch in branches)
             if (branch != null) branch.Tick(Time.deltaTime);
 
@@ -79,12 +95,22 @@ public class GameManager : MonoBehaviour
 
     void ApplyOffline(double seconds)
     {
-        seconds = Math.Min(seconds, MAX_OFFLINE_SECONDS);
         if (seconds <= 0) return;
+        long from = Now - (long)seconds;
+        seconds = Math.Min(seconds, MAX_OFFLINE_SECONDS);
+        long to = from + (long)seconds;
 
+        // Ділимо час на відрізки, у яких діють одні й ті самі наслідки подій
         double earned = 0;
-        foreach (var branch in branches)
-            if (branch != null) earned += branch.ApplyOffline(seconds);
+        while (from < to)
+        {
+            long next = Events.NextExpiry(from, to);
+            RefreshBonuses(from);
+            foreach (var branch in branches)
+                if (branch != null) earned += branch.ApplyOffline(next - from);
+            from = next;
+        }
+        RefreshBonuses(Now);
 
         _offlineSeconds = seconds;
         _offlineEarned  = earned;
@@ -122,8 +148,58 @@ public class GameManager : MonoBehaviour
     // Відкрито бізнес або куплено апгрейд
     public void NotifyLevelsChanged()
     {
-        Synergies.Refresh();
+        RefreshBonuses(Now);
         NotifyMoneyChanged();
+    }
+
+    void RefreshBonuses(long now)
+    {
+        Synergies.Refresh();
+        Events.ApplyEffects(now);
+    }
+
+    // ---- Випадкові події ----
+
+    // Зберігаємо одразу, щоб перезапуск гри не скасовував подію
+    void OnEventsChanged()
+    {
+        RefreshBonuses(Now);
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+    }
+
+    public bool PayEventFine()
+    {
+        if (!Events.PayFine(Now)) return false;
+        OnEventsChanged();
+        return true;
+    }
+
+    public void AcceptEvent()
+    {
+        Events.Accept(Now);
+        OnEventsChanged();
+    }
+
+    // Платить гілка, відкрита на екрані "Бізнеси"
+    public void BuyProtection(ProtectionDefinition protection)
+    {
+        if (Events.BuyProtection(protection, currentBranch, Now)) OnEventsChanged();
+    }
+
+    // Для меню в редакторі: без розкладу й обмежень частоти
+    public bool TriggerEvent(string id)
+    {
+        if (!Events.Trigger(EventDefinitions.FindEvent(id), Now, true)) return false;
+        OnEventsChanged();
+        return true;
+    }
+
+    // Для меню перевірки: без захисту видно вікна зі штрафом
+    public void ClearProtections()
+    {
+        Events.State.protections.Clear();
+        OnEventsChanged();
     }
 
     public void SetCurrentBranch(Branch branch)

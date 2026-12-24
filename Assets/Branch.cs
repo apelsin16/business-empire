@@ -73,7 +73,7 @@ public class Branch : MonoBehaviour
     {
         double perSecond = 0;
         foreach (var business in Businesses)
-            if (business.isUnlocked && business.data.cycleTime > 0)
+            if (business.isUnlocked && !business.IsStopped && business.data.cycleTime > 0)
                 perSecond += business.data.baseIncome * business.incomeFactor / business.data.cycleTime;
         return perSecond * TAP_SECONDS;
     }
@@ -119,6 +119,7 @@ public class Branch : MonoBehaviour
     // Гравець сам забирає касу — безкоштовно
     public void Collect(BusinessState business)
     {
+        if (business.IsCashFrozen) return;
         double amount = business.TakeCash();
         if (amount > 0) AddMoney(amount);
     }
