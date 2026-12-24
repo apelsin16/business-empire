@@ -5,7 +5,7 @@ using UnityEngine.UI;
 // Картка бізнесу: лише показує BusinessState і передає натискання в гілку
 public class BusinessCard : MonoBehaviour
 {
-    private const float OPEN_HEIGHT   = 546f;
+    private const float OPEN_HEIGHT   = 594f;
     private const float LOCKED_HEIGHT = 200f;
     private const float ART_HEIGHT    = 246f;
     private const float ART_RATIO     = 480f / 108f;
@@ -22,6 +22,7 @@ public class BusinessCard : MonoBehaviour
     private GameObject _open;
     private Image _art;
     private TMP_Text _level;
+    private TMP_Text _improvement;
     private RectTransform _cashFill;
     private TMP_Text _cash;
     private TMP_Text _note;
@@ -76,15 +77,48 @@ public class BusinessCard : MonoBehaviour
         _level.alignment = TextAlignmentOptions.MidlineRight;
         _level.color     = Theme.Muted;
 
+        BuildImprovement(root);
         BuildCashBar(root);
 
         _collect = UIFactory.Button(root, () => _branch.Collect(_state));
         _collect.SetStyle(Theme.Earn);
         _collect.SetFont(Theme.Bold, 36);
         PlaceHalf(_collect, 0);
-        _upgrade = UIFactory.Button(root, () => _branch.Upgrade(_state));
+        _upgrade = UIFactory.Button(root, Upgrade);
         PlaceHalf(_upgrade, 1);
         return root.gameObject;
+    }
+
+    // Рядок із наступним покращенням; натискання показує всі
+    void BuildImprovement(Transform root)
+    {
+        var row = UIFactory.Create("Improvement", root, typeof(Image), typeof(Button));
+        UIFactory.Top(row, 320, 52, SIDE, SIDE);
+        row.GetComponent<Image>().color = Color.clear;
+        row.GetComponent<Button>().onClick.AddListener(() => ImprovementsPopup.Show(_state));
+
+        _improvement = UIFactory.Text(row, 30);
+        UIFactory.Stretch(_improvement.rectTransform);
+        _improvement.rectTransform.offsetMax = new Vector2(-48, 0);
+        _improvement.color = Theme.Muted;
+        UIFactory.ShrinkToFit(_improvement, 22);
+
+        var arrow = UIFactory.Create("Arrow", row, typeof(Image));
+        arrow.anchorMin = arrow.anchorMax = arrow.pivot = new Vector2(1, 0.5f);
+        arrow.sizeDelta = new Vector2(32, 32);
+        var image = arrow.GetComponent<Image>();
+        image.sprite         = Theme.Icon("arrow");
+        image.color          = Theme.Muted;
+        image.preserveAspect = true;
+        image.raycastTarget  = false;
+    }
+
+    void Upgrade()
+    {
+        if (!_branch.Upgrade(_state)) return;
+        int got = Improvements.At(_state.level);
+        if (got >= 0)
+            Toast.Show($"{Improvements.Name(_state, got)}!\n{Improvements.Details(_state, got)}");
     }
 
     // Малюнок заповнює верх картки; зайве по краях обрізає маска
@@ -120,7 +154,7 @@ public class BusinessCard : MonoBehaviour
     void BuildCashBar(Transform root)
     {
         var bar = UIFactory.Create("Cash", root);
-        UIFactory.Top(bar, 336, 55, SIDE, SIDE);
+        UIFactory.Top(bar, 384, 55, SIDE, SIDE);
 
         _cashFill = UIFactory.Bar(bar, Theme.Money, 27);
         UIFactory.Stretch((RectTransform)_cashFill.parent);
@@ -142,7 +176,7 @@ public class BusinessCard : MonoBehaviour
     {
         const float gap = 11f;
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, 410, 106, half == 0 ? SIDE : gap, half == 0 ? gap : SIDE);
+        UIFactory.Top(rect, 458, 106, half == 0 ? SIDE : gap, half == 0 ? gap : SIDE);
         rect.anchorMin = new Vector2(half * 0.5f, 1);
         rect.anchorMax = new Vector2(half * 0.5f + 0.5f, 1);
     }
@@ -198,6 +232,11 @@ public class BusinessCard : MonoBehaviour
         UIFactory.SetLabel(_collect, Loc.T(_state.hasManager ? "manager" : "collect"));
         UIFactory.SetLabel(_upgrade, $"{Loc.T("upgrade")}\n{Loc.Money(_state.UpgradeCost)}");
         _upgrade.interactable = _branch.branchMoney >= _state.UpgradeCost;
+
+        int next = Improvements.Next(_state.level);
+        _improvement.text = next < Improvements.Levels.Length
+            ? Loc.T("improvement_next", Improvements.Levels[next], Improvements.Name(_state, next))
+            : Loc.T("improvements_done");
 
         _art.sprite = _state.Picture;
 
