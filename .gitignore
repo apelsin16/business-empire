@@ -15,6 +15,11 @@ sysinfo.txt
 *.unitypackage
 crashlytics-build.properties
 Assets/AddressableAssetsData/**/addressables_content_state.bin
+# Створюється під час кожної збірки
+Assets/AddressableAssetsData/Android/
+Assets/AddressableAssetsData/Android.meta
+Assets/AddressableAssetsData/link.xml
+Assets/AddressableAssetsData/link.xml.meta
 
 # Visual Studio / Rider
 .vs/
