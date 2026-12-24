@@ -5,7 +5,7 @@ using UnityEngine;
 // Працює лише під час Play, у збірку гри не потрапляє.
 public static class EventsMenu
 {
-    private const string ROOT = "Business Empire/Викликати подію/";
+    private const string ROOT = "Бізнес по-українськи/Викликати подію/";
 
     [MenuItem(ROOT + "Санепідемстанція")]    static void Sanitary() => Trigger("sanitary");
     [MenuItem(ROOT + "Пожежна перевірка")]   static void Fire()     => Trigger("fire");
@@ -16,7 +16,7 @@ public static class EventsMenu
     [MenuItem(ROOT + "Кращий бізнес району")] static void Award()   => Trigger("award");
     [MenuItem(ROOT + "Вигідний постачальник")] static void Supplier() => Trigger("supplier");
 
-    [MenuItem("Business Empire/Зняти весь захист")]
+    [MenuItem("Бізнес по-українськи/Зняти весь захист")]
     static void ClearProtections()
     {
         if (IsPlaying()) GameManager.Instance.ClearProtections();

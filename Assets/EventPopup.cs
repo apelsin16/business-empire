@@ -33,7 +33,7 @@ public class EventPopup : MonoBehaviour
         UIFactory.SetLabel(accept, pending.fine > 0
             ? Loc.T($"event_{definition.id}_refuse", definition.hours)
             : Loc.T("event_ok"));
-        if (pending.fine > 0) accept.image.color = Color.gray;
+        accept.SetStyle(pending.fine > 0 ? Theme.Quiet : Theme.Earn);
     }
 
     void Update()

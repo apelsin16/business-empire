@@ -261,7 +261,7 @@ public class GameEvents
         var targets = new List<(Branch, BusinessState)>();
         foreach (var branch in _branches)
         {
-            if (branch == null || branch.data == null) continue;
+            if (branch == null || branch.data == null || !branch.IsOpen) continue;
             if (definition.targetBranch != null && branch.data.branchNameKey != definition.targetBranch) continue;
             foreach (var business in branch.Businesses)
             {

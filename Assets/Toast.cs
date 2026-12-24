@@ -16,12 +16,13 @@ public static class Toast
         panel.sizeDelta        = new Vector2(780, 130);
         panel.anchoredPosition = new Vector2(0, 250);
         var image = panel.GetComponent<Image>();
-        image.color         = new Color(0.15f, 0.45f, 0.25f, 0.95f);
+        UIFactory.Round(image, Theme.Positive, 40);
         image.raycastTarget = false;
 
         var text = UIFactory.Text(panel, 32);
         UIFactory.Stretch(text.rectTransform);
         text.alignment = TextAlignmentOptions.Center;
+        text.color     = Color.white;
         text.text      = message;
         Object.Destroy(panel.gameObject, SECONDS);
     }

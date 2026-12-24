@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewBranch", menuName = "Business Empire/Branch Data")]
+[CreateAssetMenu(fileName = "NewBranch", menuName = "Бізнес по-українськи/Branch Data")]
 public class BranchData : ScriptableObject
 {
     [Header("Ідентифікація")]

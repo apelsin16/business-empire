@@ -1,37 +1,40 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 // Список синергій під картками бізнесів: видно з самого початку, які бонуси можна відкрити
 public class SynergiesUI : MonoBehaviour
 {
-    private static readonly Color ActiveColor   = new Color(0.45f, 0.85f, 0.5f);
-    private static readonly Color InactiveColor = new Color(0.75f, 0.75f, 0.75f);
+    private const float ROW_HEIGHT = 44f;
 
-    private const float ROW_HEIGHT = 80f;
+    private TMP_Text[] _bonuses;
+    private TMP_Text[] _progress;
 
-    private TMP_Text[] _rows;
-
-    // top — відступ від верху батьківського екрана
-    public static void Create(Transform parent, float top)
+    public static Transform Create(Transform list)
     {
-        var rect = UIFactory.Create("Synergies", parent, typeof(UnityEngine.UI.VerticalLayoutGroup));
-        rect.anchorMin = new Vector2(0, 1);
-        rect.anchorMax = new Vector2(1, 1);
-        rect.pivot     = new Vector2(0.5f, 1);
-        rect.anchoredPosition = new Vector2(0, -top);
-        rect.sizeDelta = new Vector2(-20, Synergies.All.Length * (ROW_HEIGHT + 10));
-
-        var layout = rect.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
-        layout.spacing = 10;
+        var rect = UIFactory.Create("Synergies", list, typeof(VerticalLayoutGroup));
+        var layout = rect.GetComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset(10, 10, 10, 0);
+        layout.spacing = 14;
         layout.childForceExpandHeight = false;
         rect.gameObject.AddComponent<SynergiesUI>();
+        return rect;
     }
 
     void Awake()
     {
-        _rows = new TMP_Text[Synergies.All.Length];
-        for (int i = 0; i < _rows.Length; i++)
-            _rows[i] = UIFactory.Text(UIFactory.Row(transform, ROW_HEIGHT), 28);
+        UIFactory.Title(transform, 36, 0, 50).text = Loc.T("synergies_title");
+
+        _bonuses  = new TMP_Text[Synergies.All.Length];
+        _progress = new TMP_Text[Synergies.All.Length];
+        for (int i = 0; i < _bonuses.Length; i++)
+        {
+            var row = UIFactory.Create("Row", transform, typeof(HorizontalLayoutGroup));
+            row.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+            _bonuses[i]  = UIFactory.Text(row, 32, 0, ROW_HEIGHT);
+            _progress[i] = UIFactory.Text(row, 32, UIFactory.AUTO, ROW_HEIGHT);
+            UIFactory.ShrinkToFit(_bonuses[i], 24);
+        }
     }
 
     void OnEnable()
@@ -48,18 +51,17 @@ public class SynergiesUI : MonoBehaviour
     void Refresh()
     {
         var synergies = GameManager.Instance.Synergies;
-        for (int i = 0; i < _rows.Length; i++)
+        for (int i = 0; i < _bonuses.Length; i++)
         {
             var synergy = Synergies.All[i];
             var source  = synergies.FindBranch(synergy.sourceBranch);
             if (source == null) continue;
 
             bool active = synergies.IsActive(synergy);
-            string progress = active
-                ? Loc.T("synergy_active")
-                : $"{source.Level}/{synergy.requiredLevel}";
-            _rows[i].text  = $"{source.GetLocalizedName()} ({progress}): {Loc.T(synergy.textKey, synergy.value * 100)}";
-            _rows[i].color = active ? ActiveColor : InactiveColor;
+            _bonuses[i].text  = Loc.T(synergy.textKey, synergy.value * 100);
+            _progress[i].text = $"{source.GetLocalizedName()} " +
+                (active ? Loc.T("synergy_active") : $"{source.Level}/{synergy.requiredLevel}");
+            _bonuses[i].color = _progress[i].color = active ? Theme.Positive : Theme.Ink;
         }
     }
 }

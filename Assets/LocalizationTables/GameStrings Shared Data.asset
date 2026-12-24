@@ -447,6 +447,82 @@ MonoBehaviour:
     m_Key: status_frozen
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000405504
+    m_Key: branch_money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000409600
+    m_Key: synergies_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000413696
+    m_Key: income_per_cycle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000417792
+    m_Key: cash_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000421888
+    m_Key: forbes_soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000425984
+    m_Key: nav_business
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000430080
+    m_Key: nav_managers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000434176
+    m_Key: nav_finances
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000438272
+    m_Key: nav_forbes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000442368
+    m_Key: nav_profile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000446464
+    m_Key: branch_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000450560
+    m_Key: branch_locked_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000454656
+    m_Key: branch_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000458752
+    m_Key: transfer_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000462848
+    m_Key: managers_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000466944
+    m_Key: manager_collects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000471040
+    m_Key: manager_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000475136
+    m_Key: accounts_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000479232
+    m_Key: transfer_title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

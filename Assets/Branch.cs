@@ -11,6 +11,10 @@ public class Branch : MonoBehaviour
     public double branchMoney = 0;
     [HideInInspector] public bool isUnlocked = false;
 
+    // Стартова гілка (ціна 0) відкрита завжди, решту треба купити.
+    // Закрита гілка не заробляє і не бере участі в синергіях, подіях та переказах
+    public bool IsOpen => isUnlocked || data == null || data.unlockCost <= 0;
+
     private List<BusinessState> _businesses;
 
     // Стани бізнесів у порядку відкриття. Створюються при першому зверненні,
@@ -44,6 +48,7 @@ public class Branch : MonoBehaviour
         get
         {
             int level = 0;
+            if (!IsOpen) return level;
             foreach (var business in Businesses)
                 if (business.isUnlocked) level += business.level;
             return level;
@@ -53,6 +58,7 @@ public class Branch : MonoBehaviour
     // Викликає GameManager для всіх гілок, незалежно від того, яка на екрані
     public void Tick(double dt)
     {
+        if (!IsOpen) return;
         double collected = 0;
         foreach (var business in Businesses)
             collected += business.Tick(dt);
@@ -62,6 +68,7 @@ public class Branch : MonoBehaviour
     // Повертає зароблене менеджерами за час відсутності
     public double ApplyOffline(double seconds)
     {
+        if (!IsOpen) return 0;
         double collected = 0;
         foreach (var business in Businesses)
             collected += business.ApplyOffline(seconds);
@@ -71,6 +78,7 @@ public class Branch : MonoBehaviour
 
     public double GetIncomePerTap()
     {
+        if (!IsOpen) return 0;
         double perSecond = 0;
         foreach (var business in Businesses)
             if (business.isUnlocked && !business.IsStopped && business.data.cycleTime > 0)
@@ -131,6 +139,17 @@ public class Branch : MonoBehaviour
         return -1;
     }
 
+    // ---- Відкриття гілки ----
+
+    // Платить інша, вже відкрита гілка. Це покупка, а не переказ, тому без податку
+    public bool Open(Branch payer)
+    {
+        if (IsOpen || payer == null || !payer.IsOpen || !payer.SpendMoney(data.unlockCost)) return false;
+        isUnlocked = true;
+        GameManager.Instance?.NotifyLevelsChanged();
+        return true;
+    }
+
     // ---- Рахунок гілки ----
 
     public void AddMoney(double amount)
@@ -150,7 +169,7 @@ public class Branch : MonoBehaviour
     // Переказ в іншу гілку з прогресивним податком
     public bool TransferTo(Branch target, double amount)
     {
-        if (target == null || target == this || amount <= 0 || branchMoney < amount) return false;
+        if (target == null || target == this || !target.IsOpen || !IsOpen || amount <= 0 || branchMoney < amount) return false;
         branchMoney -= amount;
         target.AddMoney(TransferTax.GetReceived(amount, GameManager.Instance.Synergies.TaxFactor));
         return true;

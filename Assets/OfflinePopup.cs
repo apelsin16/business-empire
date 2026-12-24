@@ -13,6 +13,7 @@ public static class OfflinePopup
             Loc.T("offline_income", minutes / 60, minutes % 60, Loc.Money(earned));
 
         var button = UIFactory.Button(panel, () => Object.Destroy(root));
+        button.SetStyle(Theme.Earn);
         UIFactory.SetLabel(button, Loc.T("collect"));
     }
 }

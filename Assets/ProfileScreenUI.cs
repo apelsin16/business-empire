@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,35 +8,59 @@ using UnityEngine.UI;
 public class ProfileScreenUI : MonoBehaviour
 {
     private const float REFRESH_SECONDS = 10f; // час, що лишився, показуємо з точністю до хвилини
+    private const float ACTION_WIDTH    = 260f;
+    private const float DATE_WIDTH      = 190f;
 
     private class ProtectionRow
     {
         public ProtectionDefinition definition;
-        public TMP_Text label;
-        public Button button;
+        public GameButton buy;
+        public TMP_Text active;
     }
 
     private readonly List<ProtectionRow> _protections = new List<ProtectionRow>();
-    private TMP_Text _protectionTitle;
-    private TMP_Text _effects;
-    private TMP_Text _journal;
+    private TMP_Text _payer;
+    private Transform _effects;
+    private Transform _journal;
+    private string _shownEffects;
+    private string _shownJournal;
     private float _timer;
 
     void Awake()
     {
         var content = UIFactory.ScrollList(transform);
 
-        _protectionTitle = UIFactory.Text(content, 34, 0, 100);
+        UIFactory.Title(content, 41).text = Loc.T("protection_title");
+        _payer = UIFactory.Text(content, 32);
         foreach (var definition in EventDefinitions.Protections)
-        {
-            var row  = UIFactory.Row(content, 130);
-            var view = new ProtectionRow { definition = definition, label = UIFactory.Text(row, 30) };
-            view.button = UIFactory.Button(row, () => GameManager.Instance.BuyProtection(view.definition), 300);
-            _protections.Add(view);
-        }
+            _protections.Add(BuildProtection(content, definition));
 
-        _effects = UIFactory.Text(UIFactory.Row(content, 0), 28);
-        _journal = UIFactory.Text(UIFactory.Row(content, 0), 28);
+        _effects = UIFactory.Card(content);
+        _journal = UIFactory.Card(content);
+    }
+
+    static ProtectionRow BuildProtection(Transform content, ProtectionDefinition definition)
+    {
+        var row  = UIFactory.Row(content, 162);
+        var view = new ProtectionRow { definition = definition };
+
+        var icon = UIFactory.Create("Icon", row, typeof(Image), typeof(LayoutElement));
+        icon.GetComponent<Image>().sprite         = Theme.Icon("protection_" + definition.id);
+        icon.GetComponent<Image>().preserveAspect = true;
+        var iconSize = icon.GetComponent<LayoutElement>();
+        iconSize.minWidth = iconSize.preferredWidth = 100;
+
+        UIFactory.Caption(row, Loc.T("protection_" + definition.id)).text =
+            Loc.T($"protection_{definition.id}_text");
+
+        view.buy = UIFactory.Button(row, () => GameManager.Instance.BuyProtection(definition), ACTION_WIDTH);
+        UIFactory.SetLabel(view.buy, $"{Loc.Money(definition.cost)}\n<size=85%>" +
+            (definition.days > 0 ? Loc.T("days", definition.days) : Loc.T("forever")) + "</size>");
+
+        view.active = UIFactory.Title(row, 32, ACTION_WIDTH);
+        view.active.alignment = TextAlignmentOptions.Center;
+        view.active.color     = Theme.Positive;
+        return view;
     }
 
     void OnEnable()
@@ -60,63 +83,89 @@ public class ProfileScreenUI : MonoBehaviour
     void Refresh()
     {
         _timer = 0;
-        var gm     = GameManager.Instance;
-        var events = gm.Events;
+        var events = GameManager.Instance.Events;
+        var payer  = GameManager.Instance.currentBranch;
         long now   = GameManager.Now;
-        var payer  = gm.currentBranch;
 
-        _protectionTitle.text = $"{Loc.T("protection_title")}\n<size=80%>" +
-            $"{Loc.T("protection_payer", payer.GetLocalizedName(), Loc.Money(payer.branchMoney))}</size>";
-
+        _payer.text = Loc.T("protection_payer", payer.GetLocalizedName(), Loc.Money(payer.branchMoney));
         foreach (var row in _protections)
         {
             string id   = row.definition.id;
             bool active = events.HasProtection(id, now);
             long until  = events.GetProtectionUntil(id);
-            row.label.text = $"{Loc.T("protection_" + id)}\n<size=80%>{Loc.T($"protection_{id}_text")}</size>";
-            UIFactory.SetLabel(row.button, !active
-                ? $"{Loc.Money(row.definition.cost)}\n<size=80%>{Period(row.definition)}</size>"
-                : until == 0 ? Loc.T("protection_active") : Loc.T("protection_active_for", Loc.Duration(until - now)));
-            row.button.interactable = !active && payer.branchMoney >= row.definition.cost;
+            row.buy.gameObject.SetActive(!active);
+            row.active.gameObject.SetActive(active);
+            row.buy.interactable = payer.branchMoney >= row.definition.cost;
+            if (active)
+                row.active.text = until == 0
+                    ? Loc.T("protection_active")
+                    : Loc.T("protection_active_for", Loc.Duration(until - now));
         }
 
-        var lines = new List<string>();
-        foreach (var effect in events.State.effects)
-        {
-            string time = effect.until == 0 ? Loc.T("forever") : Loc.Duration(effect.until - now);
-            lines.Add($"{EventTitle(effect.eventId, effect.business)}: {time}");
-        }
-        SetList(_effects, "effects_title", lines);
-
-        lines.Clear();
-        foreach (var entry in events.State.journal)
-        {
-            string date = DateTimeOffset.FromUnixTimeSeconds(entry.at).ToLocalTime().ToString("dd.MM HH:mm");
-            lines.Add($"{date}  {EventTitle(entry.eventId, entry.business)}: {Loc.T(entry.outcome)}");
-        }
-        SetList(_journal, "journal_title", lines);
+        ShowEffects(events.State.effects, now);
+        ShowJournal(events.State.journal);
     }
 
-    static string Period(ProtectionDefinition definition) =>
-        definition.days > 0 ? Loc.T("days", definition.days) : Loc.T("forever");
+    void ShowEffects(List<EventsState.Occurrence> effects, long now)
+    {
+        var lines = new List<(string, string)>();
+        foreach (var effect in effects)
+            lines.Add((EventTitle(effect.eventId, effect.business),
+                effect.until == 0 ? Loc.T("forever") : Loc.Duration(effect.until - now)));
+        if (!Changed(lines, ref _shownEffects)) return;
+
+        StartList(_effects, "effects_title", lines.Count);
+        foreach (var (title, time) in lines)
+        {
+            var value = UIFactory.Pair(_effects, 32, title);
+            value.text  = time;
+            value.color = Theme.Muted;
+        }
+    }
+
+    void ShowJournal(List<EventsState.JournalEntry> journal)
+    {
+        var lines = new List<(string, string)>();
+        foreach (var entry in journal)
+            lines.Add((DateTimeOffset.FromUnixTimeSeconds(entry.at).ToLocalTime().ToString("dd.MM HH:mm"),
+                $"{EventTitle(entry.eventId, entry.business)}: {Loc.T(entry.outcome)}"));
+        if (!Changed(lines, ref _shownJournal)) return;
+
+        StartList(_journal, "journal_title", lines.Count);
+        foreach (var (date, text) in lines)
+        {
+            var line = UIFactory.Line(_journal);
+            var dateText = UIFactory.Text(line, 30, DATE_WIDTH);
+            dateText.alignment = TextAlignmentOptions.TopLeft;
+            dateText.color     = Theme.Muted;
+            dateText.text      = date;
+            UIFactory.Text(line, 30).text = text;
+        }
+    }
+
+    // Оновлюємося з кожною зміною грошей, а рядки перебудовуємо, лише коли змінився зміст
+    static bool Changed(List<(string, string)> lines, ref string shown)
+    {
+        string content = string.Join("\n", lines);
+        if (content == shown) return false;
+        shown = content;
+        return true;
+    }
+
+    static void StartList(Transform card, string titleKey, int count)
+    {
+        UIFactory.Clear(card);
+        UIFactory.Title(card, 41).text = Loc.T(titleKey);
+        if (count > 0) return;
+        var empty = UIFactory.Text(card, 32);
+        empty.text  = Loc.T("list_empty");
+        empty.color = Theme.Muted;
+    }
 
     static string EventTitle(string eventId, string business)
     {
         string title = Loc.T("event_" + eventId);
         bool shared  = EventDefinitions.FindEvent(eventId)?.effect == EventEffect.UpgradeCost;
         return shared ? title : $"{title} ({Loc.T(business)})";
-    }
-
-    static void SetList(TMP_Text text, string titleKey, List<string> lines)
-    {
-        var builder = new StringBuilder($"<size=120%>{Loc.T(titleKey)}</size>");
-        if (lines.Count == 0) builder.Append('\n').Append(Loc.T("list_empty"));
-        foreach (string line in lines) builder.Append('\n').Append(line);
-        text.text = builder.ToString();
-
-        // Висота рядка списку — за текстом, довгі рядки переносяться
-        var row = (RectTransform)text.transform.parent;
-        float width = Mathf.Max(100, ((RectTransform)row.parent).rect.width - 100);
-        row.GetComponent<LayoutElement>().preferredHeight = text.GetPreferredValues(text.text, width, 0).y + 40;
     }
 }

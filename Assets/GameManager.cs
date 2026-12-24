@@ -128,13 +128,13 @@ public class GameManager : MonoBehaviour
         SaveSystem.Save(); // ПК / редактор
     }
 
-    // Сума всіх рахунків гілок + особистий (для Forbes)
+    // Сума рахунків відкритих гілок + особистий (для Forbes)
     public double GetTotalAssets()
     {
         double total = personalMoney;
         if (branches != null)
             foreach (var branch in branches)
-                if (branch != null)
+                if (branch != null && branch.IsOpen)
                     total += branch.branchMoney;
         return total;
     }
@@ -200,6 +200,14 @@ public class GameManager : MonoBehaviour
     {
         Events.State.protections.Clear();
         OnEventsChanged();
+    }
+
+    // Гроші вже списано, тож зберігаємо одразу
+    public bool OpenBranch(Branch branch)
+    {
+        if (!branch.Open(currentBranch)) return false;
+        SaveSystem.Save();
+        return true;
     }
 
     public void SetCurrentBranch(Branch branch)
