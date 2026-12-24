@@ -17,6 +17,7 @@ public class MainUI : MonoBehaviour
 
         if (GameManager.Instance.OpenBranchCount > 0) BuildGame();
         else StartScreenUI.Create(transform, BuildGame);
+        LaunchScreenUI.Create(transform);
     }
 
     void BuildGame()

@@ -22,6 +22,35 @@ public static class EventsMenu
         if (IsPlaying()) GameManager.Instance.ClearProtections();
     }
 
+    [MenuItem("Бізнес по-українськи/Найняти менеджера безкоштовно")]
+    static void HireForFree()
+    {
+        if (!IsPlaying()) return;
+        var branch   = GameManager.Instance.currentBranch;
+        var business = branch == null ? null : System.Linq.Enumerable.FirstOrDefault(branch.Businesses,
+            candidate => candidate.isUnlocked && !candidate.hasManager);
+        if (business == null)
+        {
+            EditorUtility.DisplayDialog("Менеджери", "У цій гілці немає відкритого бізнесу без менеджера.", "OK");
+            return;
+        }
+        branch.AddMoney(business.ManagerCost); // рівно на найм, рахунок гілки не зміниться
+        branch.HireManager(business);
+    }
+
+    [MenuItem("Бізнес по-українськи/Ніби мене не було/Пів дня")]    static void AwayHalfDay()  => PretendAway(0.5);
+    [MenuItem("Бізнес по-українськи/Ніби мене не було/Добу")]        static void AwayDay()      => PretendAway(1);
+    [MenuItem("Бізнес по-українськи/Ніби мене не було/Три дні")]     static void AwayThreeDays() => PretendAway(3);
+
+    static void PretendAway(double days)
+    {
+        if (!IsPlaying()) return;
+        bool hired = System.Array.Exists(GameManager.Instance.branches, branch =>
+            branch.IsOpen && System.Linq.Enumerable.Any(branch.Businesses, business => business.hasManager));
+        if (hired) GameManager.Instance.PretendAway(days);
+        else EditorUtility.DisplayDialog("Менеджери", "Спершу найміть менеджера. Для перевірки є пункт меню «Найняти менеджера безкоштовно».", "OK");
+    }
+
     static bool IsPlaying()
     {
         if (Application.isPlaying && GameManager.Instance != null) return true;

@@ -36,6 +36,9 @@ public class GameManager : MonoBehaviour
     public Synergies Synergies { get; private set; }
     public GameEvents Events { get; private set; }
 
+    // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
+    public bool HasFreeBonus { get; set; }
+
     public static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
     // Події — UI підписується і оновлюється тільки при змінах
@@ -53,6 +56,7 @@ public class GameManager : MonoBehaviour
     private DateTime? _pausedAt;
     private double _offlineSeconds;
     private double _offlineEarned;
+    private bool _managersMissOwner;
 
     void Awake()
     {
@@ -64,7 +68,7 @@ public class GameManager : MonoBehaviour
         Events    = new GameEvents(branches, Synergies);
         double away = SaveSystem.Load();
         currentBranch = Array.Find(branches, b => b != null && b.IsOpen); // null у новій грі
-        ApplyOffline(away);
+        ReturnAfter(away);
         RefreshBonuses(Now);
     }
 
@@ -78,7 +82,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        ShowOfflinePopup();
+        ShowReturnPopups();
 
         Events.OnPending += EventPopup.Show;
         Events.OnBlocked += entry => Toast.Show(
@@ -118,9 +122,36 @@ public class GameManager : MonoBehaviour
         {
             double seconds = (DateTime.UtcNow - _pausedAt.Value).TotalSeconds;
             _pausedAt = null;
-            ApplyOffline(seconds);
-            ShowOfflinePopup();
+            ReturnAfter(seconds);
+            ShowReturnPopups();
         }
+    }
+
+    void ReturnAfter(double seconds)
+    {
+        ApplyOffline(seconds); // ще зі старим настроєм
+        MissOwner(seconds);
+    }
+
+    void MissOwner(double seconds)
+    {
+        bool needBonus = false;
+        foreach (var branch in branches)
+            foreach (var business in branch.Businesses)
+            {
+                business.MissOwner(seconds);
+                needBonus |= business.NeedsBonus;
+            }
+        if (!needBonus || ManagerMoods.AfterAway(seconds) < ManagerMood.Sad) return;
+        HasFreeBonus = true;
+        _managersMissOwner = true;
+    }
+
+    void ShowReturnPopups()
+    {
+        if (_managersMissOwner) MoodPopup.Show();
+        _managersMissOwner = false;
+        ShowOfflinePopup(); // поверх листа від менеджера
     }
 
     void ApplyOffline(double seconds)
@@ -241,6 +272,26 @@ public class GameManager : MonoBehaviour
         SetCurrentBranch(branch);
         NotifyLevelsChanged();
         SaveSystem.Save();
+    }
+
+    // ---- Менеджери ----
+
+    public double GetBonusCost(BusinessState business) => HasFreeBonus ? 0 : business.BonusCost;
+
+    public void GiveBonus(Branch branch, BusinessState business)
+    {
+        if (!branch.GiveBonus(business, GetBonusCost(business))) return;
+        HasFreeBonus = false;
+        NotifyMoneyChanged(); // решта премій уже платні
+        SaveSystem.Save();
+    }
+
+    // Для меню перевірки: ніби гравця не було стільки днів
+    public void PretendAway(double days)
+    {
+        MissOwner(days * 24 * 3600);
+        NotifyMoneyChanged();
+        ShowReturnPopups();
     }
 
     // Гроші вже списано, тож зберігаємо одразу

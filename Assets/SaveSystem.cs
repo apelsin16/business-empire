@@ -22,6 +22,7 @@ public static class SaveSystem
         public double personalMoney;
         public int diamonds;
         public int forbesRank;
+        public bool freeBonus;
         public EventsState events;
         public List<BranchSave> branches = new List<BranchSave>();
     }
@@ -44,6 +45,7 @@ public static class SaveSystem
         public double cash;
         public bool manager;
         public int till;
+        public int mood;
     }
 
     public static void Save()
@@ -58,6 +60,7 @@ public static class SaveSystem
             personalMoney = gm.personalMoney,
             diamonds      = gm.diamonds,
             forbesRank    = gm.forbesRank,
+            freeBonus     = gm.HasFreeBonus,
             events        = gm.Events.State
         };
 
@@ -78,7 +81,8 @@ public static class SaveSystem
                     level = b.level,
                     cash = b.cashRegister,
                     manager = b.hasManager,
-                    till = b.tillLevel
+                    till = b.tillLevel,
+                    mood = (int)b.mood
                 });
             save.branches.Add(branchSave);
         }
@@ -102,6 +106,7 @@ public static class SaveSystem
         gm.personalMoney = save.personalMoney;
         gm.diamonds      = save.diamonds;
         gm.forbesRank    = save.forbesRank;
+        gm.HasFreeBonus  = save.freeBonus;
 
         foreach (var branch in gm.branches)
         {
@@ -121,6 +126,7 @@ public static class SaveSystem
                 b.cashRegister = businessSave.cash;
                 b.hasManager   = businessSave.manager;
                 b.tillLevel    = businessSave.till;
+                b.mood         = (ManagerMood)businessSave.mood;
             }
         }
 
