@@ -239,6 +239,22 @@ MonoBehaviour:
     m_Key: diamonds
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000192512
+    m_Key: synergy_active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000196608
+    m_Key: synergy_food_income
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000200704
+    m_Key: synergy_upgrade_cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000204800
+    m_Key: synergy_transfer_tax
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

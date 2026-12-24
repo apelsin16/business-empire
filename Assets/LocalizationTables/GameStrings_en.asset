@@ -242,6 +242,22 @@ MonoBehaviour:
     m_Localized: "Diamonds"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000000192512
+    m_Localized: "active"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000196608
+    m_Localized: "+{0}% Food income"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000200704
+    m_Localized: "-{0}% upgrade cost"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000000204800
+    m_Localized: "-{0}% transfer tax"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
