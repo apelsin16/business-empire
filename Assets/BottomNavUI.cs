@@ -20,7 +20,7 @@ public class BottomNavUI : MonoBehaviour
 
     [Header("Кольори табів")]
     public Color activeColor = new Color(0.13f, 0.59f, 0.95f);   // синій
-    public Color inactiveColor = new Color(0.6f, 0.6f, 0.6f);     // сірий
+    public Color inactiveColor = new Color(0.6f, 0.6f, 0.6f);     // сірий текст
 
     private Button[] allButtons;
     private GameObject[] allScreens;
@@ -70,15 +70,15 @@ public class BottomNavUI : MonoBehaviour
         {
             if (allButtons[i] == null) continue;
 
-            // Змінюємо колір тексту кнопки
+            bool active = i == index;
+
             TMP_Text label = allButtons[i].GetComponentInChildren<TMP_Text>();
             if (label != null)
-                label.color = (i == index) ? activeColor : inactiveColor;
+                label.color = active ? Color.white : inactiveColor;
 
-            // Змінюємо колір іконки
-            Image icon = allButtons[i].GetComponentInChildren<Image>();
-            if (icon != null)
-                icon.color = (i == index) ? activeColor : inactiveColor;
+            // Image самої кнопки — це її фон, він має відрізнятися від тексту
+            if (allButtons[i].image != null)
+                allButtons[i].image.color = active ? activeColor : UIFactory.PanelColor;
         }
     }
 }

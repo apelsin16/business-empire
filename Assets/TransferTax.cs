@@ -1,3 +1,5 @@
+using System;
+
 // Прогресивний податок на переказ між гілками (GDD 3.1)
 public static class TransferTax
 {
@@ -10,6 +12,10 @@ public static class TransferTax
         return 0.75;
     }
 
+    // Податок у цілих гривнях, щоб сума, податок і отримане сходилися на екрані
+    public static double GetTax(double amount) =>
+        Math.Round(amount * GetRate(amount), MidpointRounding.AwayFromZero);
+
     // Скільки отримає гілка-одержувач
-    public static double GetReceived(double amount) => amount * (1 - GetRate(amount));
+    public static double GetReceived(double amount) => amount - GetTax(amount);
 }
