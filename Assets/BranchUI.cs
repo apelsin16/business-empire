@@ -12,6 +12,9 @@ public class BranchUI : MonoBehaviour
 
     private const float TAB_MIN_WIDTH = 210f;
     private const float TAB_PADDING   = 110f; // з місцем для замка в кутку
+    private const float ALL_WIDTH     = 150f;
+
+    private const int ALL_BRANCHES = -1; // замість номера гілки: список усіх
 
     private Branch[] _branches;
     private readonly List<Image> _tabs = new List<Image>();
@@ -19,6 +22,8 @@ public class BranchUI : MonoBehaviour
     private readonly List<GameObject> _locks = new List<GameObject>();
     private readonly List<GameObject> _cards = new List<GameObject>();
     private ScrollRect _tabScroll;
+    private Image _allTab;
+    private TMP_Text _allLabel;
     private RectTransform _list;
     private Transform _synergies;
 
@@ -54,9 +59,15 @@ public class BranchUI : MonoBehaviour
 
     void BuildTabs()
     {
-        var view = UIFactory.Create("Tabs", transform, typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
-        UIFactory.Top(view, 0, TABS_HEIGHT);
-        view.GetComponent<Image>().color = Theme.Ink;
+        var background = UIFactory.Create("Tabs", transform, typeof(Image));
+        UIFactory.Top(background, 0, TABS_HEIGHT);
+        background.GetComponent<Image>().color = Theme.Ink;
+        BuildAllTab(background);
+
+        var view = UIFactory.Create("Scroll", background, typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+        UIFactory.Stretch(view);
+        view.offsetMax = new Vector2(-ALL_WIDTH - SIDE, 0);
+        view.GetComponent<Image>().color = Theme.Ink; // ловить перетягування
 
         var bar = UIFactory.Create("Content", view, typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
         bar.anchorMin = Vector2.zero;
@@ -70,7 +81,7 @@ public class BranchUI : MonoBehaviour
         _tabScroll.vertical = false;
 
         var layout = bar.GetComponent<HorizontalLayoutGroup>();
-        layout.padding = new RectOffset((int)SIDE, (int)SIDE, 0, 0);
+        layout.padding = new RectOffset((int)SIDE, 14, 0, 0);
         layout.spacing = 14;
 
         for (int i = 0; i < _branches.Length; i++)
@@ -101,6 +112,24 @@ public class BranchUI : MonoBehaviour
         }
     }
 
+    // Завжди на видноті праворуч: на екран вміщаються лише кілька вкладок
+    void BuildAllTab(Transform background)
+    {
+        var tab = UIFactory.Create("AllBranches", background, typeof(Image), typeof(Button));
+        tab.anchorMin = new Vector2(1, 0);
+        tab.anchorMax = Vector2.one;
+        tab.offsetMin = new Vector2(-ALL_WIDTH - SIDE, 0);
+        tab.offsetMax = new Vector2(-SIDE, 0);
+        tab.GetComponent<Button>().onClick.AddListener(() => ShowBranch(ALL_BRANCHES));
+        _allTab = tab.GetComponent<Image>();
+        UIFactory.Round(_allTab, Theme.Tab, 32, true);
+
+        _allLabel = UIFactory.Title(tab, 30);
+        UIFactory.Stretch(_allLabel.rectTransform);
+        _allLabel.alignment = TextAlignmentOptions.Center;
+        _allLabel.text = Loc.T("all_branches").Replace(' ', '\n'); // вузька вкладка, два рядки
+    }
+
     void ShowBranch(int index)
     {
         // Стан бізнесів лишається в Branch, картки створюємо заново
@@ -111,15 +140,29 @@ public class BranchUI : MonoBehaviour
         }
         _cards.Clear();
 
-        var branch = _branches[index];
-        if (branch.IsOpen)
+        bool all   = index == ALL_BRANCHES;
+        var branch = all ? null : _branches[index];
+        if (all)
+            for (int i = 0; i < _branches.Length; i++)
+            {
+                int chosen = i;
+                _cards.Add(BranchRow.Create(_list, _branches[i], () =>
+                {
+                    ShowBranch(chosen);
+                    ScrollToTab(chosen);
+                }));
+            }
+        else if (branch.IsOpen)
             foreach (var business in branch.Businesses)
                 _cards.Add(BusinessCard.Create(_list, branch, business).gameObject);
         else
             _cards.Add(LockedBranchCard.Create(_list, branch, () => ShowBranch(index)));
+        _synergies.gameObject.SetActive(!all);
         _synergies.SetAsLastSibling();
         _list.anchoredPosition = Vector2.zero;
 
+        _allTab.color   = all ? Theme.Sky : Theme.Tab;
+        _allLabel.color = all ? Theme.Ink : Color.white;
         for (int i = 0; i < _tabs.Count; i++)
         {
             _tabs[i].color      = i == index ? Theme.Sky : Theme.Tab;
@@ -128,8 +171,8 @@ public class BranchUI : MonoBehaviour
             _locks[i].GetComponent<Image>().color = i == index ? Theme.Ink : Theme.OnInk;
         }
 
-        // Тап і шапка мають працювати з гілкою, яку видно. Поки гілка закрита,
-        // лишається попередня: вона заробляє і платить за відкриття
-        if (branch.IsOpen) GameManager.Instance.SetCurrentBranch(branch);
+        // Тап і шапка мають працювати з гілкою, яку видно. Поки гілка закрита або видно
+        // список усіх, лишається попередня: вона заробляє і платить за відкриття
+        if (!all && branch.IsOpen) GameManager.Instance.SetCurrentBranch(branch);
     }
 }
