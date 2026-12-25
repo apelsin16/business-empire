@@ -25,6 +25,7 @@ public static class Theme
     public static readonly Color OnInk     = Hex("#C5D5EE"); // другорядний текст на шапці
     public static readonly Color Sky       = Hex("#B9DFF2"); // тло екранів
     public static readonly Color Card      = Color.white;
+    public static readonly Color Paper     = Hex("#FCFBF7"); // папір, на якому намальовано логотип
     public static readonly Color Locked    = Hex("#D3E3EF"); // закритий бізнес
     public static readonly Color Track     = Hex("#DDE6F0"); // порожня частина каси
     public static readonly Color Tab       = Hex("#274272"); // неактивна гілка
