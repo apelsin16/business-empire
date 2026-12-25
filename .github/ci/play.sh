@@ -31,6 +31,6 @@ play loaded
 fi
 for f in shots/*/*.png; do
   [ -f "$f" ] || continue
-  convert "$f" -resize 600x1300\> -quality 80 s.jpg
+  convert "$f" -resize 443x -quality 72 s.jpg
   echo "IMG $name/$(echo "$f" | cut -d/ -f2-)"; base64 -w 3000 s.jpg; echo ENDIMG
 done

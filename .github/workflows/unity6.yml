@@ -7,13 +7,33 @@ on:
     paths: [.github/workflows/unity6.yml]
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 concurrency: iphone
 
 jobs:
+  shaders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v7
+        with: {ref: claude/project-thread-9gk2yv}
+      - run: |
+          set -e
+          mkdir /tmp/pkg /tmp/un
+          docker run --rm -v /tmp/pkg:/out unityci/editor:ubuntu-6000.3.28f1-linux-il2cpp-3. bash -c 'find / -name "TMP Essential Resources.unitypackage" -not -path "/proc/*" 2>/dev/null | tee /dev/stderr | head -1 | xargs -d "\n" -I% cp % /out/p.tgz'
+          tar -xzf /tmp/pkg/p.tgz -C /tmp/un
+          python3 .github/ci/tmp_shaders.py /tmp/un
+          git add -A Assets && git status -s
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -qm "Use the TextMesh Pro shaders that ship with Unity 6"
+          git push -q origin HEAD:claude/project-thread-9gk2yv
+
   players:
+    needs: shaders
     strategy:
       max-parallel: 1
       fail-fast: false
@@ -54,4 +74,4 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers imagemagick openbox xdotool > /dev/null
       - run: |
           mkdir new && tar -xzf "$(find players -name player.tar.gz)" -C new
-          cd new && bash ../.github/ci/play.sh fonts build
+          cd new && bash ../.github/ci/play.sh new build
