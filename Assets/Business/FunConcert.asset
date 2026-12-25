@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: fun_concert
   baseIncome: 22000
-  upgradeCost: 130000
+  upgradeCost: 1300000
   cycleTime: 18
-  unlockCost: 700000
+  unlockCost: 7000000
   cashRegisterMax: 900000
   managerHireCost: 4500000
   collectionCostPercent: 0.05

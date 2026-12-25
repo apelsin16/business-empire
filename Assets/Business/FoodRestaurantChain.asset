@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: food_restaurant_chain
   baseIncome: 150000
-  upgradeCost: 500000
+  upgradeCost: 15000000
   cycleTime: 5
-  unlockCost: 10000000
+  unlockCost: 300000000
   cashRegisterMax: 10000000
   managerHireCost: 50000000
   collectionCostPercent: 0.05

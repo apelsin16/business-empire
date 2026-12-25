@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: fuel_network
   baseIncome: 340
-  upgradeCost: 2300
+  upgradeCost: 6900
   cycleTime: 10
-  unlockCost: 10000
+  unlockCost: 30000
   cashRegisterMax: 15000
   managerHireCost: 70000
   collectionCostPercent: 0.05

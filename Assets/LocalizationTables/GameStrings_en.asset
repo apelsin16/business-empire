@@ -1950,6 +1950,94 @@ MonoBehaviour:
     m_Localized: "{0}: the speakers went silent and the audience wants its money back."
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001945600
+    m_Localized: "Your own account"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001949696
+    m_Localized: "Dollars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001953792
+    m_Localized: "Hryvnias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001957888
+    m_Localized: "Income tax, {0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001961984
+    m_Localized: "Military levy, {0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001966080
+    m_Localized: "You receive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001970176
+    m_Localized: "Withdraw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001974272
+    m_Localized: "Exchange for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001978368
+    m_Localized: "Rate: {0} per $1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001982464
+    m_Localized: "You have {0}. Buy dollars on the Finances screen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001986560
+    m_Localized: "Welcome to business! I'll show you around. This is your first business: {0}. The blue bar shows when the next money comes in."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001990656
+    m_Localized: "The till has a limit: when it is full, the business stops. This button moves the money to the branch account."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001994752
+    m_Localized: "Don't want to wait? Every tap here brings money right away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001998848
+    m_Localized: "Invest in upgrades: the higher the level, the bigger the income. At level {0} you can open the next business."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002002944
+    m_Localized: "A manager empties the till every minute, even while the game is closed, so it never overflows. But don't stay away too long: managers get sad and work worse without you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002007040
+    m_Localized: "Money on a branch account belongs to the business. To take it for yourself, pay taxes ({0:0}%), then exchange hryvnias for dollars."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002011136
+    m_Localized: "Here are the accounts of all branches. Once you have several, you can transfer money between them below, but that is taxed too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002015232
+    m_Localized: "New branches are opened with dollars from your own account. The next one costs {0}, and each costs more than the last. Good luck!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002019328
+    m_Localized: "Next"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002023424
+    m_Localized: "Skip"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002027520
+    m_Localized: "Let's go!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002031616
+    m_Localized: "Show the tutorial again"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

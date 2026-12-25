@@ -53,7 +53,7 @@ public class BottomNavUI : MonoBehaviour
         UIFactory.Top(_labels[index].rectTransform, 70, 38, 4, 4);
     }
 
-    void ShowScreen(int index)
+    public GameObject ShowScreen(int index)
     {
         for (int i = 0; i < Items.Length; i++)
         {
@@ -63,5 +63,6 @@ public class BottomNavUI : MonoBehaviour
             _labels[i].color = active ? Theme.Accent : Theme.Muted;
             _labels[i].font  = active ? Theme.Bold : Theme.Regular;
         }
+        return _screens[index];
     }
 }

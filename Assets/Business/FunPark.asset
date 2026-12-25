@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: fun_park
   baseIncome: 700000
-  upgradeCost: 4300000
+  upgradeCost: 129000000
   cycleTime: 18
-  unlockCost: 28000000
+  unlockCost: 840000000
   cashRegisterMax: 28000000
   managerHireCost: 130000000
   collectionCostPercent: 0.05

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: trade_supermarkt
   baseIncome: 3500
-  upgradeCost: 10000
+  upgradeCost: 100000
   cycleTime: 3
-  unlockCost: 150000
+  unlockCost: 1500000
   cashRegisterMax: 200000
   managerHireCost: 1000000
   collectionCostPercent: 0.05

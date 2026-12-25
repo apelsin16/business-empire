@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: it_startup
   baseIncome: 2200
-  upgradeCost: 15000
+  upgradeCost: 45000
   cycleTime: 60
-  unlockCost: 50000
+  unlockCost: 150000
   cashRegisterMax: 100000
   managerHireCost: 350000
   collectionCostPercent: 0.05

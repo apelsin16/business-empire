@@ -1947,6 +1947,94 @@ MonoBehaviour:
     m_Key: event_sound_text
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001945600
+    m_Key: own_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001949696
+    m_Key: own_dollars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001953792
+    m_Key: own_hryvnias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001957888
+    m_Key: own_income_tax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001961984
+    m_Key: own_military_tax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001966080
+    m_Key: own_received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001970176
+    m_Key: own_withdraw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001974272
+    m_Key: own_exchange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001978368
+    m_Key: own_rate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001982464
+    m_Key: branch_dollars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001986560
+    m_Key: tutorial_business
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001990656
+    m_Key: tutorial_collect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001994752
+    m_Key: tutorial_tap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001998848
+    m_Key: tutorial_upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002002944
+    m_Key: tutorial_managers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002007040
+    m_Key: tutorial_account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002011136
+    m_Key: tutorial_accounts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002015232
+    m_Key: tutorial_branches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002019328
+    m_Key: tutorial_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002023424
+    m_Key: tutorial_skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002027520
+    m_Key: tutorial_finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002031616
+    m_Key: tutorial_repeat
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

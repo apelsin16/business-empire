@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: hotel_chain
   baseIncome: 1500000
-  upgradeCost: 8500000
+  upgradeCost: 255000000
   cycleTime: 45
-  unlockCost: 60000000
+  unlockCost: 1800000000
   cashRegisterMax: 60000000
   managerHireCost: 250000000
   collectionCostPercent: 0.05

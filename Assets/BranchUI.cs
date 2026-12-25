@@ -176,7 +176,7 @@ public class BranchUI : MonoBehaviour
         }
 
         // Тап і шапка мають працювати з гілкою, яку видно. Поки гілка закрита або видно
-        // список усіх, лишається попередня: вона заробляє і платить за відкриття
+        // список усіх, лишається попередня
         if (!all && branch.IsOpen) GameManager.Instance.SetCurrentBranch(branch);
     }
 }

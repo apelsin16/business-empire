@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: logistic_truck
   baseIncome: 450
-  upgradeCost: 3000
+  upgradeCost: 9000
   cycleTime: 15
-  unlockCost: 15000
+  unlockCost: 45000
   cashRegisterMax: 20000
   managerHireCost: 100000
   collectionCostPercent: 0.05

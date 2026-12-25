@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: food_cafe
   baseIncome: 150
-  upgradeCost: 500
+  upgradeCost: 1500
   cycleTime: 5
-  unlockCost: 5000
+  unlockCost: 15000
   cashRegisterMax: 10000
   managerHireCost: 50000
   collectionCostPercent: 0.05

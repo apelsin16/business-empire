@@ -49,5 +49,5 @@ public class BranchRow : MonoBehaviour
     void Refresh() =>
         _caption.text = _branch.IsOpen
             ? Loc.Money(_branch.branchMoney)
-            : Loc.T("branch_open", Loc.Money(GameManager.Instance.NextBranchCost));
+            : Loc.T("branch_open", Loc.Dollars(GameManager.Instance.NextBranchCost));
 }
