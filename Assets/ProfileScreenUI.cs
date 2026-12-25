@@ -31,7 +31,7 @@ public class ProfileScreenUI : MonoBehaviour
         var content = UIFactory.ScrollList(transform);
 
         LanguageUI.Create(content);
-        var tutorial = UIFactory.Button(content, () => GetComponentInParent<MainUI>().ShowTutorial());
+        var tutorial = UIFactory.Button(content, () => GetComponentInParent<MainUI>().RepeatTutorial());
         tutorial.SetStyle(Theme.Quiet);
         UIFactory.SetLabel(tutorial, Loc.T("tutorial_repeat"));
         UIFactory.Title(content, 41).text = Loc.T("protection_title");

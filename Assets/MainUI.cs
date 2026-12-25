@@ -64,7 +64,15 @@ public class MainUI : MonoBehaviour
         if (!GameManager.Instance.TutorialDone) ShowTutorial();
     }
 
-    public void ShowTutorial() => Tutorial.Show(transform, _nav);
+    // Будуємо все заново, бо в «Бізнесах» могла лишитися закрита гілка, а навчання показує відкриту
+    public void RepeatTutorial()
+    {
+        UIFactory.Clear(transform);
+        Build(BUSINESS_SCREEN);
+        ShowTutorial();
+    }
+
+    void ShowTutorial() => Tutorial.Show(transform, _nav);
 
     GameObject Screen<T>() where T : Component
     {

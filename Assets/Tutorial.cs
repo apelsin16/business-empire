@@ -6,7 +6,7 @@ using UnityEngine.UI;
 // Показується один раз, повторити можна з профілю
 public class Tutorial : MonoBehaviour
 {
-    private const float PANEL_WIDTH = 1000f;
+    private const float SIDE        = 32f;
     private const float GUIDE_SIZE  = 190f;
     private const float GAP         = 24f;
     private const float FRAME       = 12f; // підсвічене місце трохи більше за сам елемент
@@ -69,7 +69,9 @@ public class Tutorial : MonoBehaviour
         }
 
         _panel = UIFactory.Card(transform);
-        _panel.sizeDelta = new Vector2(PANEL_WIDTH, 0);
+        _panel.anchorMin = new Vector2(0, 0.5f);
+        _panel.anchorMax = new Vector2(1, 0.5f);
+        _panel.sizeDelta = new Vector2(-2 * SIDE, 0);
         _panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
         var line  = UIFactory.Line(_panel);
