@@ -96,7 +96,7 @@ public class BranchUI : MonoBehaviour
             var label = UIFactory.Title(tab, 36);
             UIFactory.Stretch(label.rectTransform);
             label.alignment = TextAlignmentOptions.Center;
-            label.enableWordWrapping = false;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
             label.text = _branches[i].GetLocalizedName();
             tab.GetComponent<LayoutElement>().preferredWidth =
                 Mathf.Max(TAB_MIN_WIDTH, label.GetPreferredValues().x + TAB_PADDING);

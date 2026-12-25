@@ -173,7 +173,7 @@ public class BusinessCard : MonoBehaviour
         _cash = UIFactory.Text(bar, 30);
         UIFactory.Stretch(_cash.rectTransform);
         _cash.rectTransform.offsetMin = new Vector2(27, 0);
-        _cash.enableWordWrapping = false;
+        _cash.textWrappingMode = TextWrappingModes.NoWrap;
 
         _note = UIFactory.Text(bar, 30);
         UIFactory.Stretch(_note.rectTransform);

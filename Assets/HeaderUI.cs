@@ -68,7 +68,7 @@ public class HeaderUI : MonoBehaviour
     {
         var text = UIFactory.Text(row, size, width);
         text.color = color;
-        text.enableWordWrapping = false;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
         return text;
     }
 
