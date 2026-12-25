@@ -18,6 +18,8 @@ Assets/AddressableAssetsData/**/addressables_content_state.bin
 # Створюється під час кожної збірки
 Assets/AddressableAssetsData/Android/
 Assets/AddressableAssetsData/Android.meta
+Assets/AddressableAssetsData/iOS/
+Assets/AddressableAssetsData/iOS.meta
 Assets/AddressableAssetsData/link.xml
 Assets/AddressableAssetsData/link.xml.meta
 
