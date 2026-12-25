@@ -23,7 +23,7 @@ jobs:
       - run: |
           set -e
           mkdir /tmp/pkg /tmp/un
-          docker run --rm -v /tmp/pkg:/out unityci/editor:ubuntu-6000.3.28f1-linux-il2cpp-3. bash -c 'find / -name "TMP Essential Resources.unitypackage" -not -path "/proc/*" 2>/dev/null | tee /dev/stderr | head -1 | xargs -d "\n" -I% cp % /out/p.tgz'
+          docker run --rm -v /tmp/pkg:/out unityci/editor:ubuntu-6000.3.28f1-linux-il2cpp-3 bash -c 'find / -name "TMP Essential Resources.unitypackage" -not -path "/proc/*" 2>/dev/null | tee /dev/stderr | head -1 | xargs -d "\n" -I% cp % /out/p.tgz'
           tar -xzf /tmp/pkg/p.tgz -C /tmp/un
           python3 .github/ci/tmp_shaders.py /tmp/un
           git add -A Assets && git status -s
