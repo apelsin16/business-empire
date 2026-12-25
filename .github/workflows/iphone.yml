@@ -2,7 +2,7 @@
 # Запуск: вкладка Actions -> iPhone -> Run workflow.
 #
 # Секрети (Settings -> Secrets and variables -> Actions):
-#   UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD - щоб Unity запустилася в хмарі
+#   UNITY_EMAIL, UNITY_PASSWORD - щоб Unity отримала в хмарі безкоштовну ліцензію Personal
 #   APPLE_TEAM_ID, APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_P8 - підпис і TestFlight;
 #     ключ App Store Connect має бути з роллю Admin, інакше Apple не дасть підписати збірку
 # Поки секретів Apple немає, гра лише збирається для перевірки.
@@ -27,13 +27,14 @@ jobs:
 
       - uses: actions/checkout@v7
 
-      # Дія бачить пароль Unity, тому закріплена на перевіреному коміті (v4)
-      - uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+      # Дія бачить пароль Unity, тому закріплена на версії (v6.0.1).
+      # Файл ліцензії не потрібен: Unity Hub його більше не створює
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          cliVersion: v0.1.86
           targetPlatform: iOS
           versioning: None
           allowDirtyBuild: true
