@@ -9,10 +9,7 @@
 # Поки секретів Apple немає, гра лише збирається для перевірки.
 name: iPhone
 
-on:
-  workflow_dispatch:
-  push: # тимчасово: пробна збірка до злиття
-    branches: [claude/project-thread-9gk2yv]
+on: workflow_dispatch
 
 permissions:
   contents: read
