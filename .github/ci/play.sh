@@ -20,14 +20,17 @@ R
   grep -E "CISTATE|Exception|rror|Unable" "$log" | grep -v ALSA | sort | uniq -c | head -30
   echo "-- log"; grep -v ALSA "$log" | grep -v memorysetup | tail -25
 }
-if [ -n "$save" ] && [ -d "$save/unity3d" ]; then
+if [ "$name" = fonts ]; then play fonts "-fonts 1"
+elif [ -n "$save" ] && [ -d "$save/unity3d" ]; then
   rm -rf $prefs; mkdir -p ~/.config; cp -r "$save/unity3d" ~/.config/; play fromold; rm -rf $prefs
 fi
+if [ "$name" != fonts ]; then
 play fresh "-play 1"
 mkdir -p out; cp -r $prefs out/; find out -type f
 play loaded
+fi
 for f in shots/*/*.png; do
   [ -f "$f" ] || continue
-  convert "$f" -resize 443x -quality 72 s.jpg
+  convert "$f" -resize 600x1300\> -quality 80 s.jpg
   echo "IMG $name/$(echo "$f" | cut -d/ -f2-)"; base64 -w 3000 s.jpg; echo ENDIMG
 done

@@ -13,17 +13,45 @@ permissions:
 concurrency: iphone
 
 jobs:
+  players:
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {name: new, ref: claude/project-thread-9gk2yv}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+      - uses: actions/checkout@v7
+        with: {ref: '${{ matrix.ref }}'}
+      - uses: actions/checkout@v7
+        with: {path: ci, sparse-checkout: .github/ci}
+      - run: cp ci/.github/ci/CiShot.cs Assets/CiShot.cs && rm -rf ci
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: v0.1.86
+          targetPlatform: StandaloneLinux64
+          versioning: None
+          allowDirtyBuild: true
+          customParameters: -accept-apiupdate
+      - run: sudo chown -R "$(id -u):$(id -g)" build && tar -czf player.tar.gz build
+      - uses: actions/upload-artifact@v7
+        with: {name: 'player-${{ matrix.name }}', path: player.tar.gz, retention-days: 1}
+
   play:
+    needs: players
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
-        with: {path: players, pattern: 'player-*', run-id: 51780536108, github-token: '${{ github.token }}'}
+        with: {path: players}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers imagemagick openbox xdotool > /dev/null
       - run: |
-          for v in old new; do
-            mkdir $v && tar -xzf players/player-$v/player.tar.gz -C $v
-          done
-          (cd old && bash ../.github/ci/play.sh old build)
-          (cd new && bash ../.github/ci/play.sh new build ../old/out)
+          mkdir new && tar -xzf "$(find players -name player.tar.gz)" -C new
+          cd new && bash ../.github/ci/play.sh fonts build
