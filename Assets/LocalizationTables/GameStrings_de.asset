@@ -1698,6 +1698,10 @@ MonoBehaviour:
     m_Localized: "Business auf ukrainische Art"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001683456
+    m_Localized: "{0} s"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 // Картка бізнесу: лише показує BusinessState і передає натискання в гілку
 public class BusinessCard : MonoBehaviour
 {
-    private const float OPEN_HEIGHT   = 594f;
+    private const float OPEN_HEIGHT   = 634f;
     private const float LOCKED_HEIGHT = 200f;
     private const float ART_HEIGHT    = 246f;
     private const float ART_RATIO     = 480f / 108f;
@@ -13,11 +13,13 @@ public class BusinessCard : MonoBehaviour
     private const float SIDE          = 32f;
     private const float UNLOCK_WIDTH  = 290f;
     private const float BUTTONS       = 3f;
+    private const float SECONDS_WIDTH = 92f;
 
     private Branch _branch;
     private BusinessState _state;
     private double _shownCash = -1;
     private long _shownMinute;
+    private int _shownSeconds = -1;
 
     // Відкритий бізнес
     private GameObject _open;
@@ -26,6 +28,8 @@ public class BusinessCard : MonoBehaviour
     private TMP_Text _improvement;
     private RectTransform _cashFill;
     private TMP_Text _cash;
+    private RectTransform _cycleFill;
+    private TMP_Text _seconds;
     private TMP_Text _note;
     private GameButton _collect;
     private GameButton _upgrade;
@@ -53,6 +57,8 @@ public class BusinessCard : MonoBehaviour
 
     void Update()
     {
+        if (_state.isUnlocked) RefreshCycle();
+
         // Каса росте без подій про гроші, тому стежимо за нею тут
         if (_state.cashRegister != _shownCash) RefreshCash();
 
@@ -81,6 +87,7 @@ public class BusinessCard : MonoBehaviour
 
         BuildImprovement(root);
         BuildCashBar(root);
+        BuildCycleBar(root);
 
         _collect = UIFactory.Button(root, () => _branch.Collect(_state));
         _collect.SetStyle(Theme.Earn);
@@ -176,13 +183,31 @@ public class BusinessCard : MonoBehaviour
         UIFactory.ShrinkToFit(_note, 20);
     }
 
+    // Тонка смужка під касою: наповнюється, поки бізнес заробляє наступні гроші
+    void BuildCycleBar(Transform root)
+    {
+        var row = UIFactory.Create("Cycle", root);
+        UIFactory.Top(row, 446, 36, SIDE, SIDE);
+
+        _cycleFill = UIFactory.Bar(row, Theme.Accent, 8);
+        var track = (RectTransform)_cycleFill.parent;
+        UIFactory.Stretch(track);
+        track.offsetMin = new Vector2(0, 10);
+        track.offsetMax = new Vector2(-SECONDS_WIDTH, -10);
+
+        _seconds = UIFactory.Text(row, 28);
+        UIFactory.Stretch(_seconds.rectTransform);
+        _seconds.alignment = TextAlignmentOptions.MidlineRight;
+        _seconds.color     = Theme.Muted;
+    }
+
     // Три однакові кнопки в ряд під касою
     static void PlaceButton(GameButton button, int index)
     {
         const float gap = 16f;
         const float shift = (SIDE * 2 - gap) / BUTTONS; // вирівнює ширину: краї ширші за проміжки
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, 458, 106);
+        UIFactory.Top(rect, 498, 106);
         rect.anchorMin = new Vector2(index / BUTTONS, 1);
         rect.anchorMax = new Vector2((index + 1) / BUTTONS, 1);
         rect.offsetMin = new Vector2(SIDE - shift * index, rect.offsetMin.y);
@@ -261,6 +286,17 @@ public class BusinessCard : MonoBehaviour
         UIFactory.SetFill(_cashFill, max > 0 ? _state.cashRegister / max : 0);
         _collect.interactable = _state.cashRegister > 0 && !_state.IsCashFrozen;
         _note.text = Note();
+    }
+
+    void RefreshCycle()
+    {
+        double left = _state.SecondsToIncome;
+        UIFactory.SetFill(_cycleFill, left > 0 ? 1 - left / _state.data.cycleTime : 0);
+
+        int seconds = (int)System.Math.Ceiling(left);
+        if (seconds == _shownSeconds) return;
+        _shownSeconds = seconds;
+        _seconds.text = seconds > 0 ? Loc.T("seconds_left", seconds) : "";
     }
 
     string Note()

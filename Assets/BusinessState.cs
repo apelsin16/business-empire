@@ -76,6 +76,10 @@ public class BusinessState
     public double TillCost   => CashMax * TILL_COST_SHARE;
     public bool   IsCashFull => cashRegister >= CashMax;
 
+    // Скільки лишилося до наступних грошей у касі; 0, коли бізнес стоїть
+    public double SecondsToIncome => IsCashFull || IsStopped || data.cycleTime <= 0
+        ? 0 : data.cycleTime - _cycleTimer;
+
     // Просуває бізнес на dt секунд. Повертає суму, яку менеджер переніс на рахунок гілки.
     public double Tick(double dt)
     {

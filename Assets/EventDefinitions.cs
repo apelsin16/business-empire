@@ -24,7 +24,7 @@ public class EventDefinition
 public class ProtectionDefinition
 {
     public string id;    // ключ у GameStrings: protection_<id>
-    public double cost;
+    public double cost;  // за один рівень бізнесів, які він захищає
     public int days;     // 0 = разова покупка назавжди
 }
 

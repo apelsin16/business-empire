@@ -170,9 +170,24 @@ public class GameEvents
 
     public long GetProtectionUntil(string id) => State.protections.Find(p => p.id == id)?.at ?? 0;
 
+    // Як і найм менеджера, дорожчає з кожним покращенням: ціна з GDD на суму рівнів
+    // відкритих бізнесів, яким загрожує ця подія
+    public double ProtectionCost(ProtectionDefinition protection)
+    {
+        var threat = Array.Find(EventDefinitions.Events, e => e.protection == protection.id);
+        int levels = 0;
+        foreach (var branch in _branches)
+        {
+            if (!CanHit(threat, branch)) continue;
+            foreach (var business in branch.Businesses)
+                if (CanHit(threat, business)) levels += business.level;
+        }
+        return protection.cost * Math.Max(1, levels);
+    }
+
     public bool BuyProtection(ProtectionDefinition protection, Branch payer, long now)
     {
-        if (payer == null || HasProtection(protection.id, now) || !payer.SpendMoney(protection.cost)) return false;
+        if (payer == null || HasProtection(protection.id, now) || !payer.SpendMoney(ProtectionCost(protection))) return false;
         State.protections.RemoveAll(p => p.id == protection.id);
         State.protections.Add(new EventsState.Timer
         {
@@ -256,18 +271,24 @@ public class GameEvents
 
     // ---- Вибір бізнесу та штраф ----
 
+    static bool CanHit(EventDefinition definition, Branch branch) =>
+        branch != null && branch.data != null && branch.IsOpen &&
+        (definition.targetBranch == null || branch.data.branchNameKey == definition.targetBranch);
+
+    static bool CanHit(EventDefinition definition, BusinessState business) =>
+        business.isUnlocked &&
+        (definition.targetBusiness == null || business.data.businessName == definition.targetBusiness);
+
     List<(Branch, BusinessState)> FindTargets(EventDefinition definition, long now, bool ignoreLimits)
     {
         var targets = new List<(Branch, BusinessState)>();
         foreach (var branch in _branches)
         {
-            if (branch == null || branch.data == null || !branch.IsOpen) continue;
-            if (definition.targetBranch != null && branch.data.branchNameKey != definition.targetBranch) continue;
+            if (!CanHit(definition, branch)) continue;
             foreach (var business in branch.Businesses)
             {
                 string key = business.data.businessName;
-                if (!business.isUnlocked) continue;
-                if (definition.targetBusiness != null && key != definition.targetBusiness) continue;
+                if (!CanHit(definition, business)) continue;
                 // Той самий наслідок двічі не накладаємо (нагорода діє назавжди)
                 // Знижка на апгрейди спільна для всіх, тож для неї бізнес не важливий
                 if (State.effects.Exists(e => e.eventId == definition.id && !IsExpired(e, now) &&
