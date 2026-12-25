@@ -7,109 +7,20 @@ on:
     paths: [.github/workflows/unity6.yml]
 
 permissions:
-  contents: write
+  contents: read
+  actions: read
 
 concurrency: iphone
 
 jobs:
-  upgrade:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
-      - uses: actions/checkout@v7
-      - run: cp .github/ci/CiUpgrade.cs Assets/Editor/CiUpgrade.cs
-      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
-        env:
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          cliVersion: v0.1.86
-          targetPlatform: iOS
-          versioning: None
-          allowDirtyBuild: true
-          customParameters: -accept-apiupdate
-      - name: What changed
-        if: always()
-        run: |
-          sudo chown -R "$(id -u):$(id -g)" .
-          git status --short
-          git diff --stat
-      - name: Pack the Xcode project
-        run: |
-          project=$(find build -maxdepth 4 -name Unity-iPhone.xcodeproj | head -1)
-          test -n "$project"
-          tar -czf xcode.tar.gz -C "$(dirname "$project")" .
-          cat "$(dirname "$project")/Info.plist"
-      - uses: actions/upload-artifact@v7
-        with: {name: xcode, path: xcode.tar.gz, retention-days: 1}
-      - name: Keep the upgraded project
-        run: |
-          rm Assets/Editor/CiUpgrade.cs*
-          git add -A Assets Packages ProjectSettings
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
-            commit -qm "Let Unity 6 upgrade the project files"
-          git push origin HEAD:${{ github.ref_name }}
-
-  xcode:
-    needs: upgrade
-    runs-on: xcode-27
-    timeout-minutes: 60
-    steps:
-      - uses: actions/download-artifact@v8
-        with: {name: xcode}
-      - run: |
-          xcodebuild -version
-          mkdir game && tar -xzf xcode.tar.gz -C game
-          set -o pipefail
-          xcodebuild archive -project game/Unity-iPhone.xcodeproj -scheme Unity-iPhone \
-            -configuration Release -destination 'generic/platform=iOS' -archivePath game.xcarchive \
-            CODE_SIGNING_ALLOWED=NO PRODUCT_NAME_APP=BiznesPoUkrainsky > xcode.log 2>&1 \
-            || { grep -nE 'error:|Undefined symbols|ld: ' xcode.log | head -40; tail -40 xcode.log; exit 1; }
-          plutil -p game.xcarchive/Products/Applications/*.app/Info.plist
-          ls game.xcarchive/Products/Applications/*.app
-
-  players:
-    needs: upgrade
-    strategy:
-      max-parallel: 1
-      fail-fast: false
-      matrix:
-        include:
-          - {name: old, ref: master}
-          - {name: new, ref: claude/project-thread-9gk2yv}
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
-      - uses: actions/checkout@v7
-        with: {ref: '${{ matrix.ref }}'}
-      - uses: actions/checkout@v7
-        with: {path: ci, sparse-checkout: .github/ci}
-      - run: cp ci/.github/ci/CiShot.cs Assets/CiShot.cs && rm -rf ci
-      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
-        env:
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          cliVersion: v0.1.86
-          targetPlatform: StandaloneLinux64
-          versioning: None
-          allowDirtyBuild: true
-          customParameters: -accept-apiupdate
-      - run: sudo chown -R "$(id -u):$(id -g)" build && tar -czf player.tar.gz build
-      - uses: actions/upload-artifact@v7
-        with: {name: 'player-${{ matrix.name }}', path: player.tar.gz, retention-days: 1}
-
   play:
-    needs: players
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
-        with: {path: players}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers imagemagick > /dev/null
+        with: {path: players, pattern: 'player-*', run-id: 51780536108, github-token: '${{ github.token }}'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers imagemagick openbox xdotool > /dev/null
       - run: |
           for v in old new; do
             mkdir $v && tar -xzf players/player-$v/player.tar.gz -C $v

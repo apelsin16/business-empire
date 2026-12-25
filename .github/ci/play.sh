@@ -6,14 +6,19 @@ chmod +x "$game"; ls -la "$(dirname "$game")"
 prefs=~/.config/unity3d
 play() {
   mkdir -p "$PWD/shots/$1" $prefs; log="$PWD/$1.log"
-  for gfx in -force-glcore -force-vulkan; do
-    timeout 75 xvfb-run -a -s "-screen 0 900x1400x24 +extension GLX" "$game" $gfx -screen-fullscreen 0 \
-      -screen-width 591 -screen-height 1280 -logFile "$log" -shots "$PWD/shots/$1" $2
-    code=$?; echo "== $name $1 $gfx exit $code"
-    grep -E "CISTATE|Exception|rror|Unable" "$log" | sort | uniq -c | head -30
-    ls "$PWD/shots/$1" | grep -q png && return
-    echo "-- log"; tail -60 "$log"
-  done
+  # Без віконного менеджера вікно не отримує фокус, і Unity стоїть на паузі
+  cat > run.sh <<R
+openbox & sleep 2
+"$game" -force-glcore -screen-fullscreen 0 -screen-width 591 -screen-height 1280 -logFile "$log" -shots "$PWD/shots/$1" $2 & pid=\$!
+for i in \$(seq 1 12); do sleep 5; kill -0 \$pid 2>/dev/null || break
+  w=\$(xdotool search --onlyvisible --pid \$pid | tail -1); [ -n "\$w" ] && xdotool windowactivate \$w; done
+import -window root "$PWD/shots/$1/root.png" 2>/dev/null
+kill \$pid 2>/dev/null; pkill openbox
+R
+  xvfb-run -a -s "-screen 0 900x1400x24 +extension GLX" bash run.sh
+  echo "== $name $1"
+  grep -E "CISTATE|Exception|rror|Unable" "$log" | grep -v ALSA | sort | uniq -c | head -30
+  echo "-- log"; grep -v ALSA "$log" | grep -v memorysetup | tail -25
 }
 if [ -n "$save" ] && [ -d "$save/unity3d" ]; then
   rm -rf $prefs; mkdir -p ~/.config; cp -r "$save/unity3d" ~/.config/; play fromold; rm -rf $prefs
