@@ -20,6 +20,8 @@ public static class SaveSystem
         public int version;
         public long savedAtUnix;
         public double personalMoney;
+        public double dollars;
+        public bool tutorialDone;
         public int diamonds;
         public int forbesRank;
         public bool freeBonus;
@@ -58,6 +60,8 @@ public static class SaveSystem
             version       = VERSION,
             savedAtUnix   = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
             personalMoney = gm.personalMoney,
+            dollars       = gm.dollars,
+            tutorialDone  = gm.TutorialDone,
             diamonds      = gm.diamonds,
             forbesRank    = gm.forbesRank,
             freeBonus     = gm.HasFreeBonus,
@@ -104,6 +108,8 @@ public static class SaveSystem
         if (save == null) return 0;
 
         gm.personalMoney = save.personalMoney;
+        gm.dollars       = save.dollars;
+        gm.TutorialDone  = save.tutorialDone;
         gm.diamonds      = save.diamonds;
         gm.forbesRank    = save.forbesRank;
         gm.HasFreeBonus  = save.freeBonus;

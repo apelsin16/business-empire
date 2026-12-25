@@ -156,17 +156,6 @@ public class Branch : MonoBehaviour
         return -1;
     }
 
-    // ---- Відкриття гілки ----
-
-    // Платить інша, вже відкрита гілка. Це покупка, а не переказ, тому без податку
-    public bool Open(Branch payer, double cost)
-    {
-        if (IsOpen || payer == null || !payer.IsOpen || !payer.SpendMoney(cost)) return false;
-        isUnlocked = true;
-        GameManager.Instance?.NotifyLevelsChanged();
-        return true;
-    }
-
     // ---- Рахунок гілки ----
 
     public void AddMoney(double amount)

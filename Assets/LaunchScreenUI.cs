@@ -5,7 +5,7 @@ using UnityEngine.UI;
 // Заставка з логотипом під час запуску: зникає сама або від дотику
 public class LaunchScreenUI : MonoBehaviour, IPointerClickHandler
 {
-    private const float LOGO_WIDTH   = 800f;
+    private const float LOGO_WIDTH   = 1000f;
     private const float SHOW_SECONDS = 1.6f;
     private const float FADE_SECONDS = 0.4f;
     private const int   SORTING      = 100; // над вікнами, які з'являються на старті
@@ -20,7 +20,7 @@ public class LaunchScreenUI : MonoBehaviour, IPointerClickHandler
         UIFactory.Stretch(rect);
         rect.offsetMin = new Vector2(-MainUI.BLEED, -MainUI.BLEED);
         rect.offsetMax = new Vector2(MainUI.BLEED, MainUI.BLEED);
-        rect.GetComponent<Image>().color = Color.white;
+        rect.GetComponent<Image>().color = Theme.Paper;
 
         var canvas = rect.GetComponent<Canvas>();
         canvas.overrideSorting = true;

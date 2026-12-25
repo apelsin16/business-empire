@@ -1950,6 +1950,94 @@ MonoBehaviour:
     m_Localized: "{0}: Die Boxen sind stumm, das Publikum will sein Geld zur\u00fcck."
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001945600
+    m_Localized: "Dein eigenes Konto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001949696
+    m_Localized: "Dollar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001953792
+    m_Localized: "Hrywnja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001957888
+    m_Localized: "Einkommensteuer, {0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001961984
+    m_Localized: "Milit\u00e4rabgabe, {0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001966080
+    m_Localized: "Du erh\u00e4ltst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001970176
+    m_Localized: "Auszahlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001974272
+    m_Localized: "In {0} umtauschen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001978368
+    m_Localized: "Kurs: {0} f\u00fcr $1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001982464
+    m_Localized: "Du hast {0}. Dollar gibt es im Bereich \u201eFinanzen\u201c"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001986560
+    m_Localized: "Willkommen im Gesch\u00e4ft! Ich zeige dir alles. Das ist dein erster Betrieb: {0}. Der blaue Balken zeigt, wann das n\u00e4chste Geld kommt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001990656
+    m_Localized: "Die Kasse hat ein Limit: Ist sie voll, steht der Betrieb still. Dieser Knopf bringt das Geld auf das Konto der Branche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001994752
+    m_Localized: "Keine Lust zu warten? Jeder Tipp hier bringt sofort Geld."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001998848
+    m_Localized: "Investiere in Verbesserungen: je h\u00f6her die Stufe, desto mehr Einnahmen. Ab Stufe {0} kannst du den n\u00e4chsten Betrieb er\u00f6ffnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002002944
+    m_Localized: "Ein Manager leert die Kasse jede Minute, auch wenn das Spiel geschlossen ist. So l\u00e4uft sie nicht voll. Bleib aber nicht zu lange weg: Ohne dich werden Manager traurig und arbeiten schlechter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002007040
+    m_Localized: "Das Geld auf dem Konto der Branche geh\u00f6rt dem Betrieb. Um es selbst zu bekommen, zahlst du Steuern ({0:0}%) und tauschst dann Hrywnja in Dollar um."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002011136
+    m_Localized: "Hier siehst du die Konten aller Branchen. Sobald du mehrere hast, kannst du darunter Geld \u00fcberweisen, aber auch das wird besteuert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002015232
+    m_Localized: "Neue Branchen er\u00f6ffnest du mit Dollar von deinem eigenen Konto. Die n\u00e4chste kostet {0}, und jede ist teurer als die vorige. Viel Erfolg!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002019328
+    m_Localized: "Weiter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002023424
+    m_Localized: "\u00dcberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002027520
+    m_Localized: "Los geht's!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002031616
+    m_Localized: "Einf\u00fchrung noch einmal zeigen"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

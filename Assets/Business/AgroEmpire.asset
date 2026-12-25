@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: agro_empire
   baseIncome: 4000000
-  upgradeCost: 10000000
+  upgradeCost: 300000000
   cycleTime: 120
-  unlockCost: 40000000
+  unlockCost: 1200000000
   cashRegisterMax: 120000000
   managerHireCost: 300000000
   collectionCostPercent: 0.05

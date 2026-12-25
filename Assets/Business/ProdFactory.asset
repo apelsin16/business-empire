@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: prod_factory
   baseIncome: 33000
-  upgradeCost: 200000
+  upgradeCost: 2000000
   cycleTime: 30
-  unlockCost: 1000000
+  unlockCost: 10000000
   cashRegisterMax: 1300000
   managerHireCost: 5000000
   collectionCostPercent: 0.05

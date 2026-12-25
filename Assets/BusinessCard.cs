@@ -5,6 +5,10 @@ using UnityEngine.UI;
 // Картка бізнесу: лише показує BusinessState і передає натискання в гілку
 public class BusinessCard : MonoBehaviour
 {
+    // Імена кнопок, за якими їх шукає навчання
+    public const string COLLECT = "Collect";
+    public const string UPGRADE = "Upgrade";
+
     private const float OPEN_HEIGHT   = 634f;
     private const float LOCKED_HEIGHT = 200f;
     private const float ART_HEIGHT    = 246f;
@@ -90,10 +94,12 @@ public class BusinessCard : MonoBehaviour
         BuildCycleBar(root);
 
         _collect = UIFactory.Button(root, () => _branch.Collect(_state));
+        _collect.name = COLLECT;
         _collect.SetStyle(Theme.Earn);
         _collect.SetFont(Theme.Bold, 36);
         PlaceButton(_collect, 0);
         _upgrade = UIFactory.Button(root, Upgrade);
+        _upgrade.name = UPGRADE;
         PlaceButton(_upgrade, 1);
         _expand = UIFactory.Button(root, () => _branch.ExpandTill(_state));
         PlaceButton(_expand, 2);
@@ -173,7 +179,7 @@ public class BusinessCard : MonoBehaviour
         _cash = UIFactory.Text(bar, 30);
         UIFactory.Stretch(_cash.rectTransform);
         _cash.rectTransform.offsetMin = new Vector2(27, 0);
-        _cash.enableWordWrapping = false;
+        _cash.textWrappingMode = TextWrappingModes.NoWrap;
 
         _note = UIFactory.Text(bar, 30);
         UIFactory.Stretch(_note.rectTransform);

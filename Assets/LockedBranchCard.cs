@@ -10,7 +10,7 @@ public class LockedBranchCard : MonoBehaviour
     private const float SIDE   = 32f;
 
     private Branch _branch;
-    private TMP_Text _payer;
+    private TMP_Text _balance;
     private GameButton _open;
 
     public static GameObject Create(Transform list, Branch branch, Action onOpened)
@@ -44,10 +44,10 @@ public class LockedBranchCard : MonoBehaviour
         UIFactory.ShrinkToFit(text, 24);
         text.text = Loc.T("branch_locked_text", Loc.T(first.data.businessName));
 
-        _payer = UIFactory.Text(transform, 32);
-        UIFactory.Top(_payer.rectTransform, 370, 44, SIDE, SIDE);
-        UIFactory.ShrinkToFit(_payer, 24);
-        _payer.color = Theme.Muted;
+        _balance = UIFactory.Text(transform, 32);
+        UIFactory.Top(_balance.rectTransform, 370, 44, SIDE, SIDE);
+        UIFactory.ShrinkToFit(_balance, 22);
+        _balance.color = Theme.Muted;
 
         _open = UIFactory.Button(transform, () =>
         {
@@ -55,13 +55,13 @@ public class LockedBranchCard : MonoBehaviour
         });
         UIFactory.Top((RectTransform)_open.transform, 438, 118, SIDE, SIDE);
         _open.SetFont(Theme.Bold, 38);
-        UIFactory.SetLabel(_open, Loc.T("branch_open", Loc.Money(GameManager.Instance.NextBranchCost)));
+        UIFactory.SetLabel(_open, Loc.T("branch_open", Loc.Dollars(GameManager.Instance.NextBranchCost)));
     }
 
     void Refresh()
     {
-        var payer = GameManager.Instance.currentBranch;
-        _payer.text = Loc.T("protection_payer", payer.GetLocalizedName(), Loc.Money(payer.branchMoney));
-        _open.interactable = payer.branchMoney >= GameManager.Instance.NextBranchCost;
+        var gm = GameManager.Instance;
+        _balance.text = Loc.T("branch_dollars", Loc.Dollars(gm.dollars));
+        _open.interactable = gm.dollars >= gm.NextBranchCost;
     }
 }

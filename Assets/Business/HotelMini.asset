@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: hotel_mini
   baseIncome: 1600
-  upgradeCost: 10500
+  upgradeCost: 31500
   cycleTime: 45
-  unlockCost: 40000
+  unlockCost: 120000
   cashRegisterMax: 72000
   managerHireCost: 300000
   collectionCostPercent: 0.05

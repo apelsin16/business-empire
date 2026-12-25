@@ -96,7 +96,7 @@ public class BranchUI : MonoBehaviour
             var label = UIFactory.Title(tab, 36);
             UIFactory.Stretch(label.rectTransform);
             label.alignment = TextAlignmentOptions.Center;
-            label.enableWordWrapping = false;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
             label.text = _branches[i].GetLocalizedName();
             tab.GetComponent<LayoutElement>().preferredWidth =
                 Mathf.Max(TAB_MIN_WIDTH, label.GetPreferredValues().x + TAB_PADDING);
@@ -176,7 +176,7 @@ public class BranchUI : MonoBehaviour
         }
 
         // Тап і шапка мають працювати з гілкою, яку видно. Поки гілка закрита або видно
-        // список усіх, лишається попередня: вона заробляє і платить за відкриття
+        // список усіх, лишається попередня
         if (!all && branch.IsOpen) GameManager.Instance.SetCurrentBranch(branch);
     }
 }

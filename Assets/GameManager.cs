@@ -5,7 +5,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    // Власний рахунок гравця: виведене з гілок після податків і куплені долари
     public double personalMoney = 0;
+    public double dollars = 0;
     public int diamonds = 0;
     public int forbesRank = 999;
 
@@ -16,9 +18,9 @@ public class GameManager : MonoBehaviour
     // Бабусин спадок: перші гроші обраної гілки
     public const double INHERITANCE = 10000;
 
-    // Друга гілка коштує 100K, кожна наступна вдесятеро дорожча — хоч би яку відкривали
-    private const double SECOND_BRANCH_COST = 100000;
-    private const double BRANCH_COST_GROWTH = 10;
+    // У доларах: друга гілка коштує 20K, кожна наступна втричі дорожча — хоч би яку відкривали
+    private const double SECOND_BRANCH_COST = 20000;
+    private const double BRANCH_COST_GROWTH = 3;
 
     public double NextBranchCost => SECOND_BRANCH_COST * Math.Pow(BRANCH_COST_GROWTH, OpenBranchCount - 1);
 
@@ -38,6 +40,8 @@ public class GameManager : MonoBehaviour
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
+
+    public bool TutorialDone { get; set; }
 
     public static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
@@ -190,10 +194,10 @@ public class GameManager : MonoBehaviour
         SaveSystem.Save(); // ПК / редактор
     }
 
-    // Сума рахунків відкритих гілок + особистий (для Forbes)
+    // Сума рахунків відкритих гілок + власний, долари за курсом (для Forbes)
     public double GetTotalAssets()
     {
-        double total = personalMoney;
+        double total = personalMoney + dollars * OwnAccount.DOLLAR_RATE;
         if (branches != null)
             foreach (var branch in branches)
                 if (branch != null && branch.IsOpen)
@@ -308,12 +312,40 @@ public class GameManager : MonoBehaviour
         ShowReturnPopups();
     }
 
-    // Гроші вже списано, тож зберігаємо одразу
+    // ---- Власний рахунок і нові гілки ----
+
+    public void Withdraw(Branch branch, double amount)
+    {
+        if (amount <= 0 || !branch.SpendMoney(amount)) return;
+        AddMoney(OwnAccount.GetReceived(amount));
+        SaveSystem.Save();
+    }
+
+    // Обмінює всі гривні власного рахунку
+    public void BuyDollars()
+    {
+        if (personalMoney <= 0) return;
+        dollars += personalMoney / OwnAccount.DOLLAR_RATE;
+        personalMoney = 0;
+        OnMoneyChanged?.Invoke();
+        SaveSystem.Save();
+    }
+
     public bool OpenBranch(Branch branch)
     {
-        if (!branch.Open(currentBranch, NextBranchCost)) return false;
-        SaveSystem.Save();
+        double cost = NextBranchCost;
+        if (branch.IsOpen || dollars < cost) return false;
+        dollars -= cost;
+        branch.isUnlocked = true;
+        NotifyLevelsChanged();
+        SaveSystem.Save(); // гроші вже списано, тож зберігаємо одразу
         return true;
+    }
+
+    public void FinishTutorial()
+    {
+        TutorialDone = true;
+        SaveSystem.Save();
     }
 
     public void SetCurrentBranch(Branch branch)

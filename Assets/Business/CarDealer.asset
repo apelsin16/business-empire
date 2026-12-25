@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: car_dealer
   baseIncome: 13000
-  upgradeCost: 78000
+  upgradeCost: 780000
   cycleTime: 12
-  unlockCost: 400000
+  unlockCost: 4000000
   cashRegisterMax: 520000
   managerHireCost: 2300000
   collectionCostPercent: 0.05

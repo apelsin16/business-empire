@@ -18,5 +18,7 @@ public static class Loc
             : T("duration_hours", hours, minutes % 60);
     }
 
+    public static string Dollars(double amount) => "$" + HeaderUI.FormatMoney(amount);
+
     public static string Money(double amount) => $"{HeaderUI.FormatMoney(amount)} {T("currency")}";
 }

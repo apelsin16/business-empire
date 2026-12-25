@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: beauty_spa_hotel
   baseIncome: 25000
-  upgradeCost: 150000
+  upgradeCost: 1500000
   cycleTime: 20
-  unlockCost: 800000
+  unlockCost: 8000000
   cashRegisterMax: 1000000
   managerHireCost: 5000000
   collectionCostPercent: 0.05

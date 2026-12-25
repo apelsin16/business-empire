@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: hotel_four_star
   baseIncome: 50000
-  upgradeCost: 300000
+  upgradeCost: 3000000
   cycleTime: 45
-  unlockCost: 1500000
+  unlockCost: 15000000
   cashRegisterMax: 2000000
   managerHireCost: 8000000
   collectionCostPercent: 0.05

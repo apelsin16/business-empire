@@ -150,7 +150,7 @@ public static class UIFactory
     // Довгий текст зменшується, щоб лишитися в один рядок
     public static void ShrinkToFit(TMP_Text text, float minSize)
     {
-        text.enableWordWrapping = false;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
         text.fontSizeMax = text.fontSize;
         text.fontSizeMin = minSize;
         text.enableAutoSizing = true;
@@ -179,7 +179,7 @@ public static class UIFactory
 
     public static Transform MainCanvas()
     {
-        var canvas = Object.FindObjectOfType<Canvas>();
+        var canvas = Object.FindFirstObjectByType<Canvas>();
         return canvas != null ? canvas.rootCanvas.transform : null;
     }
 
