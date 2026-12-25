@@ -69,7 +69,7 @@ jobs:
           plutil -p game.xcarchive/Products/Applications/*.app/Info.plist
           ls game.xcarchive/Products/Applications/*.app
 
-  shots:
+  players:
     needs: upgrade
     strategy:
       max-parallel: 1
@@ -97,25 +97,22 @@ jobs:
           versioning: None
           allowDirtyBuild: true
           customParameters: -accept-apiupdate
-      - uses: actions/download-artifact@v8
-        if: matrix.name == 'new'
-        with: {name: save, path: save}
-      - name: Play
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick > /dev/null
-          sudo chown -R "$(id -u):$(id -g)" build
-          game=$(find build -name '*.x86_64' -o -name StandaloneLinux64 -type f | head -1); chmod +x "$game"
-          play() { mkdir -p "$PWD/shots/$1"; timeout 90 xvfb-run -a -s "-screen 0 900x1400x24" "$game" -force-glcore \
-            -screen-fullscreen 0 -screen-width 591 -screen-height 1280 -logFile "$1.log" -shots "$PWD/shots/$1" $2 || echo "exit $?"
-            grep -E "CISTATE|Exception|Error|Unable" "$1.log" | head -40 || true; }
-          if [ -d save ]; then rm -rf ~/.config/unity3d; mkdir -p ~/.config; cp -r save/unity3d ~/.config/; play fromold; rm -rf ~/.config/unity3d; fi
-          play fresh "-play 1"
-          mkdir -p out; cp -r ~/.config/unity3d out/ || true
-          play loaded
-          for f in shots/*/*.png; do
-            convert "$f" -resize 443x -quality 72 s.jpg
-            echo "IMG ${{ matrix.name }}/$(echo "$f" | cut -d/ -f2-)"; base64 -w 3000 s.jpg; echo ENDIMG
-          done
+      - run: sudo chown -R "$(id -u):$(id -g)" build && tar -czf player.tar.gz build
       - uses: actions/upload-artifact@v7
-        if: matrix.name == 'old'
-        with: {name: save, path: out, retention-days: 1, include-hidden-files: true}
+        with: {name: 'player-${{ matrix.name }}', path: player.tar.gz, retention-days: 1}
+
+  play:
+    needs: players
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {path: players}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers imagemagick > /dev/null
+      - run: |
+          for v in old new; do
+            mkdir $v && tar -xzf players/player-$v/player.tar.gz -C $v
+          done
+          (cd old && bash ../.github/ci/play.sh old build)
+          (cd new && bash ../.github/ci/play.sh new build ../old/out)
