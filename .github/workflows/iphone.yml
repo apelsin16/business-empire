@@ -2,8 +2,8 @@
 # Запуск: вкладка Actions -> iPhone -> Run workflow.
 #
 # Секрети (Settings -> Secrets and variables -> Actions):
-#   UNITY_LICENSE - увесь текст файлу Unity_lic.ulf. Входу в акаунт збірка
-#     не робить: він захищений двофакторною перевіркою
+#   UNITY_EMAIL, UNITY_PASSWORD - окремий акаунт Unity для хмари, без двофакторного входу.
+#     Файл ліцензії .ulf не підходить: він прив'язаний до комп'ютера, де його створено
 #   APPLE_TEAM_ID, APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_P8 - підпис і TestFlight;
 #     ключ App Store Connect має бути з роллю Admin, інакше Apple не дасть підписати збірку
 # Поки секретів Apple немає, гра лише збирається для перевірки.
@@ -31,10 +31,11 @@ jobs:
 
       - uses: actions/checkout@v7
 
-      # Дія бачить ліцензію Unity, тому закріплена на версії (v6.0.1).
+      # Дія бачить пароль Unity, тому закріплена на версії (v6.0.1).
       - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           cliVersion: v0.1.86
           targetPlatform: iOS
