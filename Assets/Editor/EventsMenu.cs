@@ -10,6 +10,19 @@ public static class EventsMenu
     [MenuItem(ROOT + "Санепідемстанція")]    static void Sanitary() => Trigger("sanitary");
     [MenuItem(ROOT + "Пожежна перевірка")]   static void Fire()     => Trigger("fire");
     [MenuItem(ROOT + "Податкова")]           static void Tax()      => Trigger("tax");
+    [MenuItem(ROOT + "Інспекція праці")]     static void Labour()   => Trigger("labour");
+    [MenuItem(ROOT + "Кіберполіція")]        static void Cyber()    => Trigger("cyber");
+    [MenuItem(ROOT + "Захист споживачів")]   static void Consumer() => Trigger("consumer");
+    [MenuItem(ROOT + "Екологічна інспекція")] static void Ecology() => Trigger("ecology");
+    [MenuItem(ROOT + "Транспортна інспекція")] static void Transport() => Trigger("transport");
+    [MenuItem(ROOT + "Прорив каналізації")]  static void Sewer()    => Trigger("sewer");
+    [MenuItem(ROOT + "Аварія цієї гілки")]   static void BranchAccident()
+    {
+        if (!IsPlaying()) return;
+        string branch = GameManager.Instance.currentBranch?.data.branchNameKey;
+        var accident  = System.Array.Find(EventDefinitions.Events, e => e.accident && e.targetBranch == branch);
+        if (accident != null) Trigger(accident.id);
+    }
     [MenuItem(ROOT + "Погана погода")]       static void Weather()  => Trigger("weather");
     [MenuItem(ROOT + "Репортаж на ТБ")]      static void Tv()       => Trigger("tv");
     [MenuItem(ROOT + "Огляд блогера")]       static void Blogger()  => Trigger("blogger");
@@ -63,6 +76,7 @@ public static class EventsMenu
         if (!IsPlaying()) return;
         if (!GameManager.Instance.TriggerEvent(id))
             EditorUtility.DisplayDialog("Події",
-                "Зараз не вийде: вікно події вже відкрите або немає бізнесу, на який вона ще не діє.", "OK");
+                "Зараз не вийде: вікно події вже відкрите або немає бізнесу, на який вона ще не діє. "+
+                "Нові інспекції приходять лише туди, де ввімкнено відповідну сіру схему.", "OK");
     }
 }

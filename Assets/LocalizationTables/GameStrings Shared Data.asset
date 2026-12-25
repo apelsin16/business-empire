@@ -268,7 +268,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000221184
-    m_Key: event_sanitary_refuse
+    m_Key: event_refuse_stop
     m_Metadata:
       m_Items: []
   - m_Id: 9000000225280
@@ -277,10 +277,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000000229376
     m_Key: event_fire_text
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9000000233472
-    m_Key: event_fire_refuse
     m_Metadata:
       m_Items: []
   - m_Id: 9000000237568
@@ -292,7 +288,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000245760
-    m_Key: event_tax_refuse
+    m_Key: event_refuse_freeze
     m_Metadata:
       m_Items: []
   - m_Id: 9000000249856
@@ -1697,6 +1693,258 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000001683456
     m_Key: seconds_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001687552
+    m_Key: schemes_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001691648
+    m_Key: schemes_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001695744
+    m_Key: scheme_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001699840
+    m_Key: scheme_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001703936
+    m_Key: scheme_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001708032
+    m_Key: scheme_software
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001712128
+    m_Key: scheme_undeclared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001716224
+    m_Key: scheme_offbooks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001720320
+    m_Key: scheme_expired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001724416
+    m_Key: scheme_fakes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001728512
+    m_Key: scheme_cosmetics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001732608
+    m_Key: scheme_userdata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001736704
+    m_Key: scheme_overload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001740800
+    m_Key: scheme_dilution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001744896
+    m_Key: scheme_guests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001748992
+    m_Key: scheme_waste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001753088
+    m_Key: scheme_pesticides
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001757184
+    m_Key: scheme_mileage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001761280
+    m_Key: scheme_supplements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001765376
+    m_Key: scheme_crowd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001769472
+    m_Key: event_labour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001773568
+    m_Key: event_cyber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001777664
+    m_Key: event_consumer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001781760
+    m_Key: event_ecology
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001785856
+    m_Key: event_transport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001789952
+    m_Key: event_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001794048
+    m_Key: event_bribe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001798144
+    m_Key: event_bribe_risk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001802240
+    m_Key: bribe_taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001806336
+    m_Key: bribe_refused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001810432
+    m_Key: event_repair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001814528
+    m_Key: event_wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001818624
+    m_Key: outcome_bribed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001822720
+    m_Key: outcome_repaired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001826816
+    m_Key: outcome_waited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001830912
+    m_Key: event_sewer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001835008
+    m_Key: event_sewer_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001839104
+    m_Key: event_power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001843200
+    m_Key: event_power_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001847296
+    m_Key: event_fridge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001851392
+    m_Key: event_fridge_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001855488
+    m_Key: event_till
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001859584
+    m_Key: event_till_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001863680
+    m_Key: event_water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001867776
+    m_Key: event_water_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001871872
+    m_Key: event_internet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001875968
+    m_Key: event_internet_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001880064
+    m_Key: event_truck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001884160
+    m_Key: event_truck_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001888256
+    m_Key: event_pump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001892352
+    m_Key: event_pump_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001896448
+    m_Key: event_lift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001900544
+    m_Key: event_lift_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001904640
+    m_Key: event_machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001908736
+    m_Key: event_machine_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001912832
+    m_Key: event_tractor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001916928
+    m_Key: event_tractor_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001921024
+    m_Key: event_carlift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001925120
+    m_Key: event_carlift_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001929216
+    m_Key: event_scanner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001933312
+    m_Key: event_scanner_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001937408
+    m_Key: event_sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001941504
+    m_Key: event_sound_text
     m_Metadata:
       m_Items: []
   m_Metadata:

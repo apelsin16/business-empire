@@ -282,10 +282,6 @@ MonoBehaviour:
     m_Localized: "{0}: no fire extinguishers found! You can buy them in your profile."
     m_Metadata:
       m_Items: []
-  - m_Id: 9000000233472
-    m_Localized: "Refuse: closed for {0} h"
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000000237568
     m_Localized: "Tax office"
     m_Metadata:
@@ -1700,6 +1696,258 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000001683456
     m_Localized: "{0} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001687552
+    m_Localized: "Shady schemes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001691648
+    m_Localized: "They raise the whole branch's income. But an inspection will find them: a bigger fine, no help from protection, and the scheme gets shut down."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001695744
+    m_Localized: "+{0:0}% income\nCaught by: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001699840
+    m_Localized: "Turn on"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001703936
+    m_Localized: "Turn off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001708032
+    m_Localized: "Pirated software"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001712128
+    m_Localized: "Off-the-books worker"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001716224
+    m_Localized: "Unrecorded sales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001720320
+    m_Localized: "Expired food"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001724416
+    m_Localized: "Fake brands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001728512
+    m_Localized: "Uncertified cosmetics"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001732608
+    m_Localized: "Selling customer data"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001736704
+    m_Localized: "Overloaded trucks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001740800
+    m_Localized: "Diluted fuel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001744896
+    m_Localized: "Unregistered guests"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001748992
+    m_Localized: "Waste in the river"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001753088
+    m_Localized: "Banned pesticides"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001757184
+    m_Localized: "Rolled-back mileage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001761280
+    m_Localized: "Vitamins sold as medicine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001765376
+    m_Localized: "More tickets than seats"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001769472
+    m_Localized: "Labour inspection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001773568
+    m_Localized: "Cyber police"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001777664
+    m_Localized: "Consumer protection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001781760
+    m_Localized: "Environmental inspection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001785856
+    m_Localized: "Transport inspection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001789952
+    m_Localized: "{0}: the inspection found shady schemes: {1}. Protection won't help here. After a fine or a refusal they will be shut down."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001794048
+    m_Localized: "Pay a bribe of {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001798144
+    m_Localized: "{0:0}% risk: the fine doubles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001802240
+    m_Localized: "The inspector took the bribe and saw nothing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001806336
+    m_Localized: "The inspector refused the bribe! The penalty is doubled."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001810432
+    m_Localized: "Repair for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001814528
+    m_Localized: "Wait: closed for {0} h"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001818624
+    m_Localized: "bribe paid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001822720
+    m_Localized: "repaired"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001826816
+    m_Localized: "waited for repairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001830912
+    m_Localized: "Burst sewer pipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001835008
+    m_Localized: "{0}: the sewer pipe burst! Customers run away holding their noses."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001839104
+    m_Localized: "Power cut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001843200
+    m_Localized: "{0}: the wiring burned out. It is dark and nothing works."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001847296
+    m_Localized: "Broken fridge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001851392
+    m_Localized: "{0}: the fridge is leaking and the food needs saving!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001855488
+    m_Localized: "Broken cash register"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001859584
+    m_Localized: "{0}: the cash register froze and the queue is getting angry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001863680
+    m_Localized: "No hot water"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001867776
+    m_Localized: "{0}: the boiler broke while customers have shampoo in their hair."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001871872
+    m_Localized: "Internet outage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001875968
+    m_Localized: "{0}: a digger cut the cable. The programmers are talking to each other for the first time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001880064
+    m_Localized: "Truck breakdown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001884160
+    m_Localized: "{0}: the truck stalled in the middle of the highway with the cargo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001888256
+    m_Localized: "Broken fuel pump"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001892352
+    m_Localized: "{0}: the pump stopped and no fuel is flowing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001896448
+    m_Localized: "Stuck lift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001900544
+    m_Localized: "{0}: the lift is stuck between floors and guests carry their suitcases upstairs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001904640
+    m_Localized: "Broken machine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001908736
+    m_Localized: "{0}: the main machine jammed and the line has stopped."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001912832
+    m_Localized: "Broken tractor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001916928
+    m_Localized: "{0}: the tractor died in the middle of the field and the weather won't wait."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001921024
+    m_Localized: "Broken car lift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001925120
+    m_Localized: "{0}: the car lift is stuck with a customer's car on it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001929216
+    m_Localized: "Broken equipment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001933312
+    m_Localized: "{0}: the equipment shut down and patients are waiting in the corridor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001937408
+    m_Localized: "Sound failure"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001941504
+    m_Localized: "{0}: the speakers went silent and the audience wants its money back."
     m_Metadata:
       m_Items: []
   references:

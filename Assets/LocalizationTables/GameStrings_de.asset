@@ -282,10 +282,6 @@ MonoBehaviour:
     m_Localized: "{0}: Keine Feuerl\u00F6scher gefunden! Du kannst sie im Profil kaufen."
     m_Metadata:
       m_Items: []
-  - m_Id: 9000000233472
-    m_Localized: "Nicht zahlen: {0} Std. geschlossen"
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000000237568
     m_Localized: "Finanzamt"
     m_Metadata:
@@ -1700,6 +1696,258 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000001683456
     m_Localized: "{0} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001687552
+    m_Localized: "Krumme Gesch\u00e4fte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001691648
+    m_Localized: "Sie steigern das Einkommen der ganzen Branche. Aber eine Kontrolle findet sie: h\u00f6here Strafe, kein Schutz hilft, und Schluss damit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001695744
+    m_Localized: "+{0:0}% Einkommen\nEntdeckt von: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001699840
+    m_Localized: "Einschalten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001703936
+    m_Localized: "Ausschalten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001708032
+    m_Localized: "Raubkopierte Software"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001712128
+    m_Localized: "Schwarzarbeiter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001716224
+    m_Localized: "Umsatz an der Kasse vorbei"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001720320
+    m_Localized: "Abgelaufene Lebensmittel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001724416
+    m_Localized: "Gef\u00e4lschte Marken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001728512
+    m_Localized: "Kosmetik ohne Zertifikat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001732608
+    m_Localized: "Verkauf von Kundendaten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001736704
+    m_Localized: "\u00dcberladene Lkw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001740800
+    m_Localized: "Gepanschter Kraftstoff"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001744896
+    m_Localized: "Nicht gemeldete G\u00e4ste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001748992
+    m_Localized: "Abf\u00e4lle im Fluss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001753088
+    m_Localized: "Verbotene Pestizide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001757184
+    m_Localized: "Zur\u00fcckgedrehter Tacho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001761280
+    m_Localized: "Vitamine als Medikamente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001765376
+    m_Localized: "Mehr Tickets als Pl\u00e4tze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001769472
+    m_Localized: "Arbeitsinspektion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001773568
+    m_Localized: "Cyberpolizei"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001777664
+    m_Localized: "Verbraucherschutz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001781760
+    m_Localized: "Umweltinspektion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001785856
+    m_Localized: "Verkehrsinspektion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001789952
+    m_Localized: "{0}: Die Kontrolle hat krumme Gesch\u00e4fte gefunden: {1}. Schutz hilft hier nicht. Nach Strafe oder Weigerung ist damit Schluss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001794048
+    m_Localized: "{0} Schmiergeld zahlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001798144
+    m_Localized: "{0:0} % Risiko: doppelte Strafe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001802240
+    m_Localized: "Der Inspektor nahm das Geld und sah nichts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001806336
+    m_Localized: "Der Inspektor lehnte das Geld ab! Die Strafe ist verdoppelt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001810432
+    m_Localized: "F\u00fcr {0} reparieren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001814528
+    m_Localized: "Warten: {0} Std. geschlossen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001818624
+    m_Localized: "Schmiergeld gezahlt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001822720
+    m_Localized: "repariert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001826816
+    m_Localized: "auf Reparatur gewartet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001830912
+    m_Localized: "Rohrbruch in der Kanalisation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001835008
+    m_Localized: "{0}: Das Abwasserrohr ist geplatzt! Die Kunden fliehen mit zugehaltener Nase."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001839104
+    m_Localized: "Stromausfall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001843200
+    m_Localized: "{0}: Die Leitung ist durchgebrannt. Es ist dunkel und nichts l\u00e4uft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001847296
+    m_Localized: "K\u00fchlschrank kaputt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001851392
+    m_Localized: "{0}: Der K\u00fchlschrank l\u00e4uft aus, die Lebensmittel m\u00fcssen gerettet werden!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001855488
+    m_Localized: "Kasse kaputt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001859584
+    m_Localized: "{0}: Die Kasse h\u00e4ngt und die Schlange wird w\u00fctend."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001863680
+    m_Localized: "Kein Warmwasser"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001867776
+    m_Localized: "{0}: Der Boiler ist kaputt und die Kunden haben Shampoo im Haar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001871872
+    m_Localized: "Internetausfall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001875968
+    m_Localized: "{0}: Ein Bagger hat das Kabel durchtrennt. Die Programmierer reden zum ersten Mal miteinander."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001880064
+    m_Localized: "Fahrzeugpanne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001884160
+    m_Localized: "{0}: Das Fahrzeug ist samt Ladung mitten auf der Stra\u00dfe liegen geblieben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001888256
+    m_Localized: "Zapfs\u00e4ule kaputt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001892352
+    m_Localized: "{0}: Die Pumpe steht, es flie\u00dft kein Kraftstoff."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001896448
+    m_Localized: "Aufzug steckt fest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001900544
+    m_Localized: "{0}: Der Aufzug steckt zwischen den Etagen, die G\u00e4ste schleppen ihre Koffer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001904640
+    m_Localized: "Maschine kaputt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001908736
+    m_Localized: "{0}: Die Hauptmaschine klemmt, das Band steht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001912832
+    m_Localized: "Traktor kaputt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001916928
+    m_Localized: "{0}: Der Traktor steht mitten auf dem Feld und das Wetter wartet nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001921024
+    m_Localized: "Hebeb\u00fchne kaputt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001925120
+    m_Localized: "{0}: Die Hebeb\u00fchne h\u00e4ngt fest, mit dem Auto eines Kunden darauf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001929216
+    m_Localized: "Ger\u00e4te kaputt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001933312
+    m_Localized: "{0}: Die Ger\u00e4te sind ausgefallen, die Patienten warten im Flur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001937408
+    m_Localized: "Tonausfall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001941504
+    m_Localized: "{0}: Die Boxen sind stumm, das Publikum will sein Geld zur\u00fcck."
     m_Metadata:
       m_Items: []
   references:

@@ -237,6 +237,19 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
+    public BribeResult BribeInspector()
+    {
+        var result = Events.Bribe(Now);
+        if (result != BribeResult.NotPossible) OnEventsChanged();
+        return result;
+    }
+
+    public void ToggleScheme(Branch branch, Scheme scheme)
+    {
+        Events.ToggleScheme(branch, scheme, Now);
+        OnEventsChanged();
+    }
+
     public void AcceptEvent()
     {
         Events.Accept(Now);

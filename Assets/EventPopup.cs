@@ -1,10 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Вікно події: заплатити штраф чи прийняти наслідок; для решти подій — просто повідомлення
+// Вікно події: заплатити, дати хабар чи прийняти наслідок; для решти подій — просто повідомлення
 public class EventPopup : MonoBehaviour
 {
+    private const float NOTICE_HEIGHT     = 560f;
+    private const float ACCIDENT_HEIGHT   = 760f;
+    private const float INSPECTION_HEIGHT = 1100f; // три кнопки й перелік схем
+
     private Button _payButton;
+    private Button _bribeButton;
 
     public static void Show()
     {
@@ -15,30 +20,64 @@ public class EventPopup : MonoBehaviour
         var definition = EventDefinitions.FindEvent(pending.eventId);
         if (definition == null) { gm.AcceptEvent(); return; } // подію прибрали з гри
 
-        var panel = UIFactory.Popup("EventPopup", definition.positive || pending.fine <= 0 ? 560 : 760, out var root);
+        float height = pending.fine <= 0 ? NOTICE_HEIGHT
+            : definition.accident ? ACCIDENT_HEIGHT : INSPECTION_HEIGHT;
+        var panel = UIFactory.Popup("EventPopup", height, out var root);
         if (panel == null) return;
         var popup = root.AddComponent<EventPopup>();
 
         var text = UIFactory.PopupText(panel);
         text.text = $"<size=130%>{Loc.T("event_" + definition.id)}</size>\n\n" +
-                    Loc.T($"event_{definition.id}_text", Loc.T(pending.business));
+                    Description(definition, pending);
 
         if (pending.fine > 0)
         {
             popup._payButton = UIFactory.Button(panel, () => { if (gm.PayEventFine()) Destroy(root); });
-            UIFactory.SetLabel(popup._payButton, Loc.T("event_pay", Loc.Money(pending.fine)));
+            UIFactory.SetLabel(popup._payButton, Loc.T(definition.accident ? "event_repair" : "event_pay", Loc.Money(pending.fine)));
+        }
+
+        if (gm.Events.CanOfferBribe)
+        {
+            popup._bribeButton = UIFactory.Button(panel, () => Bribe(root));
+            UIFactory.SetLabel(popup._bribeButton, Loc.T("event_bribe", Loc.Money(gm.Events.BribeCost)) +
+                $"\n<size=85%>{Loc.T("event_bribe_risk", GameEvents.BRIBE_REFUSE_CHANCE * 100)}</size>");
         }
 
         var accept = UIFactory.Button(panel, () => { gm.AcceptEvent(); Destroy(root); });
         UIFactory.SetLabel(accept, pending.fine > 0
-            ? Loc.T($"event_{definition.id}_refuse", definition.hours)
+            ? Loc.T(RefuseKey(definition), GameEvents.PenaltyHours(pending, definition))
             : Loc.T("event_ok"));
         accept.SetStyle(pending.fine > 0 ? Theme.Quiet : Theme.Earn);
+    }
+
+    static string Description(EventDefinition definition, EventsState.Occurrence pending)
+    {
+        string business = Loc.T(pending.business);
+        string text = pending.schemes.Count == 0
+            ? Loc.T($"event_{definition.id}_text", business)
+            : Loc.T("event_caught", business,
+                string.Join(", ", pending.schemes.ConvertAll(id => Loc.T("scheme_" + id))));
+        return pending.bribeRefused ? $"{text}\n\n{Loc.T("bribe_refused")}" : text;
+    }
+
+    static string RefuseKey(EventDefinition definition) =>
+        definition.accident ? "event_wait"
+        : definition.effect == EventEffect.FreezeCash ? "event_refuse_freeze" : "event_refuse_stop";
+
+    static void Bribe(GameObject root)
+    {
+        var result = GameManager.Instance.BribeInspector();
+        if (result == BribeResult.NotPossible) return;
+        Destroy(root);
+        if (result == BribeResult.Taken) Toast.Show(Loc.T("bribe_taken"));
+        else Show(); // те саме вікно з подвоєним покаранням
     }
 
     void Update()
     {
         // Гроші можуть з'явитися, поки вікно відкрите
-        if (_payButton != null) _payButton.interactable = GameManager.Instance.Events.CanPayFine();
+        var events = GameManager.Instance.Events;
+        if (_payButton != null)   _payButton.interactable   = events.CanPayFine();
+        if (_bribeButton != null) _bribeButton.interactable = events.CanPayBribe();
     }
 }
