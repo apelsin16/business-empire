@@ -23,7 +23,8 @@ MonoBehaviour:
   m_StringDatabase:
     rid: 6149617169646485509
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 6149617169646485529
   m_ProjectLocaleIdentifier:
     m_Code: uk
   m_PreloadBehavior: 1
@@ -205,3 +206,15 @@ MonoBehaviour:
         - default
         - d
         - 
+    - rid: 6149617169646485529
+      type: {class: AppInfo, ns: UnityEngine.Localization.Platform.Android, asm: Unity.Localization}
+      data:
+        m_DisplayName:
+          m_TableReference:
+            m_TableCollectionName: GUID:aaf73ee31fa344745b7e8e2003808813
+          m_TableEntryReference:
+            m_KeyId: 9000001679360
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []

@@ -1691,6 +1691,10 @@ MonoBehaviour:
     m_Key: language_title
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001679360
+    m_Key: app_name
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

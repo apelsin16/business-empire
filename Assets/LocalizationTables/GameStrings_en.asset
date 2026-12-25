@@ -1694,6 +1694,10 @@ MonoBehaviour:
     m_Localized: Language
     m_Metadata:
       m_Items: []
+  - m_Id: 9000001679360
+    m_Localized: Business the Ukrainian way
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
