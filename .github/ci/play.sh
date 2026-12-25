@@ -10,7 +10,7 @@ play() {
   cat > run.sh <<R
 openbox & sleep 2
 "$game" -force-glcore -screen-fullscreen 0 -screen-width 591 -screen-height 1280 -logFile "$log" -shots "$PWD/shots/$1" $2 & pid=\$!
-for i in \$(seq 1 12); do sleep 5; kill -0 \$pid 2>/dev/null || break
+for i in \$(seq 1 24); do sleep 5; kill -0 \$pid 2>/dev/null || break
   w=\$(xdotool search --onlyvisible --pid \$pid | tail -1); [ -n "\$w" ] && xdotool windowactivate \$w; done
 import -window root "$PWD/shots/$1/root.png" 2>/dev/null
 kill \$pid 2>/dev/null; pkill openbox

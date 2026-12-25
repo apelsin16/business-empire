@@ -55,3 +55,4 @@ jobs:
       - run: |
           mkdir new && tar -xzf "$(find players -name player.tar.gz)" -C new
           cd new && bash ../.github/ci/play.sh new build
+# 1798209606

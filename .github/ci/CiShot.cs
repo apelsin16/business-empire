@@ -43,68 +43,8 @@ public class CiShot : MonoBehaviour
         Debug.Log($"CISTATE {when} open {gm.OpenBranchCount} unity {Application.unityVersion} gfx {SystemInfo.graphicsDeviceVersion}");
     }
 
-    // Проба шрифтів: той самий напис, зроблений різними способами, і самі атласи
-    static string Try(string label, System.Func<TMPro.TMP_FontAsset> make, Transform parent, int row)
-    {
-        TMPro.TMP_FontAsset f;
-        try { f = make(); }
-        catch (System.Exception e) { return $"CISTATE font {label} {e.Message}"; }
-        var o = new GameObject(label, typeof(RectTransform));
-        o.transform.SetParent(parent, false);
-        var r = (RectTransform)o.transform;
-        r.anchorMin = new Vector2(0, 1); r.anchorMax = Vector2.one; r.pivot = new Vector2(0, 1);
-        r.sizeDelta = new Vector2(0, 80); r.anchoredPosition = new Vector2(10, -10 - row * 84);
-        var t = o.AddComponent<TMPro.TextMeshProUGUI>();
-        t.font = f; t.fontSize = 44; t.color = Color.black; t.text = "899.1K грн Їжа " + label;
-        t.ForceMeshUpdate();
-        var tex = f.atlasTexture;
-        var rt = RenderTexture.GetTemporary(tex.width, tex.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
-        Graphics.Blit(tex, rt);
-        var old = RenderTexture.active; RenderTexture.active = rt;
-        var c = new Texture2D(tex.width, tex.height, TextureFormat.RGBA32, false, true);
-        c.ReadPixels(new Rect(0, 0, tex.width, tex.height), 0, 0);
-        RenderTexture.active = old;
-        var px = c.GetPixels32();
-        for (int i = 0; i < px.Length; i++) { var a = px[i].a; px[i] = new Color32(a, a, a, 255); }
-        c.SetPixels32(px); c.Apply();
-        System.IO.File.WriteAllBytes(Arg("-shots") + "/atlas_" + label + ".png", c.EncodeToPNG());
-        var ch = f.characterLookupTable['8'];
-        var g = ch.glyph;
-        return $"CISTATE font {label} {tex.format} {tex.width}x{tex.height} pad{f.atlasPadding} rect {g.glyphRect.x},{g.glyphRect.y},{g.glyphRect.width},{g.glyphRect.height} m {g.metrics.width},{g.metrics.height},{g.metrics.horizontalBearingX},{g.metrics.horizontalBearingY} shader {f.material.shader.name} grad {f.material.GetFloat("_GradientScale")}";
-    }
-
-    static TMPro.TMP_FontAsset Make(string file, int size, int pad, UnityEngine.TextCore.LowLevel.GlyphRenderMode mode, bool bulk)
-    {
-        var f = TMPro.TMP_FontAsset.CreateFontAsset(Resources.Load<Font>("Fonts/" + file), size, pad, mode, 512, 512);
-        if (bulk) f.TryAddCharacters("0123456789.KгрнЇжа ");
-        return f;
-    }
-
-    IEnumerator Fonts()
-    {
-        yield return new WaitForSecondsRealtime(3);
-        var o = new GameObject("Fonts", typeof(Canvas), typeof(Image));
-        var cv = o.GetComponent<Canvas>(); cv.renderMode = RenderMode.ScreenSpaceOverlay; cv.sortingOrder = 999;
-        int n = 0;
-        Debug.Log(Try("game", () => Theme.Bold, o.transform, n++));
-        foreach (var m in new[] { "SDFAA", "SDFAA_HINTED", "SDF", "SDF8", "SDF16", "SDF32", "SMOOTH" })
-        {
-            var mode = (UnityEngine.TextCore.LowLevel.GlyphRenderMode)System.Enum.Parse(typeof(UnityEngine.TextCore.LowLevel.GlyphRenderMode), m);
-            Debug.Log(Try(m, () => Make("Rubik-ExtraBold", 64, 7, mode, true), o.transform, n++));
-        }
-        var aa = UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA;
-        Debug.Log(Try("single", () => Make("Rubik-ExtraBold", 64, 7, aa, false), o.transform, n++));
-        Debug.Log(Try("90_9", () => Make("Rubik-ExtraBold", 90, 9, aa, true), o.transform, n++));
-        Debug.Log(Try("64_8", () => Make("Rubik-ExtraBold", 64, 8, aa, true), o.transform, n++));
-        Debug.Log(Try("medium", () => Make("Rubik-Medium", 64, 7, aa, true), o.transform, n++));
-        Debug.Log(Try("tmpdefault", () => TMPro.TMP_Settings.defaultFontAsset, o.transform, n++));
-        yield return Shot("fonts");
-        Application.Quit();
-    }
-
     IEnumerator Start()
     {
-        if (Arg("-fonts") != null) { yield return Fonts(); yield break; }
         yield return Shot("0_launch");
         yield return new WaitForSecondsRealtime(3);
         var gm = GameManager.Instance;
@@ -124,11 +64,30 @@ public class CiShot : MonoBehaviour
             gm.BuyProtection(EventDefinitions.Protections[1]);
             gm.ToggleScheme(food, Schemes.For("branch_food")[1]);
             FindObjectOfType<MainUI>().Rebuild();
-            yield return Shot("6_profile");
+            for (int i = 1; i <= 8; i++)
+            {
+                yield return Shot("t" + i);
+                var b = FindObjectOfType<Tutorial>().GetComponentsInChildren<GameButton>();
+                b[b.Length - 1].onClick.Invoke();
+            }
+            Debug.Log("CISTATE tutorial done " + gm.TutorialDone + " left " + FindObjectOfType<Tutorial>());
+            gm.Withdraw(food, 500000);
+            gm.BuyDollars();
+            gm.Withdraw(food, 100000);
+            Debug.Log($"CISTATE own {gm.personalMoney} dollars {gm.dollars}");
+            Tab(4); yield return Shot("6_profile");
             Tab(1); yield return Shot("3_managers");
             Tab(2); yield return Shot("4_finances");
             Tab(3); yield return Shot("5_forbes");
             Tab(0); yield return Shot("2_business");
+            GameObject.Find("AllBranches").GetComponent<Button>().onClick.Invoke(); yield return Shot("a_all");
+            var tabs = System.Array.FindAll(FindObjectsOfType<Button>(), b => b.name == "Tab" && b.transform.GetSiblingIndex() == 1);
+            tabs[0].onClick.Invoke(); yield return Shot("a_locked");
+            gm.dollars = 30000; gm.OpenBranch(gm.branches[1]);
+            Tab(2); yield return Shot("4_two");
+            FindObjectOfType<MainUI>().ShowTutorial(); yield return Shot("t_repeat");
+            { var b = FindObjectOfType<Tutorial>().GetComponentsInChildren<GameButton>(); b[0].onClick.Invoke(); }
+            gm.SetCurrentBranch(food); FindObjectOfType<MainUI>().Rebuild(); Tab(0);
             foreach (var s in FindObjectsOfType<ScrollRect>()) if (s.vertical) s.verticalNormalizedPosition = 0;
             yield return Shot("7_schemes");
             gm.TriggerEvent("labour");
@@ -142,6 +101,14 @@ public class CiShot : MonoBehaviour
             Tab(0); yield return Shot("9_loaded");
             Language.Choose("de");
             FindObjectOfType<MainUI>().Rebuild();
+            Tab(2); yield return Shot("9_german_money");
+            FindObjectOfType<MainUI>().ShowTutorial();
+            for (int i = 1; i <= 8; i++)
+            {
+                if (i == 5 || i == 6 || i == 8) yield return Shot("9_german_t" + i);
+                var b = FindObjectOfType<Tutorial>().GetComponentsInChildren<GameButton>();
+                b[b.Length - 1].onClick.Invoke();
+            }
             Tab(0); yield return Shot("9_german");
             Language.Choose("uk");
         }
