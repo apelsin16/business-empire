@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Екран "Бізнеси": вкладки гілок, картки бізнесів, синергії і кнопка заробітку
+// Екран "Бізнеси": вкладки гілок, картки бізнесів, сірі схеми, синергії і кнопка заробітку
 public class BranchUI : MonoBehaviour
 {
     private const float TABS_HEIGHT = 105f;
@@ -154,8 +154,11 @@ public class BranchUI : MonoBehaviour
                 }));
             }
         else if (branch.IsOpen)
+        {
             foreach (var business in branch.Businesses)
                 _cards.Add(BusinessCard.Create(_list, branch, business).gameObject);
+            _cards.Add(SchemesUI.Create(_list, branch));
+        }
         else
             _cards.Add(LockedBranchCard.Create(_list, branch, () => ShowBranch(index)));
         _synergies.gameObject.SetActive(!all);

@@ -55,8 +55,6 @@ public class ProfileScreenUI : MonoBehaviour
             Loc.T($"protection_{definition.id}_text");
 
         view.buy = UIFactory.Button(row, () => GameManager.Instance.BuyProtection(definition), ACTION_WIDTH);
-        UIFactory.SetLabel(view.buy, $"{Loc.Money(definition.cost)}\n<size=85%>" +
-            (definition.days > 0 ? Loc.T("days", definition.days) : Loc.T("forever")) + "</size>");
 
         view.active = UIFactory.Title(row, 32, ACTION_WIDTH);
         view.active.alignment = TextAlignmentOptions.Center;
@@ -96,7 +94,10 @@ public class ProfileScreenUI : MonoBehaviour
             long until  = events.GetProtectionUntil(id);
             row.buy.gameObject.SetActive(!active);
             row.active.gameObject.SetActive(active);
-            row.buy.interactable = payer.branchMoney >= row.definition.cost;
+            double cost = events.ProtectionCost(row.definition);
+            row.buy.interactable = payer.branchMoney >= cost;
+            UIFactory.SetLabel(row.buy, $"{Loc.Money(cost)}\n<size=85%>" +
+                (row.definition.days > 0 ? Loc.T("days", row.definition.days) : Loc.T("forever")) + "</size>");
             if (active)
                 row.active.text = until == 0
                     ? Loc.T("protection_active")
