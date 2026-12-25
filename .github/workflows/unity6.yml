@@ -18,6 +18,7 @@ jobs:
     steps:
       - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
       - uses: actions/checkout@v7
+      - run: cp .github/ci/CiUpgrade.cs Assets/Editor/CiUpgrade.cs
       - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -39,11 +40,12 @@ jobs:
           project=$(find build -maxdepth 4 -name Unity-iPhone.xcodeproj | head -1)
           test -n "$project"
           tar -czf xcode.tar.gz -C "$(dirname "$project")" .
-          plutil -p /dev/null 2>/dev/null; cat "$(dirname "$project")/Info.plist"
+          cat "$(dirname "$project")/Info.plist"
       - uses: actions/upload-artifact@v7
         with: {name: xcode, path: xcode.tar.gz, retention-days: 1}
       - name: Keep the upgraded project
         run: |
+          rm Assets/Editor/CiUpgrade.cs*
           git add -A Assets Packages ProjectSettings
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
             commit -qm "Let Unity 6 upgrade the project files"
@@ -69,7 +71,6 @@ jobs:
 
   shots:
     needs: upgrade
-    if: always()
     strategy:
       max-parallel: 1
       fail-fast: false
