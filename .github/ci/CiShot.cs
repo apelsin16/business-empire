@@ -85,7 +85,7 @@ public class CiShot : MonoBehaviour
             tabs[0].onClick.Invoke(); yield return Shot("a_locked");
             gm.dollars = 30000; gm.OpenBranch(gm.branches[1]);
             Tab(2); yield return Shot("4_two");
-            FindObjectOfType<MainUI>().ShowTutorial(); yield return Shot("t_repeat");
+            FindObjectOfType<MainUI>().RepeatTutorial(); yield return Shot("t_repeat");
             { var b = FindObjectOfType<Tutorial>().GetComponentsInChildren<GameButton>(); b[0].onClick.Invoke(); }
             gm.SetCurrentBranch(food); FindObjectOfType<MainUI>().Rebuild(); Tab(0);
             foreach (var s in FindObjectsOfType<ScrollRect>()) if (s.vertical) s.verticalNormalizedPosition = 0;
@@ -102,7 +102,7 @@ public class CiShot : MonoBehaviour
             Language.Choose("de");
             FindObjectOfType<MainUI>().Rebuild();
             Tab(2); yield return Shot("9_german_money");
-            FindObjectOfType<MainUI>().ShowTutorial();
+            FindObjectOfType<MainUI>().RepeatTutorial();
             for (int i = 1; i <= 8; i++)
             {
                 if (i == 5 || i == 6 || i == 8) yield return Shot("9_german_t" + i);
