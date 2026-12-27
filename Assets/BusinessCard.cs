@@ -9,9 +9,8 @@ public class BusinessCard : MonoBehaviour
     public const string COLLECT = "Collect";
     public const string UPGRADE = "Upgrade";
 
-    private const float OPEN_HEIGHT   = ART_HEIGHT + 388f;
+    private const float TEXT_HEIGHT   = 388f; // усе під малюнком
     private const float LOCKED_HEIGHT = 200f;
-    public  const float ART_HEIGHT    = 326f;
     public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
     private const float UNLOCK_WIDTH  = 290f;
@@ -79,12 +78,12 @@ public class BusinessCard : MonoBehaviour
         _art = BuildArt(root);
 
         var title = UIFactory.Title(root, 41);
-        UIFactory.Top(title.rectTransform, ART_HEIGHT + 22, 52, SIDE, 230);
+        UIFactory.Top(title.rectTransform, BusinessArt.Height + 22, 52, SIDE, 230);
         UIFactory.ShrinkToFit(title, 28);
         title.text = Loc.T(_state.data.businessName);
 
         _level = UIFactory.Text(root, 32);
-        UIFactory.Top(_level.rectTransform, ART_HEIGHT + 22, 52, SIDE, SIDE);
+        UIFactory.Top(_level.rectTransform, BusinessArt.Height + 22, 52, SIDE, SIDE);
         _level.alignment = TextAlignmentOptions.MidlineRight;
         _level.color     = Theme.Muted;
 
@@ -109,7 +108,7 @@ public class BusinessCard : MonoBehaviour
     void BuildImprovement(Transform root)
     {
         var row = UIFactory.Create("Improvement", root, typeof(Image), typeof(Button));
-        UIFactory.Top(row, ART_HEIGHT + 74, 52, SIDE, SIDE);
+        UIFactory.Top(row, BusinessArt.Height + 74, 52, SIDE, SIDE);
         row.GetComponent<Image>().color = Color.clear;
         row.GetComponent<Button>().onClick.AddListener(() => ImprovementsPopup.Show(_state));
 
@@ -141,7 +140,7 @@ public class BusinessCard : MonoBehaviour
     public static BusinessArt BuildArt(Transform card)
     {
         var frame = UIFactory.Create("Art", card, typeof(Image), typeof(Mask));
-        UIFactory.Top(frame, 0, ART_HEIGHT);
+        UIFactory.Top(frame, 0, BusinessArt.Height);
         UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS, true);
         return BusinessArt.Create(frame);
     }
@@ -159,7 +158,7 @@ public class BusinessCard : MonoBehaviour
     void BuildCashBar(Transform root)
     {
         var bar = UIFactory.Create("Cash", root);
-        UIFactory.Top(bar, ART_HEIGHT + 138, 55, SIDE, SIDE);
+        UIFactory.Top(bar, BusinessArt.Height + 138, 55, SIDE, SIDE);
 
         _cashFill = UIFactory.Bar(bar, Theme.Money, 27);
         UIFactory.Stretch((RectTransform)_cashFill.parent);
@@ -181,7 +180,7 @@ public class BusinessCard : MonoBehaviour
     void BuildCycleBar(Transform root)
     {
         var row = UIFactory.Create("Cycle", root);
-        UIFactory.Top(row, ART_HEIGHT + 200, 36, SIDE, SIDE);
+        UIFactory.Top(row, BusinessArt.Height + 200, 36, SIDE, SIDE);
 
         _cycleFill = UIFactory.Bar(row, Theme.Accent, 8);
         var track = (RectTransform)_cycleFill.parent;
@@ -201,7 +200,7 @@ public class BusinessCard : MonoBehaviour
         const float gap = 16f;
         const float shift = (SIDE * 2 - gap) / BUTTONS; // вирівнює ширину: краї ширші за проміжки
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, ART_HEIGHT + 252, 106);
+        UIFactory.Top(rect, BusinessArt.Height + 252, 106);
         rect.anchorMin = new Vector2(index / BUTTONS, 1);
         rect.anchorMax = new Vector2((index + 1) / BUTTONS, 1);
         rect.offsetMin = new Vector2(SIDE - shift * index, rect.offsetMin.y);
@@ -241,7 +240,7 @@ public class BusinessCard : MonoBehaviour
         bool open = _state.isUnlocked;
         _open.SetActive(open);
         _locked.SetActive(!open);
-        GetComponent<LayoutElement>().preferredHeight = open ? OPEN_HEIGHT : LOCKED_HEIGHT;
+        GetComponent<LayoutElement>().preferredHeight = open ? BusinessArt.Height + TEXT_HEIGHT : LOCKED_HEIGHT;
         UIFactory.Round(GetComponent<Image>(), open ? Theme.Card : Theme.Locked, RADIUS);
 
         if (open) RefreshOpen();

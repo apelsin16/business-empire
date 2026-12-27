@@ -13,6 +13,10 @@ public class BusinessArt : MonoBehaviour
     private const int    CROWDS   = 3;    // скільки є наборів гостей
     private const float  POP_TIME = 0.35f;
 
+    // Висота, за якої малюнок на всю ширину картки видно цілим: екрани бувають вужчі й ширші
+    public static float Height =>
+        (((RectTransform)UIFactory.MainCanvas()).rect.width - 2 * UIFactory.LIST_PADDING) / RATIO;
+
     // Місце назви на вивісці, частки малюнка; однакове для всіх бізнесів
     private static readonly Rect SignArea = new Rect(0.305f, 0.505f, 0.39f, 0.14f);
 
@@ -106,14 +110,14 @@ public class BusinessArt : MonoBehaviour
 
     void BuildSign(string signName)
     {
-        var text = UIFactory.Title(_picture, 34);
+        var text = UIFactory.Title(_picture, 29);
         SetArea(text.rectTransform, SignArea);
         text.text             = signName.ToUpper();
         text.alignment        = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.enableAutoSizing = true;
-        text.fontSizeMin      = 16;
-        text.fontSizeMax      = 34;
+        text.fontSizeMin      = 14;
+        text.fontSizeMax      = 29;
         text.color            = Color.white;
         text.enableVertexGradient = true;
         text.colorGradient    = new VertexGradient(Theme.SignTop, Theme.SignTop, Theme.SignBottom, Theme.SignBottom);

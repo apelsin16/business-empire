@@ -61,7 +61,7 @@ public class ManagersScreenUI : MonoBehaviour
         var view = new RowView { branch = branch, state = state, root = row.gameObject };
         view.picture = BusinessCard.BuildThumbnail(row, state.data, 130);
         view.face    = BuildFace(view.picture.transform.parent);
-        view.caption = UIFactory.Caption(row, state.FullName);
+        view.caption = UIFactory.Caption(row, Loc.T(state.data.businessName));
         view.hire    = UIFactory.Button(row, () => branch.HireManager(state), ACTION_WIDTH);
         view.bonus   = UIFactory.Button(row, () => GameManager.Instance.GiveBonus(branch, state), ACTION_WIDTH);
         view.hired   = UIFactory.Title(row, 34, ACTION_WIDTH);
