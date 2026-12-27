@@ -1,0 +1,71 @@
+# Збирає файл гри (.apk) для перевірки на Android-телефоні.
+# Запуск: вкладка Actions -> Android -> Run workflow. Файл з'являється в чернетці Releases,
+# її бачать лише власники репозиторію.
+#
+# Секрети ті самі, що й для iPhone: UNITY_EMAIL, UNITY_PASSWORD.
+#
+# Підпис .github/android/test.keystore відкритий навмисно, він лише для перевірки: завдяки
+# йому нова збірка встановлюється поверх попередньої. Для Google Play потрібен інший, таємний
+name: Android
+
+on:
+  workflow_dispatch:
+  # Тимчасово, поки файлу немає в master: до того запустити збірку вручну не можна
+  push:
+    branches: [claude/project-thread-9gk2yv]
+    paths: [.github/workflows/android.yml]
+
+permissions:
+  contents: write
+
+# Той самий акаунт Unity, що й для iPhone, тож збірки йдуть по черзі
+concurrency: iphone
+
+jobs:
+  apk:
+    name: APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+
+      - uses: actions/checkout@v7
+
+      # Номер має зростати, інакше телефон не поставить нову збірку поверх старої
+      - name: Prepare the key and the build number
+        id: prepare
+        run: |
+          echo "key=$(base64 -w0 .github/android/test.keystore)" >> "$GITHUB_OUTPUT"
+          echo "code=$((GITHUB_RUN_NUMBER * 10 + GITHUB_RUN_ATTEMPT))" >> "$GITHUB_OUTPUT"
+
+      # Дія бачить пароль Unity, тому закріплена на версії (v6.0.1).
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: v0.1.86
+          targetPlatform: Android
+          buildName: BiznesPoUkrainsky
+          versioning: None
+          allowDirtyBuild: true
+          androidExportType: androidPackage
+          androidVersionCode: ${{ steps.prepare.outputs.code }}
+          androidKeystoreName: test.keystore
+          androidKeystoreBase64: ${{ steps.prepare.outputs.key }}
+          androidKeystorePass: android
+          androidKeyaliasName: test
+          androidKeyaliasPass: android
+
+      - name: Put the file into a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=$(find build -name '*.apk' | head -1)
+          test -n "$apk"
+          ls -la "$apk"
+          cp "$apk" BiznesPoUkrainsky.apk
+          gh release create "android-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" BiznesPoUkrainsky.apk \
+            --draft --target "$GITHUB_SHA" --title "Android $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
+            --notes "Збірка для перевірки на телефоні"
