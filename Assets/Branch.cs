@@ -1,11 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Branch : MonoBehaviour
 {
-    // Один тап приносить стільки, скільки бізнеси 1 рівня заробляють за 5 секунд
-    private const double TAP_SECONDS = 5;
-
     public BranchData data;
 
     public double branchMoney = 0;
@@ -76,14 +74,15 @@ public class Branch : MonoBehaviour
         return collected;
     }
 
-    public double GetIncomePerTap()
+    public bool CanHurry => IsOpen && Businesses.Any(business => business.CanHurry);
+
+    // Тап дає наганяя всім бізнесам гілки. Повертає гроші, що від цього прийшли в каси
+    public double Hurry(double seconds)
     {
         if (!IsOpen) return 0;
-        double perSecond = 0;
-        foreach (var business in Businesses)
-            if (business.isUnlocked && !business.IsStopped && business.data.cycleTime > 0)
-                perSecond += business.data.baseIncome * business.incomeFactor / business.data.cycleTime;
-        return perSecond * TAP_SECONDS;
+        double earned = 0;
+        foreach (var business in Businesses) earned += business.Hurry(seconds);
+        return earned;
     }
 
     // ---- Дії з бізнесами ----

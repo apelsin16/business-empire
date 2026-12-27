@@ -231,7 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000180224
-    m_Localized: "Earn +{0}"
+    m_Localized: "Hurry them up +{0} s"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000184320
@@ -1999,7 +1999,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001994752
-    m_Localized: "Don't want to wait? Every tap here brings money right away."
+    m_Localized: "Don't want to wait? Hurry them up! Every tap moves all businesses of the branch one second ahead, so money reaches the till sooner."
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848

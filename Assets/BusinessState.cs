@@ -92,20 +92,8 @@ public class BusinessState
     {
         if (!isUnlocked || data.cycleTime <= 0) return 0;
 
-        if (IsCashFull || IsStopped)
-        {
-            _cycleTimer = 0; // бізнес стоїть
-        }
-        else
-        {
-            _cycleTimer += dt;
-            double cycles = Math.Floor(_cycleTimer / data.cycleTime);
-            if (cycles > 0)
-            {
-                _cycleTimer -= cycles * data.cycleTime;
-                AddToCash(IncomePerCycle * cycles);
-            }
-        }
+        if (CanHurry) Hurry(dt);
+        else _cycleTimer = 0; // бізнес стоїть
 
         if (hasManager) PassBoredom(dt);
         if (!hasManager || IsCashFrozen) return 0;
@@ -114,6 +102,23 @@ public class BusinessState
         if (_managerTimer < MANAGER_COLLECT_INTERVAL) return 0;
         _managerTimer = 0;
         return TakeCash();
+    }
+
+    // Чи йде зараз час до прибутку
+    public bool CanHurry => isUnlocked && !IsCashFull && !IsStopped && data.cycleTime > 0;
+
+    // Просуває лише час до прибутку. Повертає гроші, що від цього прийшли в касу
+    public double Hurry(double seconds)
+    {
+        if (!CanHurry) return 0;
+        _cycleTimer += seconds;
+        double cycles = Math.Floor(_cycleTimer / data.cycleTime);
+        if (cycles <= 0) return 0;
+
+        _cycleTimer -= cycles * data.cycleTime;
+        double before = cashRegister;
+        AddToCash(IncomePerCycle * cycles);
+        return cashRegister - before;
     }
 
     void PassBoredom(double dt)

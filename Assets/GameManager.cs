@@ -205,9 +205,6 @@ public class GameManager : MonoBehaviour
         return total;
     }
 
-    // Дохід за один тап у поточній гілці
-    public double GetIncomePerTap() => currentBranch != null ? currentBranch.GetIncomePerTap() : 0;
-
     // Публічний метод для зовнішніх класів (Branch тощо)
     public void NotifyMoneyChanged() => OnMoneyChanged?.Invoke();
 

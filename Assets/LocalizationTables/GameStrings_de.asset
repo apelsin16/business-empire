@@ -231,7 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000180224
-    m_Localized: "Verdiene +{0}"
+    m_Localized: "Dampf machen +{0} s"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000184320
@@ -1999,7 +1999,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001994752
-    m_Localized: "Keine Lust zu warten? Jeder Tipp hier bringt sofort Geld."
+    m_Localized: "Keine Lust zu warten? Mach Dampf! Jeder Tipp bringt alle Betriebe der Branche eine Sekunde voran, und das Geld kommt schneller in die Kasse."
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848
