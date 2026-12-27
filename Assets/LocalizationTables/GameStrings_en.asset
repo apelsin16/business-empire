@@ -587,7 +587,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000548864
-    m_Localized: "Your grandmother left you {0}. You decided not to spend it but to invest in a business of your own."
+    m_Localized: "Your grandmother left you {0}. You decided to put it into a business of your own: the first one opens right away, and the money goes into growing it."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000552960
@@ -2003,7 +2003,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848
-    m_Localized: "Invest in upgrades: the higher the level, the bigger the income. At level {0} you can open the next business."
+    m_Localized: "Grandma's inheritance is already on the branch account. Invest it in upgrades: the higher the level, the bigger the income. At level {0} you can open the next business."
     m_Metadata:
       m_Items: []
   - m_Id: 9000002002944

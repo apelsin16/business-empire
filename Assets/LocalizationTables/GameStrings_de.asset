@@ -587,7 +587,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000548864
-    m_Localized: "Deine Oma hat dir {0} hinterlassen. Du hast beschlossen, das Geld nicht auszugeben, sondern in einen eigenen Betrieb zu stecken."
+    m_Localized: "Deine Oma hat dir {0} hinterlassen. Du steckst das Geld in dein eigenes Gesch\u00e4ft: Den ersten Betrieb er\u00f6ffnest du sofort, und das Geld flie\u00dft in seinen Ausbau."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000552960
@@ -2003,7 +2003,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848
-    m_Localized: "Investiere in Verbesserungen: je h\u00f6her die Stufe, desto mehr Einnahmen. Ab Stufe {0} kannst du den n\u00e4chsten Betrieb er\u00f6ffnen."
+    m_Localized: "Omas Erbe liegt schon auf dem Konto der Branche. Investiere es in Verbesserungen: je h\u00f6her die Stufe, desto mehr Einnahmen. Ab Stufe {0} kannst du den n\u00e4chsten Betrieb er\u00f6ffnen."
     m_Metadata:
       m_Items: []
   - m_Id: 9000002002944
