@@ -59,9 +59,9 @@ public class ManagersScreenUI : MonoBehaviour
     {
         var row  = UIFactory.Row(content, ROW_HEIGHT);
         var view = new RowView { branch = branch, state = state, root = row.gameObject };
-        view.picture = BusinessCard.BuildThumbnail(row, 130);
+        view.picture = BusinessCard.BuildThumbnail(row, state.data, 130);
         view.face    = BuildFace(view.picture.transform.parent);
-        view.caption = UIFactory.Caption(row, Loc.T(state.data.businessName));
+        view.caption = UIFactory.Caption(row, state.FullName);
         view.hire    = UIFactory.Button(row, () => branch.HireManager(state), ACTION_WIDTH);
         view.bonus   = UIFactory.Button(row, () => GameManager.Instance.GiveBonus(branch, state), ACTION_WIDTH);
         view.hired   = UIFactory.Title(row, 34, ACTION_WIDTH);
@@ -106,7 +106,6 @@ public class ManagersScreenUI : MonoBehaviour
             row.root.SetActive(open);
             if (!open) continue;
 
-            row.picture.sprite = row.state.Picture;
             string mood = ManagerMoods.Key(row.state.mood);
             row.caption.text = row.state.hasManager
                 ? $"{Loc.T(row.state.data.businessName + "_manager")}: {Loc.T(mood)}"

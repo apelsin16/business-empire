@@ -22,6 +22,8 @@ public class BusinessState
 
     public readonly BusinessData data;
 
+    public string signName; // назва на вивісці, своя в кожного гравця
+
     public bool   isUnlocked;
     public int    level = 1;
     public double cashRegister;
@@ -44,7 +46,11 @@ public class BusinessState
     private double _managerTimer;
     private double _moodTimer;
 
-    public BusinessState(BusinessData data) => this.data = data;
+    public BusinessState(BusinessData data)
+    {
+        this.data = data;
+        signName  = BusinessNames.Pick(data.businessName);
+    }
 
     // Дохід, коли менеджер задоволений
     private double FullIncomePerCycle => data.baseIncome * level * incomeFactor;
@@ -68,13 +74,14 @@ public class BusinessState
         }
     }
 
-    // Кожні 5 рівнів — наступний малюнок (GDD 6)
-    public Sprite Picture => data.levelSprites == null || data.levelSprites.Length == 0
-        ? null : data.levelSprites[Math.Min(level / 5, data.levelSprites.Length - 1)];
-
     public double CashMax    => data.cashRegisterMax * Math.Pow(TILL_GROWTH, tillLevel);
     public double TillCost   => CashMax * TILL_COST_SHARE;
     public bool   IsCashFull => cashRegister >= CashMax;
+
+    // "Кав'ярня «Друга кава»"; назву, що вже має лапки, у другі не беремо
+    public string FullName => signName.Contains("«")
+        ? $"{Loc.T(data.businessName)}: {signName}"
+        : $"{Loc.T(data.businessName)} «{signName}»";
 
     // Скільки лишилося до наступних грошей у касі; 0, коли бізнес стоїть
     public double SecondsToIncome => IsCashFull || IsStopped || data.cycleTime <= 0

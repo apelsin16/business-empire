@@ -45,7 +45,7 @@ public class StartScreenUI : MonoBehaviour
     {
         var first = branch.Businesses[0];
         var row   = UIFactory.Row(content, ROW_HEIGHT);
-        BusinessCard.BuildThumbnail(row, 138).sprite = first.Picture;
+        BusinessCard.BuildThumbnail(row, first.data, 138);
         UIFactory.Caption(row, branch.GetLocalizedName()).text =
             Loc.T("start_first", Loc.T(first.data.businessName), first.data.cycleTime);
 

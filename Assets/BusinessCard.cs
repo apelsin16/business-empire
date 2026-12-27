@@ -9,10 +9,9 @@ public class BusinessCard : MonoBehaviour
     public const string COLLECT = "Collect";
     public const string UPGRADE = "Upgrade";
 
-    private const float OPEN_HEIGHT   = 634f;
+    private const float OPEN_HEIGHT   = ART_HEIGHT + 388f;
     private const float LOCKED_HEIGHT = 200f;
-    private const float ART_HEIGHT    = 246f;
-    private const float ART_RATIO     = 480f / 108f;
+    public  const float ART_HEIGHT    = 326f;
     public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
     private const float UNLOCK_WIDTH  = 290f;
@@ -27,7 +26,7 @@ public class BusinessCard : MonoBehaviour
 
     // Відкритий бізнес
     private GameObject _open;
-    private Image _art;
+    private BusinessArt _art;
     private TMP_Text _level;
     private TMP_Text _improvement;
     private RectTransform _cashFill;
@@ -80,12 +79,12 @@ public class BusinessCard : MonoBehaviour
         _art = BuildArt(root);
 
         var title = UIFactory.Title(root, 41);
-        UIFactory.Top(title.rectTransform, 268, 52, SIDE, 230);
+        UIFactory.Top(title.rectTransform, ART_HEIGHT + 22, 52, SIDE, 230);
         UIFactory.ShrinkToFit(title, 28);
         title.text = Loc.T(_state.data.businessName);
 
         _level = UIFactory.Text(root, 32);
-        UIFactory.Top(_level.rectTransform, 268, 52, SIDE, SIDE);
+        UIFactory.Top(_level.rectTransform, ART_HEIGHT + 22, 52, SIDE, SIDE);
         _level.alignment = TextAlignmentOptions.MidlineRight;
         _level.color     = Theme.Muted;
 
@@ -110,7 +109,7 @@ public class BusinessCard : MonoBehaviour
     void BuildImprovement(Transform root)
     {
         var row = UIFactory.Create("Improvement", root, typeof(Image), typeof(Button));
-        UIFactory.Top(row, 320, 52, SIDE, SIDE);
+        UIFactory.Top(row, ART_HEIGHT + 74, 52, SIDE, SIDE);
         row.GetComponent<Image>().color = Color.clear;
         row.GetComponent<Button>().onClick.AddListener(() => ImprovementsPopup.Show(_state));
 
@@ -139,39 +138,28 @@ public class BusinessCard : MonoBehaviour
     }
 
     // Малюнок заповнює верх картки; зайве по краях обрізає маска
-    public static Image BuildArt(Transform card)
+    public static BusinessArt BuildArt(Transform card)
     {
         var frame = UIFactory.Create("Art", card, typeof(Image), typeof(Mask));
         UIFactory.Top(frame, 0, ART_HEIGHT);
         UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS, true);
-        return FillWithArt(frame);
+        return BusinessArt.Create(frame);
     }
 
     // Квадратний малюнок для рядка списку: середина великого малюнка
-    public static Image BuildThumbnail(Transform row, float size)
+    public static Image BuildThumbnail(Transform row, BusinessData business, float size)
     {
         var frame = UIFactory.Create("Art", row, typeof(Image), typeof(Mask), typeof(LayoutElement));
         UIFactory.Round(frame.GetComponent<Image>(), Color.white, 24);
         var layout = frame.GetComponent<LayoutElement>();
         layout.minWidth = layout.preferredWidth = size;
-        return FillWithArt(frame);
-    }
-
-    static Image FillWithArt(RectTransform frame)
-    {
-        frame.GetComponent<Mask>().showMaskGraphic = false;
-        var art = UIFactory.Create("Image", frame, typeof(Image), typeof(AspectRatioFitter)).GetComponent<Image>();
-        art.raycastTarget = false;
-        var fitter = art.GetComponent<AspectRatioFitter>();
-        fitter.aspectRatio = ART_RATIO;
-        fitter.aspectMode  = AspectRatioFitter.AspectMode.EnvelopeParent;
-        return art;
+        return BusinessArt.Fill(frame, business);
     }
 
     void BuildCashBar(Transform root)
     {
         var bar = UIFactory.Create("Cash", root);
-        UIFactory.Top(bar, 384, 55, SIDE, SIDE);
+        UIFactory.Top(bar, ART_HEIGHT + 138, 55, SIDE, SIDE);
 
         _cashFill = UIFactory.Bar(bar, Theme.Money, 27);
         UIFactory.Stretch((RectTransform)_cashFill.parent);
@@ -193,7 +181,7 @@ public class BusinessCard : MonoBehaviour
     void BuildCycleBar(Transform root)
     {
         var row = UIFactory.Create("Cycle", root);
-        UIFactory.Top(row, 446, 36, SIDE, SIDE);
+        UIFactory.Top(row, ART_HEIGHT + 200, 36, SIDE, SIDE);
 
         _cycleFill = UIFactory.Bar(row, Theme.Accent, 8);
         var track = (RectTransform)_cycleFill.parent;
@@ -213,7 +201,7 @@ public class BusinessCard : MonoBehaviour
         const float gap = 16f;
         const float shift = (SIDE * 2 - gap) / BUTTONS; // вирівнює ширину: краї ширші за проміжки
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, 498, 106);
+        UIFactory.Top(rect, ART_HEIGHT + 252, 106);
         rect.anchorMin = new Vector2(index / BUTTONS, 1);
         rect.anchorMax = new Vector2((index + 1) / BUTTONS, 1);
         rect.offsetMin = new Vector2(SIDE - shift * index, rect.offsetMin.y);
@@ -229,12 +217,7 @@ public class BusinessCard : MonoBehaviour
         layout.spacing = 28;
         layout.childForceExpandWidth = false;
 
-        var icon = UIFactory.Create("Icon", root, typeof(Image), typeof(LayoutElement)).GetComponent<Image>();
-        icon.sprite         = _state.data.icon;
-        icon.enabled        = icon.sprite != null;
-        icon.preserveAspect = true;
-        var iconSize = icon.GetComponent<LayoutElement>();
-        iconSize.minWidth = iconSize.preferredWidth = 163;
+        BuildThumbnail(root, _state.data, LOCKED_HEIGHT - 64).color = new Color(1, 1, 1, 0.55f);
 
         var texts = UIFactory.Create("Texts", root, typeof(VerticalLayoutGroup), typeof(LayoutElement));
         texts.GetComponent<LayoutElement>().preferredWidth = 0;
@@ -279,7 +262,7 @@ public class BusinessCard : MonoBehaviour
             ? Loc.T("improvement_next", Improvements.Levels[next], Improvements.Name(_state, next))
             : Loc.T("improvements_done");
 
-        _art.sprite = _state.Picture;
+        _art.Show(_state);
 
         RefreshCash();
     }

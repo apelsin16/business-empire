@@ -32,6 +32,8 @@ public static class Theme
     public static readonly Color Money     = Hex("#FFC72C");
     public static readonly Color Accent    = Hex("#1B4FB4");
     public static readonly Color Positive  = Hex("#17663A");
+    public static readonly Color SignTop    = Hex("#FFDF7A"); // літери на вивісках
+    public static readonly Color SignBottom = Hex("#F2A51E");
 
     public static readonly ButtonStyle Earn     = new ButtonStyle("#FFC72C", "#D99A00", "#14284B");
     public static readonly ButtonStyle Spend    = new ButtonStyle("#1B4FB4", "#123A88", "#FFFFFF");

@@ -20,7 +20,3 @@ MonoBehaviour:
   cashRegisterMax: 3500000
   managerHireCost: 10000000
   collectionCostPercent: 0.05
-  icon: {fileID: 21300000, guid: 2a1c8b7046237bfac4cad201d2efb1bc, type: 3}
-  levelSprites:
-  - {fileID: 21300000, guid: 471b2712e0d8419f0e0573289f66988e, type: 3}
-  - {fileID: 21300000, guid: 681e928193e791127c8a58c83db571e1, type: 3}

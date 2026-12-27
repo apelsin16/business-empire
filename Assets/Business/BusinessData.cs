@@ -20,8 +20,4 @@ public class BusinessData : ScriptableObject
 
     [Header("Інкасація (автозбір)")]
     public double collectionCostPercent = 0.05; // 5% від суми
-
-    [Header("Візуал")]
-    public Sprite icon;
-    public Sprite[] levelSprites;
 }

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 // Замість карток бізнесів, поки гілку не відкрито: перший бізнес, ціна і кнопка
 public class LockedBranchCard : MonoBehaviour
 {
-    private const float HEIGHT = 590f;
+    private const float HEIGHT = BusinessCard.ART_HEIGHT + 344f;
     private const float SIDE   = 32f;
 
     private Branch _branch;
@@ -32,20 +32,20 @@ public class LockedBranchCard : MonoBehaviour
     void Build(Action onOpened)
     {
         var first = _branch.Businesses[0];
-        BusinessCard.BuildArt(transform).sprite = first.Picture;
+        BusinessCard.BuildArt(transform).Show(first);
 
         var title = UIFactory.Title(transform, 41);
-        UIFactory.Top(title.rectTransform, 268, 52, SIDE, SIDE);
+        UIFactory.Top(title.rectTransform, BusinessCard.ART_HEIGHT + 22, 52, SIDE, SIDE);
         UIFactory.ShrinkToFit(title, 28);
         title.text = Loc.T("branch_locked", _branch.GetLocalizedName());
 
         var text = UIFactory.Text(transform, 32);
-        UIFactory.Top(text.rectTransform, 324, 44, SIDE, SIDE);
+        UIFactory.Top(text.rectTransform, BusinessCard.ART_HEIGHT + 78, 44, SIDE, SIDE);
         UIFactory.ShrinkToFit(text, 24);
         text.text = Loc.T("branch_locked_text", Loc.T(first.data.businessName));
 
         _balance = UIFactory.Text(transform, 32);
-        UIFactory.Top(_balance.rectTransform, 370, 44, SIDE, SIDE);
+        UIFactory.Top(_balance.rectTransform, BusinessCard.ART_HEIGHT + 124, 44, SIDE, SIDE);
         UIFactory.ShrinkToFit(_balance, 22);
         _balance.color = Theme.Muted;
 
@@ -53,7 +53,7 @@ public class LockedBranchCard : MonoBehaviour
         {
             if (GameManager.Instance.OpenBranch(_branch)) onOpened();
         });
-        UIFactory.Top((RectTransform)_open.transform, 438, 118, SIDE, SIDE);
+        UIFactory.Top((RectTransform)_open.transform, BusinessCard.ART_HEIGHT + 192, 118, SIDE, SIDE);
         _open.SetFont(Theme.Bold, 38);
         UIFactory.SetLabel(_open, Loc.T("branch_open", Loc.Dollars(GameManager.Instance.NextBranchCost)));
     }

@@ -48,6 +48,7 @@ public static class SaveSystem
         public bool manager;
         public int till;
         public int mood;
+        public string sign;
     }
 
     public static void Save()
@@ -86,7 +87,8 @@ public static class SaveSystem
                     cash = b.cashRegister,
                     manager = b.hasManager,
                     till = b.tillLevel,
-                    mood = (int)b.mood
+                    mood = (int)b.mood,
+                    sign = b.signName
                 });
             save.branches.Add(branchSave);
         }
@@ -133,6 +135,8 @@ public static class SaveSystem
                 b.hasManager   = businessSave.manager;
                 b.tillLevel    = businessSave.till;
                 b.mood         = (ManagerMood)businessSave.mood;
+                // У старих збереженнях назви немає, тоді лишається щойно обрана
+                if (!string.IsNullOrEmpty(businessSave.sign)) b.signName = businessSave.sign;
             }
         }
 
