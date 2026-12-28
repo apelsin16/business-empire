@@ -455,7 +455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000421888
-    m_Localized: "Die Forbes-Rangliste kommt in einer sp\u00E4teren Version"
+    m_Localized: "Die Reichenliste kommt in einer sp\u00e4teren Version"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000425984
@@ -471,7 +471,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000438272
-    m_Localized: "Forbes"
+    m_Localized: "Reiche"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
@@ -2524,6 +2524,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002539520
     m_Localized: "Das Kamel parkt kostenlos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002543616
+    m_Localized: "Top #{0}"
     m_Metadata:
       m_Items: []
   references:

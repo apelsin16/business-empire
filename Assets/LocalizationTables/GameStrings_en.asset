@@ -455,7 +455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000421888
-    m_Localized: "The Forbes ranking is coming in a later version"
+    m_Localized: "The Rich list ranking is coming in a later version"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000425984
@@ -471,7 +471,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000438272
-    m_Localized: "Forbes"
+    m_Localized: "Rich list"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
@@ -2524,6 +2524,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002539520
     m_Localized: "The camel parks for free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002543616
+    m_Localized: "Top #{0}"
     m_Metadata:
       m_Items: []
   references:
