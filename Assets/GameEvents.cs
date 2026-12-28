@@ -13,7 +13,7 @@ public class EventsState
     {
         public string eventId;
         public string branch;    // branchNameKey
-        public string business;  // businessName
+        public string business;  // businessName; те саме, що branch, — уся гілка
         public long until;       // коли закінчиться наслідок; 0 = ніколи
         public double fine;
         public List<string> schemes = new List<string>(); // які схеми гілки викрила перевірка
@@ -69,6 +69,9 @@ public class GameEvents
 
     public EventsState State { get; private set; } = new EventsState();
 
+    // У скільки разів рідше приходять перевірки: з кумом у прокуратурі — удвічі
+    public double InspectionGap { get; set; } = 1;
+
     private readonly IReadOnlyList<Branch> _branches;
     private readonly Synergies _synergies;
     private readonly Random _random = new Random();
@@ -110,7 +113,8 @@ public class GameEvents
             var definition = EventDefinitions.FindEvent(timer.id);
             if (definition == null) continue;
 
-            timer.at = now + RandomDays(definition.minDays, definition.maxDays);
+            timer.at = now + (long)(RandomDays(definition.minDays, definition.maxDays) *
+                (definition.IsInspection ? InspectionGap : 1));
             if (Trigger(definition, now)) return true;
             timer.at = now + DAY; // немає підхожого бізнесу — спробувати завтра
         }
@@ -221,6 +225,34 @@ public class GameEvents
         CloseSchemes(occurrence);
     }
 
+    // Перевірка йде ні з чим, схеми працюють далі; аварію полагоджено
+    public void Settle(long now)
+    {
+        if (!State.hasPending) return;
+        State.hasPending = false;
+        AddToJournal(State.pending, now, IsAccident(State.pending) ? "outcome_repaired" : "outcome_cancelled");
+    }
+
+    // Змінює проміжок між перевірками, зокрема й для вже призначених
+    public void PostponeInspections(long now, double gap)
+    {
+        foreach (var timer in State.schedule)
+            if (timer.at > now && EventDefinitions.FindEvent(timer.id)?.IsInspection == true)
+                timer.at = now + (long)((timer.at - now) * gap / InspectionGap);
+        InspectionGap = gap;
+    }
+
+    // Замовлений сюжет на ТБ діє на всю гілку
+    public void StartStory(Branch branch, long now)
+    {
+        var occurrence = new EventsState.Occurrence
+        {
+            eventId = EventDefinitions.Story.id, branch = branch.data.branchNameKey, business = branch.data.branchNameKey
+        };
+        AddEffect(occurrence, now);
+        AddToJournal(occurrence, now, "outcome_happened");
+    }
+
     static bool IsAccident(EventsState.Occurrence occurrence) =>
         EventDefinitions.FindEvent(occurrence.eventId)?.accident == true;
 
@@ -240,7 +272,8 @@ public class GameEvents
         foreach (var id in scheme.inspections)
         {
             var timer = State.schedule.Find(t => t.id == id);
-            if (timer != null) timer.at = Math.Min(timer.at, now + RandomDays(CAUGHT_MIN_DAYS, CAUGHT_MAX_DAYS));
+            if (timer != null) timer.at = Math.Min(timer.at,
+                now + (long)(RandomDays(CAUGHT_MIN_DAYS, CAUGHT_MAX_DAYS) * InspectionGap));
         }
     }
 
@@ -325,7 +358,8 @@ public class GameEvents
                 business.frozenUntil  = 0;
                 foreach (var effect in State.effects)
                 {
-                    if (effect.business != business.data.businessName ||
+                    bool wholeBranch = effect.business == effect.branch;
+                    if (effect.business != business.data.businessName && !wholeBranch ||
                         effect.branch != branch.data.branchNameKey || IsExpired(effect, now)) continue;
                     var definition = EventDefinitions.FindEvent(effect.eventId);
                     switch (definition?.effect)

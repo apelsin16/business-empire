@@ -7,10 +7,14 @@ public class GameButton : Button
 {
     private const float EDGE   = 9f;
     private const float RADIUS = 30f;
+    private const float ICON_SIZE = 1.3f; // відносно літер
+    private const float ICON_GAP  = 14f;
 
     private ButtonStyle _style = Theme.Spend;
     private Image _face;
     private TMP_Text _label;
+    private Image _icon;
+    private bool _tintIcon;
 
     protected override void Awake()
     {
@@ -42,6 +46,29 @@ public class GameButton : Button
         _label.fontSize = size;
     }
 
+    // Напис з іконкою перед ним або після нього; біла іконка-силует бере колір напису
+    public void SetContent(string text, Sprite icon, bool before)
+    {
+        if (_icon == null)
+        {
+            _icon = UIFactory.Create("Icon", _face.transform, typeof(Image)).GetComponent<Image>();
+            _icon.raycastTarget  = false;
+            _icon.preserveAspect = true;
+        }
+        _label.text  = text;
+        _icon.sprite = icon;
+        _tintIcon    = icon == Theme.Icon("play");
+
+        float size = _label.fontSize * ICON_SIZE;
+        float side = before ? -1 : 1;
+        float room = size + ICON_GAP;
+        // Напис з'їжджає вбік, щоб посередині кнопки були вони обоє
+        _label.rectTransform.offsetMin = _label.rectTransform.offsetMax = new Vector2(-side * room / 2, 0);
+        _icon.rectTransform.sizeDelta        = new Vector2(size, size);
+        _icon.rectTransform.anchoredPosition = new Vector2(side * _label.GetPreferredValues(text).x / 2, 0);
+        Apply(currentSelectionState);
+    }
+
     protected override void DoStateTransition(SelectionState state, bool instant)
     {
         base.DoStateTransition(state, instant);
@@ -56,6 +83,7 @@ public class GameButton : Button
         image.color  = style.edge;
         _face.color  = style.face;
         _label.color = style.ink;
+        if (_icon != null) _icon.color = _tintIcon ? style.ink : Color.white;
 
         bool pressed = state == SelectionState.Pressed;
         _face.rectTransform.offsetMin = new Vector2(0, pressed ? EDGE / 3 : EDGE);

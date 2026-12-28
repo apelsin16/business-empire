@@ -7,6 +7,8 @@ public class HeaderUI : MonoBehaviour
 {
     public const float HEIGHT = 162f;
 
+    public const string SHOP = "ShopButton";
+
     private const float SIDE = 36f;
 
     private TMP_Text _branchText;
@@ -25,17 +27,31 @@ public class HeaderUI : MonoBehaviour
 
         var top = Row(12, 42);
         _branchText = Text(top, 32, 0, Theme.OnInk);
-        var icon = UIFactory.Create("Diamond", top, typeof(Image), typeof(LayoutElement));
-        icon.GetComponent<Image>().sprite = Theme.Icon("diamond");
-        icon.GetComponent<Image>().preserveAspect = true;
-        icon.GetComponent<LayoutElement>().preferredWidth = 32;
-        _diamondsText = Text(top, 32, UIFactory.AUTO, Color.white);
+        BuildShopButton(top);
         _forbesText   = Text(top, 32, UIFactory.AUTO, Color.white);
 
         var bottom = Row(58, 88);
         _moneyText = Text(bottom, 77, 0, Theme.Money);
         _moneyText.font = Theme.Bold;
         _totalText = Text(bottom, 32, UIFactory.AUTO, Theme.OnInk);
+    }
+
+    // Лічильник діамантів відкриває магазин
+    void BuildShopButton(Transform row)
+    {
+        var button = UIFactory.Create(SHOP, row, typeof(Image), typeof(HorizontalLayoutGroup), typeof(Button));
+        var image  = button.GetComponent<Image>();
+        UIFactory.Round(image, Theme.Tab, 21);
+        image.raycastPadding = new Vector4(-24, -40, -24, -20); // пальцем легше влучити
+        var layout = button.GetComponent<HorizontalLayoutGroup>();
+        layout.padding = new RectOffset(16, 16, 0, 0);
+        layout.spacing = 10;
+        layout.childForceExpandWidth = false;
+        button.GetComponent<Button>().onClick.AddListener(() => ShopScreenUI.Open(ShopScreenUI.HELPERS));
+
+        UIFactory.Picture(button, Theme.Icon("diamond"), 32, 32);
+        _diamondsText = Text(button, 32, UIFactory.AUTO, Color.white);
+        Text(button, 32, UIFactory.AUTO, Theme.Money).text = "+";
     }
 
     void Start()

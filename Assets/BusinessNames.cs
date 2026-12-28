@@ -205,4 +205,13 @@ public static class BusinessNames
 
     public static string Pick(string businessKey) =>
         Names.TryGetValue(businessKey, out var names) ? names[Dice.Next(names.Length)] : "";
+
+    public const int MAX_LENGTH = 18; // довша назва на вивісці стає надто дрібною
+
+    // Назва, яку ввів гравець: без кутових дужок, бо TextMesh Pro вважає їх розміткою
+    public static string Clean(string name)
+    {
+        name = (name ?? "").Replace("<", "").Replace(">", "").Trim();
+        return name.Length > MAX_LENGTH ? name.Substring(0, MAX_LENGTH).Trim() : name;
+    }
 }

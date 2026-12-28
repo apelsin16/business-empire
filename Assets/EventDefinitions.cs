@@ -85,6 +85,10 @@ public static class EventDefinitions
                               effect = EventEffect.UpgradeCost, value = 0.8, hours = 7 * 24 },
     };
 
+    // Сюжет, який замовляють у магазині: сам не трапляється, тож у списку його немає
+    public static readonly EventDefinition Story = new EventDefinition
+        { id = "story", positive = true, effect = EventEffect.Income, value = 3, hours = 2 };
+
     static EventDefinition Accident(string id, double minDays, double maxDays, double hours, string branch = null) =>
         new EventDefinition { id = id, minDays = minDays, maxDays = maxDays, effect = EventEffect.Stop, hours = hours,
                               baseFine = 800, accident = true, targetBranch = branch };
@@ -97,5 +101,6 @@ public static class EventDefinitions
         new ProtectionDefinition { id = "tent",         cost = 400 },
     };
 
-    public static EventDefinition FindEvent(string id) => System.Array.Find(Events, e => e.id == id);
+    public static EventDefinition FindEvent(string id) =>
+        id == Story.id ? Story : System.Array.Find(Events, e => e.id == id);
 }

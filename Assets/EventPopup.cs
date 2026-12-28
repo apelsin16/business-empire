@@ -5,11 +5,13 @@ using UnityEngine.UI;
 public class EventPopup : MonoBehaviour
 {
     private const float NOTICE_HEIGHT     = 560f;
-    private const float ACCIDENT_HEIGHT   = 760f;
-    private const float INSPECTION_HEIGHT = 1100f; // три кнопки й перелік схем
+    private const float ACCIDENT_HEIGHT   = 900f;
+    private const float INSPECTION_HEIGHT = 1240f; // чотири кнопки й перелік схем
+    private const float KUM_HEIGHT        = 140f;  // ще кнопка з кумом
 
     private Button _payButton;
     private Button _bribeButton;
+    private GameObject _kum;
 
     public static void Show()
     {
@@ -22,6 +24,8 @@ public class EventPopup : MonoBehaviour
 
         float height = pending.fine <= 0 ? NOTICE_HEIGHT
             : definition.accident ? ACCIDENT_HEIGHT : INSPECTION_HEIGHT;
+        bool offerKum = definition.IsInspection && !gm.Shop.State.kum;
+        if (offerKum) height += KUM_HEIGHT;
         var panel = UIFactory.Popup("EventPopup", height, out var root);
         if (panel == null) return;
         var popup = root.AddComponent<EventPopup>();
@@ -34,6 +38,14 @@ public class EventPopup : MonoBehaviour
         {
             popup._payButton = UIFactory.Button(panel, () => { if (gm.PayEventFine()) Destroy(root); });
             UIFactory.SetLabel(popup._payButton, Loc.T(definition.accident ? "event_repair" : "event_pay", Loc.Money(pending.fine)));
+
+            string key = definition.accident ? "event_fix" : "event_cancel";
+            DiamondButton.Create(panel, Shop.CANCEL_COST, Loc.T(key, Shop.CANCEL_COST), Loc.T(key + "_video"), () =>
+            {
+                if (!gm.SettleEventForDiamond()) return false;
+                Destroy(root);
+                return true;
+            });
         }
 
         if (gm.Events.CanOfferBribe)
@@ -48,6 +60,12 @@ public class EventPopup : MonoBehaviour
             ? Loc.T(RefuseKey(definition), GameEvents.PenaltyHours(pending, definition))
             : Loc.T("event_ok"));
         accept.SetStyle(pending.fine > 0 ? Theme.Quiet : Theme.Earn);
+
+        if (!offerKum) return;
+        var kum = UIFactory.Button(panel, () => ShopScreenUI.Open(ShopScreenUI.HELPERS));
+        kum.SetStyle(Theme.Quiet);
+        kum.SetContent(Loc.T("event_kum"), ShopScreenUI.Picture("kum"), true);
+        popup._kum = kum.gameObject;
     }
 
     static string Description(EventDefinition definition, EventsState.Occurrence pending)
@@ -77,6 +95,7 @@ public class EventPopup : MonoBehaviour
     {
         // Гроші можуть з'явитися, поки вікно відкрите
         var events = GameManager.Instance.Events;
+        if (_kum != null && GameManager.Instance.Shop.State.kum) _kum.SetActive(false);
         if (_payButton != null)   _payButton.interactable   = events.CanPayFine();
         if (_bribeButton != null) _bribeButton.interactable = events.CanPayBribe();
     }

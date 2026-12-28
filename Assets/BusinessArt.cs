@@ -36,8 +36,8 @@ public class BusinessArt : MonoBehaviour
         (Improvements.Levels[3], "{0}_up4"),
         (14, "small_carpet"),
         (4,  "small_pots"),
-        (8,  "small_guests_{1}"),
-        (12, "small_family_{1}"),
+        (GUESTS_LEVEL, "small_guests_{1}"),
+        (FAMILY_LEVEL, "small_family_{1}"),
         (25, "small_rich"),
     };
 
@@ -57,9 +57,15 @@ public class BusinessArt : MonoBehaviour
 
     private static Dictionary<string, Place> _places;
 
+    private const int GUESTS_LEVEL = 8;  // замість цих гусей набір приводить своїх
+    private const int FAMILY_LEVEL = 12;
+
     private readonly GameObject[] _layers = new GameObject[Layers.Length];
     private readonly List<(Transform layer, float start)> _popping = new List<(Transform, float)>();
     private Transform _picture;
+    private TMP_Text _sign;
+    private Image _set;
+    private string _shownSet;
     private int _shownLevel;
 
     public static BusinessArt Create(RectTransform frame) => frame.gameObject.AddComponent<BusinessArt>();
@@ -83,8 +89,10 @@ public class BusinessArt : MonoBehaviour
         if (first)
         {
             _picture = Fill((RectTransform)transform, state.data).transform;
-            BuildSign(state.signName);
+            BuildSign();
         }
+        SetSign(state.signName);
+        ShowSet(GameManager.Instance.Shop.SetFor(state.data.businessName));
         if (_shownLevel == state.level) return;
         _shownLevel = state.level;
 
@@ -95,7 +103,44 @@ public class BusinessArt : MonoBehaviour
             // Нова прикраса вистрибує, а ті, що вже були, просто стоять
             if (!first && _layers[i] != null) _popping.Add((_layers[i].transform, Time.unscaledTime));
         }
+        ShowCrowd();
     }
+
+    // Для магазину: бізнес без рівнів, із чужою назвою й набором, якого ще не куплено
+    public void ShowPreview(BusinessData business, string signName, string set)
+    {
+        if (_picture == null)
+        {
+            _picture = Fill((RectTransform)transform, business).transform;
+            BuildSign();
+        }
+        SetSign(signName);
+        ShowSet(set);
+    }
+
+    void ShowSet(string set)
+    {
+        if (set == _shownSet) return;
+        _shownSet = set;
+        if (_set == null)
+        {
+            _set = UIFactory.Create("Set", _picture, typeof(Image)).GetComponent<Image>(); // найближче до глядача
+            UIFactory.Stretch(_set.rectTransform);
+            _set.raycastTarget = false;
+        }
+        _set.gameObject.SetActive(set != null);
+        if (set != null) _set.sprite = Resources.Load<Sprite>(FOLDER + set);
+        ShowCrowd();
+    }
+
+    void ShowCrowd()
+    {
+        for (int i = 0; i < Layers.Length; i++)
+            if (_layers[i] != null && (Layers[i].level == GUESTS_LEVEL || Layers[i].level == FAMILY_LEVEL))
+                _layers[i].SetActive(_shownSet == null);
+    }
+
+    void SetSign(string signName) => _sign.text = signName.ToUpper();
 
     void Update()
     {
@@ -108,11 +153,11 @@ public class BusinessArt : MonoBehaviour
         }
     }
 
-    void BuildSign(string signName)
+    void BuildSign()
     {
         var text = UIFactory.Title(_picture, 29);
         SetArea(text.rectTransform, SignArea);
-        text.text             = signName.ToUpper();
+        text.richText         = false;
         text.alignment        = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.enableAutoSizing = true;
@@ -122,6 +167,7 @@ public class BusinessArt : MonoBehaviour
         text.enableVertexGradient = true;
         text.colorGradient    = new VertexGradient(Theme.SignTop, Theme.SignTop, Theme.SignBottom, Theme.SignBottom);
         text.raycastTarget    = false;
+        _sign = text;
     }
 
     GameObject BuildLayer(int index, string businessKey)
