@@ -1,0 +1,81 @@
+# Збирає файл гри (.aab) для Google Play, підписаний таємним ключем.
+# Запуск: вкладка Actions -> Google Play -> Run workflow. Файл з'являється в чернетці Releases,
+# її бачать лише власники репозиторію; звідти його завантажують у Play Console вручну.
+#
+# Секрети: UNITY_EMAIL, UNITY_PASSWORD (як для iPhone) і два від tools/google-play-key.ps1:
+#   ANDROID_UPLOAD_KEY       ключ у base64
+#   ANDROID_UPLOAD_PASSWORD  пароль до нього
+name: Google Play
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Той самий акаунт Unity, що й для iPhone, тож збірки йдуть по черзі
+concurrency: iphone
+
+jobs:
+  aab:
+    name: AAB
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KEY_ALIAS: upload
+    steps:
+      # Краще дізнатися про це одразу, ніж після пів години збірки
+      - name: Check the signing key
+        env:
+          KEY: ${{ secrets.ANDROID_UPLOAD_KEY }}
+          PASSWORD: ${{ secrets.ANDROID_UPLOAD_PASSWORD }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Немає секрету ANDROID_UPLOAD_KEY або ANDROID_UPLOAD_PASSWORD"; exit 1
+          fi
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env PASSWORD -alias "$KEY_ALIAS" > /dev/null \
+            || { echo "::error::Пароль не підходить до ключа"; exit 1; }
+          rm "$RUNNER_TEMP/upload.keystore"
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+
+      - uses: actions/checkout@v7
+
+      # Google Play не приймає файл із номером, який уже був
+      - name: Prepare the build number
+        id: prepare
+        run: echo "code=$((GITHUB_RUN_NUMBER * 10 + GITHUB_RUN_ATTEMPT))" >> "$GITHUB_OUTPUT"
+
+      # Дія бачить пароль Unity і ключ, тому закріплена на версії (v6.0.1).
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: v0.1.86
+          targetPlatform: Android
+          buildName: BiznesPoUkrainsky
+          versioning: None
+          allowDirtyBuild: true
+          androidExportType: androidAppBundle
+          androidVersionCode: ${{ steps.prepare.outputs.code }}
+          androidKeystoreName: upload.keystore
+          androidKeystoreBase64: ${{ secrets.ANDROID_UPLOAD_KEY }}
+          androidKeystorePass: ${{ secrets.ANDROID_UPLOAD_PASSWORD }}
+          androidKeyaliasName: ${{ env.KEY_ALIAS }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_UPLOAD_PASSWORD }}
+
+      - name: Put the file into a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.prepare.outputs.code }}
+        run: |
+          aab=$(find build -name '*.aab' | head -1)
+          test -n "$aab"
+          ls -la "$aab"
+          cp "$aab" "BiznesPoUkrainsky-$CODE.aab"
+          gh release create "google-play-$CODE" "BiznesPoUkrainsky-$CODE.aab" \
+            --draft --target "$GITHUB_SHA" --title "Google Play $CODE" \
+            --notes "Файл для Google Play Console"
