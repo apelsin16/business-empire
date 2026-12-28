@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class BranchUI : MonoBehaviour
 {
     private const float TABS_HEIGHT = 105f;
-    private const float TAP_HEIGHT  = 178f;
     private const float SIDE        = 27f;
 
     private const float TAB_MIN_WIDTH = 210f;
@@ -34,13 +33,9 @@ public class BranchUI : MonoBehaviour
 
         var listArea = UIFactory.Create("List", transform);
         UIFactory.Stretch(listArea);
-        listArea.offsetMin = new Vector2(0, TAP_HEIGHT);
         listArea.offsetMax = new Vector2(0, -TABS_HEIGHT);
         _list = UIFactory.ScrollList(listArea);
         _synergies = SynergiesUI.Create(_list);
-
-        var tapPanel = UIFactory.Create("TapPanel", transform, typeof(Image), typeof(TapController));
-        UIFactory.Bottom(tapPanel, 0, TAP_HEIGHT);
 
         int current = System.Array.IndexOf(_branches, GameManager.Instance.currentBranch);
         ShowBranch(current);

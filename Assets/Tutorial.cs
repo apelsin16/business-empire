@@ -29,7 +29,7 @@ public class Tutorial : MonoBehaviour
     {
         new Step(MainUI.BUSINESS_SCREEN, "BusinessCard",          "tutorial_business"),
         new Step(MainUI.BUSINESS_SCREEN, BusinessCard.COLLECT,    "tutorial_collect"),
-        new Step(MainUI.BUSINESS_SCREEN, "TapPanel",              "tutorial_tap"),
+        new Step(MainUI.BUSINESS_SCREEN, BusinessCard.HURRY,      "tutorial_tap"),
         new Step(MainUI.BUSINESS_SCREEN, BusinessCard.UPGRADE,    "tutorial_upgrade"),
         new Step(MainUI.MANAGERS_SCREEN, "Row",                   "tutorial_managers"),
         new Step(MainUI.FINANCES_SCREEN, OwnAccountUI.NAME,       "tutorial_account"),

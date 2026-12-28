@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class Branch : MonoBehaviour
@@ -72,17 +71,6 @@ public class Branch : MonoBehaviour
             collected += business.ApplyOffline(seconds);
         if (collected > 0) AddMoney(collected);
         return collected;
-    }
-
-    public bool CanHurry => IsOpen && Businesses.Any(business => business.CanHurry);
-
-    // Тап дає наганяя всім бізнесам гілки. Повертає гроші, що від цього прийшли в каси
-    public double Hurry(double seconds)
-    {
-        if (!IsOpen) return 0;
-        double earned = 0;
-        foreach (var business in Businesses) earned += business.Hurry(seconds);
-        return earned;
     }
 
     // ---- Дії з бізнесами ----

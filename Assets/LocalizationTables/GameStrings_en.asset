@@ -1999,7 +1999,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001994752
-    m_Localized: "Don't want to wait? Hurry them up! Every tap moves all businesses of the branch one second ahead, so money reaches the till sooner."
+    m_Localized: "Don't want to wait? Hurry them up! Every tap moves this business one second ahead, so money reaches the till sooner."
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848

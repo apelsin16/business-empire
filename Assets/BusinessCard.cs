@@ -8,8 +8,11 @@ public class BusinessCard : MonoBehaviour
     // Імена кнопок, за якими їх шукає навчання
     public const string COLLECT = "Collect";
     public const string UPGRADE = "Upgrade";
+    public const string HURRY   = "Hurry";
 
-    private const float TEXT_HEIGHT   = 388f; // усе під малюнком
+    private const double HURRY_SECONDS = 1; // на скільки ближчим до прибутку робить бізнес один тап
+
+    private const float TEXT_HEIGHT   = 508f; // усе під малюнком
     private const float LOCKED_HEIGHT = 200f;
     public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
@@ -22,6 +25,7 @@ public class BusinessCard : MonoBehaviour
     private double _shownCash = -1;
     private long _shownMinute;
     private int _shownSeconds = -1;
+    private int _taps;
 
     // Відкритий бізнес
     private GameObject _open;
@@ -33,6 +37,7 @@ public class BusinessCard : MonoBehaviour
     private RectTransform _cycleFill;
     private TMP_Text _seconds;
     private TMP_Text _note;
+    private GameButton _hurry;
     private GameButton _collect;
     private GameButton _upgrade;
     private GameButton _expand;
@@ -59,7 +64,11 @@ public class BusinessCard : MonoBehaviour
 
     void Update()
     {
-        if (_state.isUnlocked) RefreshCycle();
+        if (_state.isUnlocked)
+        {
+            RefreshCycle();
+            _hurry.interactable = _state.CanHurry; // каса повна або бізнес зупинено: підганяти нікого
+        }
 
         // Каса росте без подій про гроші, тому стежимо за нею тут
         if (_state.cashRegister != _shownCash) RefreshCash();
@@ -90,6 +99,13 @@ public class BusinessCard : MonoBehaviour
         BuildImprovement(root);
         BuildCashBar(root);
         BuildCycleBar(root);
+
+        _hurry = UIFactory.Button(root, Hurry);
+        _hurry.name = HURRY;
+        _hurry.SetStyle(Theme.Earn);
+        _hurry.SetFont(Theme.Bold, 38);
+        UIFactory.Top((RectTransform)_hurry.transform, BusinessArt.Height + 250, 106, SIDE, SIDE);
+        UIFactory.SetLabel(_hurry, Loc.T("hurry", HURRY_SECONDS));
 
         _collect = UIFactory.Button(root, () => _branch.Collect(_state));
         _collect.name = COLLECT;
@@ -126,6 +142,16 @@ public class BusinessCard : MonoBehaviour
         image.color          = Theme.Muted;
         image.preserveAspect = true;
         image.raycastTarget  = false;
+    }
+
+    void Hurry()
+    {
+        double earned  = _state.Hurry(HURRY_SECONDS);
+        string message = earned > 0 ? Loc.Money(earned) : Loc.T("seconds_left", HURRY_SECONDS);
+
+        // Кожен наступний напис трохи збоку, щоб швидкі тапи не зливалися
+        float x = (_taps++ * 97) % 300 - 150;
+        FlyingText.Show(_hurry.transform, "+" + message, new Vector2(x, 80));
     }
 
     void Upgrade()
@@ -194,13 +220,13 @@ public class BusinessCard : MonoBehaviour
         _seconds.color     = Theme.Muted;
     }
 
-    // Три однакові кнопки в ряд під касою
+    // Три однакові кнопки в ряд унизу картки
     static void PlaceButton(GameButton button, int index)
     {
         const float gap = 16f;
         const float shift = (SIDE * 2 - gap) / BUTTONS; // вирівнює ширину: краї ширші за проміжки
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, BusinessArt.Height + 252, 106);
+        UIFactory.Top(rect, BusinessArt.Height + 372, 106);
         rect.anchorMin = new Vector2(index / BUTTONS, 1);
         rect.anchorMax = new Vector2((index + 1) / BUTTONS, 1);
         rect.offsetMin = new Vector2(SIDE - shift * index, rect.offsetMin.y);
