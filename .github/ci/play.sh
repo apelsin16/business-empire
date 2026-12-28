@@ -17,7 +17,7 @@ kill \$pid 2>/dev/null; pkill openbox
 R
   xvfb-run -a -s "-screen 0 900x1400x24 +extension GLX" bash run.sh
   echo "== $name $1"
-  grep -E "CISTATE|Exception|rror|Unable" "$log" | grep -v ALSA | sort | uniq -c | head -30
+  grep -E "CISTATE|Exception|rror|Unable" "$log" | grep -v ALSA | sort | uniq -c | head -80
   echo "-- log"; grep -v ALSA "$log" | grep -v memorysetup | tail -25
 }
 if [ "$name" = fonts ]; then play fonts "-fonts 1"

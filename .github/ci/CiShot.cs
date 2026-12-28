@@ -70,6 +70,13 @@ public class CiShot : MonoBehaviour
                 { var ev = UnityEngine.EventSystems.EventSystem.current; var pd = new UnityEngine.EventSystems.PointerEventData(ev) { position = RectTransformUtility.WorldToScreenPoint(null, ((RectTransform)tap.transform).TransformPoint(((RectTransform)tap.transform).rect.center)) };
                   var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>(); ev.RaycastAll(pd, hits);
                   Debug.Log("CISTATE touch hits " + (hits.Count > 0 ? UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerClickHandler>(hits[0].gameObject)?.name : "nothing")); }
+                k.cashRegister = 0; double tl = k.SecondsToIncome;
+                { var ev = UnityEngine.EventSystems.EventSystem.current; var r = (RectTransform)tap.transform;
+                  foreach (var pt in new[] { new Vector2(0.5f, 0.5f), new Vector2(0.1f, 0.3f), new Vector2(0.9f, 0.8f) }) {
+                  var pd = new UnityEngine.EventSystems.PointerEventData(ev) { position = RectTransformUtility.WorldToScreenPoint(null, r.TransformPoint(new Vector2(Mathf.Lerp(r.rect.xMin, r.rect.xMax, pt.x), Mathf.Lerp(r.rect.yMin, r.rect.yMax, pt.y)))) };
+                  var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>(); ev.RaycastAll(pd, hits);
+                  if (hits.Count > 0) UnityEngine.EventSystems.ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pd, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+                  Debug.Log($"CISTATE a_click {pt} hits {(hits.Count > 0 ? hits[0].gameObject.name : "nothing")} left {tl} -> {k.SecondsToIncome} till {k.cashRegister}"); } }
                 double left = k.SecondsToIncome; tap.onClick.Invoke();
                 Debug.Log($"CISTATE hurry {left} -> {k.SecondsToIncome} till {k.cashRegister}");
                 for (int n = 0; n < 3; n++) { tap.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.18f); }
