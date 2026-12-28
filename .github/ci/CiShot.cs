@@ -66,13 +66,15 @@ public class CiShot : MonoBehaviour
                 was = food.branchMoney; yield return new WaitForSecondsRealtime(15);
                 Debug.Log($"CISTATE after 15s took {food.branchMoney - was} till {k.cashRegister}");
                 k.level = 1; k.hasManager = false; k.cashRegister = 0;
-                var tap = GameObject.Find("Hurry").GetComponent<GameButton>();
+                var tap = GameObject.Find("Hurry").GetComponent<Button>();
+                { var ev = UnityEngine.EventSystems.EventSystem.current; var pd = new UnityEngine.EventSystems.PointerEventData(ev) { position = RectTransformUtility.WorldToScreenPoint(null, ((RectTransform)tap.transform).TransformPoint(((RectTransform)tap.transform).rect.center)) };
+                  var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>(); ev.RaycastAll(pd, hits);
+                  Debug.Log("CISTATE touch hits " + (hits.Count > 0 ? UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerClickHandler>(hits[0].gameObject)?.name : "nothing")); }
                 double left = k.SecondsToIncome; tap.onClick.Invoke();
                 Debug.Log($"CISTATE hurry {left} -> {k.SecondsToIncome} till {k.cashRegister}");
-                for (int n = 0; n < 3; n++) { tap.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.12f); }
+                for (int n = 0; n < 3; n++) { tap.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.18f); }
                 yield return new WaitForEndOfFrame(); ScreenCapture.CaptureScreenshot(Arg("-shots") + "/h_tap.png"); yield return new WaitForSecondsRealtime(0.5f);
-                k.cashRegister = k.CashMax; yield return Shot("h_full");
-                Debug.Log($"CISTATE full active {tap.interactable}");
+                k.cashRegister = k.CashMax; yield return null; tap.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.2f); yield return new WaitForEndOfFrame(); ScreenCapture.CaptureScreenshot(Arg("-shots") + "/h_full.png"); yield return new WaitForSecondsRealtime(0.5f);
                 k.cashRegister = 0;
             }
             for (int i = 0; i < 15; i++) food.Upgrade(food.Businesses[0]);
