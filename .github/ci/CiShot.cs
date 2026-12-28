@@ -65,7 +65,15 @@ public class CiShot : MonoBehaviour
                 yield return Shot("m_card");
                 was = food.branchMoney; yield return new WaitForSecondsRealtime(15);
                 Debug.Log($"CISTATE after 15s took {food.branchMoney - was} till {k.cashRegister}");
-                k.level = 1; k.hasManager = false;
+                k.level = 1; k.hasManager = false; k.cashRegister = 0;
+                var tap = GameObject.Find("Hurry").GetComponent<GameButton>();
+                double left = k.SecondsToIncome; tap.onClick.Invoke();
+                Debug.Log($"CISTATE hurry {left} -> {k.SecondsToIncome} till {k.cashRegister}");
+                for (int n = 0; n < 3; n++) { tap.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.12f); }
+                yield return new WaitForEndOfFrame(); ScreenCapture.CaptureScreenshot(Arg("-shots") + "/h_tap.png"); yield return new WaitForSecondsRealtime(0.5f);
+                k.cashRegister = k.CashMax; yield return Shot("h_full");
+                Debug.Log($"CISTATE full active {tap.interactable}");
+                k.cashRegister = 0;
             }
             for (int i = 0; i < 15; i++) food.Upgrade(food.Businesses[0]);
             food.Unlock(food.Businesses[1]);
@@ -76,7 +84,7 @@ public class CiShot : MonoBehaviour
             FindObjectOfType<MainUI>().Rebuild();
             for (int i = 1; i <= 8; i++)
             {
-                if (i == 1 || i == 4) yield return Shot("t" + i);
+                if (i == 2 || i == 3 || i == 4) yield return Shot("t" + i);
                 var b = FindObjectOfType<Tutorial>().GetComponentsInChildren<GameButton>();
                 b[b.Length - 1].onClick.Invoke();
             }
@@ -129,7 +137,7 @@ public class CiShot : MonoBehaviour
             FindObjectOfType<MainUI>().RepeatTutorial();
             for (int i = 1; i <= 8; i++)
             {
-                if (i == 5 || i == 6 || i == 8) yield return Shot("9_german_t" + i);
+                if (i == 3 || i == 5) yield return Shot("9_german_t" + i);
                 var b = FindObjectOfType<Tutorial>().GetComponentsInChildren<GameButton>();
                 b[b.Length - 1].onClick.Invoke();
             }
