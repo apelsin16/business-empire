@@ -26,6 +26,7 @@ public static class SaveSystem
         public int forbesRank;
         public bool freeBonus;
         public EventsState events;
+        public ShopState shop;
         public List<BranchSave> branches = new List<BranchSave>();
     }
 
@@ -66,7 +67,8 @@ public static class SaveSystem
             diamonds      = gm.diamonds,
             forbesRank    = gm.forbesRank,
             freeBonus     = gm.HasFreeBonus,
-            events        = gm.Events.State
+            events        = gm.Events.State,
+            shop          = gm.Shop.State
         };
 
         foreach (var branch in gm.branches)
@@ -115,6 +117,7 @@ public static class SaveSystem
         gm.diamonds      = save.diamonds;
         gm.forbesRank    = save.forbesRank;
         gm.HasFreeBonus  = save.freeBonus;
+        gm.Shop.Init(save.shop);
 
         foreach (var branch in gm.branches)
         {

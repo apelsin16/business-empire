@@ -10,10 +10,6 @@ name: Android
 
 on:
   workflow_dispatch:
-  # Тимчасово, поки файлу немає в master: до того запустити збірку вручну не можна (збірка 2)
-  push:
-    branches: [claude/project-thread-9gk2yv]
-    paths: [.github/workflows/android.yml]
 
 permissions:
   contents: write
