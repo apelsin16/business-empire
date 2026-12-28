@@ -2342,6 +2342,10 @@ MonoBehaviour:
     m_Localized: "Speichern"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000002355200
+    m_Localized: "Datenschutzerkl\u00e4rung"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

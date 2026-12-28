@@ -15,6 +15,7 @@ public class GameButton : Button
     private TMP_Text _label;
     private Image _icon;
     private bool _tintIcon;
+    private bool _iconBefore;
 
     protected override void Awake()
     {
@@ -44,6 +45,7 @@ public class GameButton : Button
     {
         _label.font     = font;
         _label.fontSize = size;
+        if (_icon != null) PlaceIcon(); // ширина напису змінилася
     }
 
     // Напис з іконкою перед ним або після нього; біла іконка-силует бере колір напису
@@ -58,15 +60,20 @@ public class GameButton : Button
         _label.text  = text;
         _icon.sprite = icon;
         _tintIcon    = icon == Theme.Icon("play");
+        _iconBefore  = before;
+        PlaceIcon();
+        Apply(currentSelectionState);
+    }
 
+    void PlaceIcon()
+    {
         float size = _label.fontSize * ICON_SIZE;
-        float side = before ? -1 : 1;
+        float side = _iconBefore ? -1 : 1;
         float room = size + ICON_GAP;
         // Напис з'їжджає вбік, щоб посередині кнопки були вони обоє
         _label.rectTransform.offsetMin = _label.rectTransform.offsetMax = new Vector2(-side * room / 2, 0);
         _icon.rectTransform.sizeDelta        = new Vector2(size, size);
-        _icon.rectTransform.anchoredPosition = new Vector2(side * _label.GetPreferredValues(text).x / 2, 0);
-        Apply(currentSelectionState);
+        _icon.rectTransform.anchoredPosition = new Vector2(side * _label.GetPreferredValues(_label.text).x / 2, 0);
     }
 
     protected override void DoStateTransition(SelectionState state, bool instant)

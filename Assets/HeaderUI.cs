@@ -27,6 +27,7 @@ public class HeaderUI : MonoBehaviour
 
         var top = Row(12, 42);
         _branchText = Text(top, 32, 0, Theme.OnInk);
+        UIFactory.ShrinkToFit(_branchText, 22);
         BuildShopButton(top);
         _forbesText   = Text(top, 32, UIFactory.AUTO, Color.white);
 

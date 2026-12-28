@@ -2339,6 +2339,10 @@ MonoBehaviour:
     m_Key: shop_sign_save
     m_Metadata:
       m_Items: []
+  - m_Id: 9000002355200
+    m_Key: privacy_policy
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

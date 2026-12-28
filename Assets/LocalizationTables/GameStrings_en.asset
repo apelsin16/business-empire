@@ -2342,6 +2342,10 @@ MonoBehaviour:
     m_Localized: "Save"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000002355200
+    m_Localized: "Privacy policy"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

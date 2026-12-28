@@ -10,6 +10,7 @@ public class ProfileScreenUI : MonoBehaviour
     private const float REFRESH_SECONDS = 10f; // час, що лишився, показуємо з точністю до хвилини
     private const float ACTION_WIDTH    = 260f;
     private const float DATE_WIDTH      = 190f;
+    private const string PRIVACY_URL    = "https://apelsin16.github.io/business-empire/privacy.html";
 
     private class ProtectionRow
     {
@@ -41,6 +42,11 @@ public class ProfileScreenUI : MonoBehaviour
 
         _effects = UIFactory.Card(content);
         _journal = UIFactory.Card(content);
+
+        // Google Play вимагає посилання на політику в самій грі
+        var privacy = UIFactory.Button(content, () => Application.OpenURL(PRIVACY_URL));
+        privacy.SetStyle(Theme.Quiet);
+        UIFactory.SetLabel(privacy, Loc.T("privacy_policy"));
     }
 
     static ProtectionRow BuildProtection(Transform content, ProtectionDefinition definition)

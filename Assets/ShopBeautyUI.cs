@@ -41,6 +41,8 @@ public class ShopBeautyUI
 
     public void Build()
     {
+        if (_shown == null && OurShop.Owns(Shop.OwnSigns)) _shown = Shop.Sets[0]; // вивіску вже куплено
+
         BuildPreview();
 
         UIFactory.Title(_list, 41).text = Loc.T("shop_sets");
