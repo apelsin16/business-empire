@@ -150,7 +150,7 @@ public static class UIFactory
     // Довгий текст зменшується, щоб лишитися в один рядок
     public static void ShrinkToFit(TMP_Text text, float minSize)
     {
-        text.enableWordWrapping = false;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
         text.fontSizeMax = text.fontSize;
         text.fontSizeMin = minSize;
         text.enableAutoSizing = true;
@@ -179,7 +179,7 @@ public static class UIFactory
 
     public static Transform MainCanvas()
     {
-        var canvas = Object.FindObjectOfType<Canvas>();
+        var canvas = Object.FindFirstObjectByType<Canvas>();
         return canvas != null ? canvas.rootCanvas.transform : null;
     }
 
@@ -203,6 +203,68 @@ public static class UIFactory
         layout.spacing = 30;
         layout.childForceExpandHeight = false;
         return panel;
+    }
+
+    // Те саме вікно, але висота за вмістом
+    public static RectTransform PopupFitted(string name, out GameObject root)
+    {
+        var panel = Popup(name, 0, out root);
+        if (panel != null)
+            panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        return panel;
+    }
+
+    public static TMP_Text PopupTitle(Transform panel, string text)
+    {
+        var title = Title(panel, 48);
+        title.alignment = TextAlignmentOptions.Center;
+        title.text      = text;
+        return title;
+    }
+
+    // Малюнок цілим у рядку або колонці; width = 0: займає вільне місце
+    public static Image Picture(Transform parent, Sprite sprite, float width, float height)
+    {
+        var rect = Create("Picture", parent, typeof(Image), typeof(LayoutElement));
+        SetSize(rect, width, height);
+        var image = rect.GetComponent<Image>();
+        image.sprite         = sprite;
+        image.preserveAspect = true;
+        image.raycastTarget  = false;
+        return image;
+    }
+
+    // Поле для короткого тексту
+    public static TMP_InputField Input(Transform parent, string placeholder, int maxLength)
+    {
+        var rect = Create("Input", parent, typeof(Image), typeof(TMP_InputField), typeof(LayoutElement));
+        SetSize(rect, 0, 110);
+        Round(rect.GetComponent<Image>(), Theme.Track, 30);
+        var input = rect.GetComponent<TMP_InputField>();
+        input.enabled = false; // курсор створюється під час увімкнення, коли текст уже призначено
+
+        var area = Create("Area", rect, typeof(RectMask2D));
+        Stretch(area);
+        area.offsetMin = new Vector2(ROW_PADDING, 0);
+        area.offsetMax = new Vector2(-ROW_PADDING, 0);
+        var hint = Text(area, 38);
+        hint.color = Theme.Muted;
+        hint.text  = placeholder;
+        var text = Text(area, 38);
+        text.richText = false;
+        Stretch(hint.rectTransform);
+        Stretch(text.rectTransform);
+
+        input.textViewport   = area;
+        input.textComponent  = text;
+        input.placeholder    = hint;
+        input.characterLimit = maxLength;
+        input.lineType       = TMP_InputField.LineType.SingleLine;
+        input.customCaretColor = true;
+        input.caretColor     = Theme.Ink;
+        input.caretWidth     = 4;
+        input.enabled = true;
+        return input;
     }
 
     // Текст займає у вікні все місце, що лишилося від кнопок

@@ -63,7 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000008192
-    m_Localized: "Manager"
+    m_Localized: "Manager\ncollects"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000012288
@@ -96,10 +96,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000000040960
     m_Localized: "Branch receives"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9000000045056
-    m_Localized: "While you were away ({0} h {1} min), managers earned {2}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000049152
@@ -228,10 +224,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000000176128
     m_Localized: "Agro empire"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9000000180224
-    m_Localized: "Earn +{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000184320
@@ -503,7 +495,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000462848
-    m_Localized: "A manager moves the cash to the branch account every minute, even while the game is closed"
+    m_Localized: "A manager moves the cash to the branch account for you, even while the game is closed"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000466944
@@ -587,7 +579,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000548864
-    m_Localized: "Your grandmother left you {0}. You decided not to spend it but to invest in a business of your own."
+    m_Localized: "Your grandmother left you {0}. You decided to put it into a business of your own: the first one opens right away, and the money goes into growing it."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000552960
@@ -747,7 +739,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000712704
-    m_Localized: "String lights: open until late evening"
+    m_Localized: "Star street lamp: open until late evening"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000716800
@@ -1948,6 +1940,410 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000001941504
     m_Localized: "{0}: the speakers went silent and the audience wants its money back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001945600
+    m_Localized: "Your own account"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001949696
+    m_Localized: "Dollars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001953792
+    m_Localized: "Hryvnias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001957888
+    m_Localized: "Income tax, {0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001961984
+    m_Localized: "Military levy, {0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001966080
+    m_Localized: "You receive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001970176
+    m_Localized: "Withdraw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001974272
+    m_Localized: "Exchange for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001978368
+    m_Localized: "Rate: {0} per $1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001982464
+    m_Localized: "You have {0}. Buy dollars on the Finances screen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001986560
+    m_Localized: "Welcome to business! I'll show you around. This is your first business: {0}. The blue bar shows when the next money comes in."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001990656
+    m_Localized: "The till has a limit: when it is full, the business stops. This button moves the money to the branch account."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001994752
+    m_Localized: "Don't want to wait? Tap the picture of the business to hurry it up! Every tap moves it one second ahead, so money reaches the till sooner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001998848
+    m_Localized: "Grandma's inheritance is already on the branch account. Invest it in upgrades: the higher the level, the bigger the income. At level {0} you can open the next business."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002002944
+    m_Localized: "A manager empties the till for you, even while the game is closed, so it never overflows. But don't stay away too long: managers get sad and work worse without you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002007040
+    m_Localized: "Money on a branch account belongs to the business. To take it for yourself, pay taxes ({0:0}%), then exchange hryvnias for dollars."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002011136
+    m_Localized: "Here are the accounts of all branches. Once you have several, you can transfer money between them below, but that is taxed too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002015232
+    m_Localized: "New branches are opened with dollars from your own account. The next one costs {0}, and each costs more than the last. Good luck!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002019328
+    m_Localized: "Next"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002023424
+    m_Localized: "Skip"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002027520
+    m_Localized: "Let's go!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002031616
+    m_Localized: "Show the tutorial again"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002035712
+    m_Localized: "{0} UAH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002039808
+    m_Localized: "Cancel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002043904
+    m_Localized: "While you were away"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002048000
+    m_Localized: "In {0} h {1} min your managers earned"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002052096
+    m_Localized: "Take {0} for {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002056192
+    m_Localized: "Video and {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002060288
+    m_Localized: "Take {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002064384
+    m_Localized: "Cancel the fine for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002068480
+    m_Localized: "Watch a video, no fine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002072576
+    m_Localized: "Fix it right away for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002076672
+    m_Localized: "Watch a video, all fixed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002080768
+    m_Localized: "Half the inspections with a pal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002084864
+    m_Localized: "TV story"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002088960
+    m_Localized: "fine cancelled"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002093056
+    m_Localized: "Shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002097152
+    m_Localized: "Helpers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002101248
+    m_Localized: "Diamonds"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002105344
+    m_Localized: "Looks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002109440
+    m_Localized: "Trial version: no money is charged"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002113536
+    m_Localized: "This is a trial purchase, no money will be charged."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002117632
+    m_Localized: "Nothing to restore in the trial version"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002121728
+    m_Localized: "An ad will play here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002125824
+    m_Localized: "{0} s left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002129920
+    m_Localized: "Buy for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002134016
+    m_Localized: "Buy forever for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002138112
+    m_Localized: "Buy \u201c{0}\u201d for {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002142208
+    m_Localized: "All four sets for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002146304
+    m_Localized: "Buy your own signs for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002150400
+    m_Localized: "Yours forever"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002154496
+    m_Localized: "Owned"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002158592
+    m_Localized: "Pal at the prosecutor\u2019s office"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002162688
+    m_Localized: "\u201cDon\u2019t worry, I\u2019ll make a call\u201d"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002166784
+    m_Localized: "Inspections come half as often"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002170880
+    m_Localized: "Works in every branch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002174976
+    m_Localized: "Golden manager"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002179072
+    m_Localized: "\u201cWhat vacation?\u201d"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002183168
+    m_Localized: "All managers are always in a great mood"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002187264
+    m_Localized: "They work 8 hours without you, not 4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002191360
+    m_Localized: "Coming later"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002195456
+    m_Localized: "Global businesses"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002199552
+    m_Localized: "Airline, space, oil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002203648
+    m_Localized: "Season pass"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002207744
+    m_Localized: "Tasks and rewards for a season"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002211840
+    m_Localized: "Restore purchases"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002215936
+    m_Localized: "Free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002220032
+    m_Localized: "{0} of {1} videos left today"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002224128
+    m_Localized: "Watch a video: +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002228224
+    m_Localized: "a handful"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002232320
+    m_Localized: "{0}% off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002236416
+    m_Localized: "Diamonds: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002240512
+    m_Localized: "What to spend them on"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002244608
+    m_Localized: "Double the income"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002248704
+    m_Localized: "earned while you were away"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002252800
+    m_Localized: "Cancel a fine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002256896
+    m_Localized: "after any inspection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002260992
+    m_Localized: "Quick repair"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002265088
+    m_Localized: "the accident is fixed at once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002269184
+    m_Localized: "TV story"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002273280
+    m_Localized: "{0} branch: income \u00d73 for 2 hours, once a day"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002277376
+    m_Localized: "The {0} branch was on TV! Triple income for 2 hours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002281472
+    m_Localized: "Tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002285568
+    m_Localized: "Diamonds cannot be exchanged for money"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002289664
+    m_Localized: "Decoration sets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002293760
+    m_Localized: "Christmas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002297856
+    m_Localized: "Easter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002301952
+    m_Localized: "Vyshyvanka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002306048
+    m_Localized: "Wedding"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002310144
+    m_Localized: "Decorates all your businesses"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002314240
+    m_Localized: "Decorates food places and hotels"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002318336
+    m_Localized: "Put up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002322432
+    m_Localized: "Take down"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002326528
+    m_Localized: "Your own name on the sign"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002330624
+    m_Localized: "One purchase for all businesses. Try it:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002334720
+    m_Localized: "Name every business as you like"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002338816
+    m_Localized: "This is how your sign will look"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002342912
+    m_Localized: "Your name"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002347008
+    m_Localized: "Change"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002351104
+    m_Localized: "Save"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002355200
+    m_Localized: "Privacy policy"
     m_Metadata:
       m_Items: []
   references:

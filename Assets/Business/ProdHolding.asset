@@ -14,13 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: prod_holding
   baseIncome: 1000000
-  upgradeCost: 5700000
+  upgradeCost: 171000000
   cycleTime: 30
-  unlockCost: 40000000
+  unlockCost: 1200000000
   cashRegisterMax: 40000000
   managerHireCost: 170000000
   collectionCostPercent: 0.05
-  icon: {fileID: 21300000, guid: 6357eab43c86c694b411ddcbf9030e3d, type: 3}
-  levelSprites:
-  - {fileID: 21300000, guid: c11fddb84e6bd3ed296ee78e989ed619, type: 3}
-  - {fileID: 21300000, guid: 0c49761706bfa9a77c153bdd13393258, type: 3}

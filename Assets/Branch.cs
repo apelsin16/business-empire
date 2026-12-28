@@ -3,9 +3,6 @@ using UnityEngine;
 
 public class Branch : MonoBehaviour
 {
-    // Один тап приносить стільки, скільки бізнеси 1 рівня заробляють за 5 секунд
-    private const double TAP_SECONDS = 5;
-
     public BranchData data;
 
     public double branchMoney = 0;
@@ -76,16 +73,6 @@ public class Branch : MonoBehaviour
         return collected;
     }
 
-    public double GetIncomePerTap()
-    {
-        if (!IsOpen) return 0;
-        double perSecond = 0;
-        foreach (var business in Businesses)
-            if (business.isUnlocked && !business.IsStopped && business.data.cycleTime > 0)
-                perSecond += business.data.baseIncome * business.incomeFactor / business.data.cycleTime;
-        return perSecond * TAP_SECONDS;
-    }
-
     // ---- Дії з бізнесами ----
 
     // Попередній бізнес, якщо він ще не дав права відкрити цей; інакше null
@@ -154,17 +141,6 @@ public class Branch : MonoBehaviour
         for (int i = 0; i < Businesses.Count; i++)
             if (Businesses[i] == business) return i;
         return -1;
-    }
-
-    // ---- Відкриття гілки ----
-
-    // Платить інша, вже відкрита гілка. Це покупка, а не переказ, тому без податку
-    public bool Open(Branch payer, double cost)
-    {
-        if (IsOpen || payer == null || !payer.IsOpen || !payer.SpendMoney(cost)) return false;
-        isUnlocked = true;
-        GameManager.Instance?.NotifyLevelsChanged();
-        return true;
     }
 
     // ---- Рахунок гілки ----

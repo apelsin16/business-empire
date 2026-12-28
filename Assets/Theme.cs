@@ -25,12 +25,15 @@ public static class Theme
     public static readonly Color OnInk     = Hex("#C5D5EE"); // другорядний текст на шапці
     public static readonly Color Sky       = Hex("#B9DFF2"); // тло екранів
     public static readonly Color Card      = Color.white;
+    public static readonly Color Paper     = Hex("#FCFBF7"); // папір, на якому намальовано логотип
     public static readonly Color Locked    = Hex("#D3E3EF"); // закритий бізнес
     public static readonly Color Track     = Hex("#DDE6F0"); // порожня частина каси
     public static readonly Color Tab       = Hex("#274272"); // неактивна гілка
     public static readonly Color Money     = Hex("#FFC72C");
     public static readonly Color Accent    = Hex("#1B4FB4");
     public static readonly Color Positive  = Hex("#17663A");
+    public static readonly Color SignTop    = Hex("#FFDF7A"); // літери на вивісках
+    public static readonly Color SignBottom = Hex("#F2A51E");
 
     public static readonly ButtonStyle Earn     = new ButtonStyle("#FFC72C", "#D99A00", "#14284B");
     public static readonly ButtonStyle Spend    = new ButtonStyle("#1B4FB4", "#123A88", "#FFFFFF");
@@ -43,7 +46,7 @@ public static class Theme
     private const string LETTERS =
         "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя" +
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüßé" +
-        "0123456789 .,:;!?+-/%#()«»„“–—’'\"₴№";
+        "0123456789 .,:;!?+-/%#()«»„“–—’'\"₴$№";
 
     private static TMP_FontAsset _regular;
     private static TMP_FontAsset _bold;

@@ -3,10 +3,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Екран "Фінанси": рахунки гілок і переказ між ними з податком
+// Екран "Фінанси": власний рахунок, рахунки гілок і переказ між ними з податком
 public class FinancesScreenUI : MonoBehaviour
 {
-    private static readonly double[] Shares = { 0.1, 0.25, 0.5, 1 };
+    public const string ACCOUNTS = "Accounts"; // за нею картку шукає навчання
+
+    public static readonly double[] Shares = { 0.1, 0.25, 0.5, 1 };
 
     private RectTransform _content;
     private Branch[] _branches;
@@ -15,7 +17,7 @@ public class FinancesScreenUI : MonoBehaviour
     private GameButton _fromButton;
     private GameButton _toButton;
     private GameButton _transferButton;
-    private readonly List<GameButton> _shareButtons = new List<GameButton>();
+    private List<GameButton> _shareButtons;
     private TMP_Text _amountText;
     private TMP_Text _taxText;
     private TMP_Text _receivedText;
@@ -46,9 +48,9 @@ public class FinancesScreenUI : MonoBehaviour
         UIFactory.Clear(_content);
         _balances.Clear();
         _bars.Clear();
-        _shareButtons.Clear();
         _transferButton = null;
 
+        OwnAccountUI.Create(_content, branches);
         BuildAccounts(UIFactory.Card(_content));
         var transfer = UIFactory.Card(_content);
         UIFactory.Title(transfer, 41).text = Loc.T("transfer_title");
@@ -58,6 +60,7 @@ public class FinancesScreenUI : MonoBehaviour
 
     void BuildAccounts(Transform card)
     {
+        card.name = ACCOUNTS;
         UIFactory.Title(card, 41).text = Loc.T("accounts_title");
         foreach (var branch in _branches)
         {
@@ -82,14 +85,7 @@ public class FinancesScreenUI : MonoBehaviour
         _fromButton.SetStyle(Theme.Quiet);
         _toButton.SetStyle(Theme.Quiet);
 
-        var shares = UIFactory.Line(card);
-        for (int i = 0; i < Shares.Length; i++)
-        {
-            int index = i;
-            var button = UIFactory.Button(shares, () => { _share = index; Refresh(); });
-            UIFactory.SetLabel(button, $"{Shares[i] * 100:F0}%");
-            _shareButtons.Add(button);
-        }
+        _shareButtons = BuildShares(card, share => { _share = share; Refresh(); });
 
         _amountText = UIFactory.Pair(card, 32, Loc.T("transfer_amount"));
         _taxText    = UIFactory.Pair(card, 32, Loc.T("transfer_tax"));
@@ -99,6 +95,27 @@ public class FinancesScreenUI : MonoBehaviour
         _transferButton = UIFactory.Button(card, () => _branches[_from].TransferTo(_branches[_to], Amount));
         _transferButton.SetFont(Theme.Bold, 38);
         UIFactory.SetLabel(_transferButton, Loc.T("transfer"));
+    }
+
+    // Ряд кнопок 10%…100%: яку частину рахунку взяти
+    public static List<GameButton> BuildShares(Transform card, System.Action<int> onChosen)
+    {
+        var buttons = new List<GameButton>();
+        var line = UIFactory.Line(card);
+        for (int i = 0; i < Shares.Length; i++)
+        {
+            int index = i;
+            var button = UIFactory.Button(line, () => onChosen(index));
+            UIFactory.SetLabel(button, $"{Shares[i] * 100:F0}%");
+            buttons.Add(button);
+        }
+        return buttons;
+    }
+
+    public static void ShowShare(List<GameButton> buttons, int chosen)
+    {
+        for (int i = 0; i < buttons.Count; i++)
+            buttons[i].SetStyle(i == chosen ? Theme.Spend : Theme.Quiet);
     }
 
     // Наступна гілка по колу. Якщо її вже вибрано з іншого боку, сторони міняються місцями
@@ -127,8 +144,7 @@ public class FinancesScreenUI : MonoBehaviour
 
         UIFactory.SetLabel(_fromButton, $"<size=80%>{Loc.T("transfer_from")}</size>\n{_branches[_from].GetLocalizedName()}");
         UIFactory.SetLabel(_toButton,   $"<size=80%>{Loc.T("transfer_to")}</size>\n{_branches[_to].GetLocalizedName()}");
-        for (int i = 0; i < _shareButtons.Count; i++)
-            _shareButtons[i].SetStyle(i == _share ? Theme.Spend : Theme.Quiet);
+        ShowShare(_shareButtons, _share);
 
         double amount   = Amount;
         double factor   = GameManager.Instance.Synergies.TaxFactor;

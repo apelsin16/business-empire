@@ -95,10 +95,6 @@ MonoBehaviour:
     m_Key: transfer_received
     m_Metadata:
       m_Items: []
-  - m_Id: 9000000045056
-    m_Key: offline_income
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000000049152
     m_Key: branch_trade
     m_Metadata:
@@ -225,10 +221,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000000176128
     m_Key: agro_empire
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9000000180224
-    m_Key: earn_per_tap
     m_Metadata:
       m_Items: []
   - m_Id: 9000000184320
@@ -1945,6 +1937,410 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000001941504
     m_Key: event_sound_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001945600
+    m_Key: own_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001949696
+    m_Key: own_dollars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001953792
+    m_Key: own_hryvnias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001957888
+    m_Key: own_income_tax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001961984
+    m_Key: own_military_tax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001966080
+    m_Key: own_received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001970176
+    m_Key: own_withdraw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001974272
+    m_Key: own_exchange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001978368
+    m_Key: own_rate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001982464
+    m_Key: branch_dollars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001986560
+    m_Key: tutorial_business
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001990656
+    m_Key: tutorial_collect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001994752
+    m_Key: tutorial_tap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000001998848
+    m_Key: tutorial_upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002002944
+    m_Key: tutorial_managers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002007040
+    m_Key: tutorial_account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002011136
+    m_Key: tutorial_accounts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002015232
+    m_Key: tutorial_branches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002019328
+    m_Key: tutorial_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002023424
+    m_Key: tutorial_skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002027520
+    m_Key: tutorial_finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002031616
+    m_Key: tutorial_repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002035712
+    m_Key: price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002039808
+    m_Key: cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002043904
+    m_Key: offline_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002048000
+    m_Key: offline_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002052096
+    m_Key: offline_double
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002056192
+    m_Key: offline_double_video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002060288
+    m_Key: offline_collect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002064384
+    m_Key: event_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002068480
+    m_Key: event_cancel_video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002072576
+    m_Key: event_fix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002076672
+    m_Key: event_fix_video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002080768
+    m_Key: event_kum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002084864
+    m_Key: event_story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002088960
+    m_Key: outcome_cancelled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002093056
+    m_Key: shop_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002097152
+    m_Key: shop_helpers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002101248
+    m_Key: shop_diamonds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002105344
+    m_Key: shop_beauty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002109440
+    m_Key: shop_test_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002113536
+    m_Key: shop_test_purchase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002117632
+    m_Key: shop_test_restore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002121728
+    m_Key: shop_test_video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002125824
+    m_Key: shop_test_video_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002129920
+    m_Key: shop_buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002134016
+    m_Key: shop_buy_forever
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002138112
+    m_Key: shop_buy_named
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002142208
+    m_Key: shop_buy_sets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002146304
+    m_Key: shop_buy_signs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002150400
+    m_Key: shop_owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002154496
+    m_Key: shop_have
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002158592
+    m_Key: shop_kum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002162688
+    m_Key: shop_kum_motto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002166784
+    m_Key: shop_kum_perk1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002170880
+    m_Key: shop_kum_perk2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002174976
+    m_Key: shop_gold_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002179072
+    m_Key: shop_gold_manager_motto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002183168
+    m_Key: shop_gold_manager_perk1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002187264
+    m_Key: shop_gold_manager_perk2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002191360
+    m_Key: shop_later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002195456
+    m_Key: shop_global
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002199552
+    m_Key: shop_global_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002203648
+    m_Key: shop_season
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002207744
+    m_Key: shop_season_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002211840
+    m_Key: shop_restore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002215936
+    m_Key: shop_free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002220032
+    m_Key: shop_videos_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002224128
+    m_Key: shop_watch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002228224
+    m_Key: shop_handful
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002232320
+    m_Key: shop_saving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002236416
+    m_Key: shop_pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002240512
+    m_Key: shop_spend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002244608
+    m_Key: shop_use_double
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002248704
+    m_Key: shop_use_double_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002252800
+    m_Key: shop_use_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002256896
+    m_Key: shop_use_cancel_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002260992
+    m_Key: shop_use_fix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002265088
+    m_Key: shop_use_fix_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002269184
+    m_Key: shop_use_story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002273280
+    m_Key: shop_use_story_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002277376
+    m_Key: shop_story_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002281472
+    m_Key: shop_tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002285568
+    m_Key: shop_diamonds_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002289664
+    m_Key: shop_sets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002293760
+    m_Key: set_christmas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002297856
+    m_Key: set_easter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002301952
+    m_Key: set_vyshyvanka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002306048
+    m_Key: set_wedding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002310144
+    m_Key: shop_set_everywhere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002314240
+    m_Key: shop_set_wedding_only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002318336
+    m_Key: shop_set_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002322432
+    m_Key: shop_set_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002326528
+    m_Key: shop_own_signs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002330624
+    m_Key: shop_signs_try
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002334720
+    m_Key: shop_signs_owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002338816
+    m_Key: shop_sign_preview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002342912
+    m_Key: shop_sign_placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002347008
+    m_Key: shop_sign_change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002351104
+    m_Key: shop_sign_save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002355200
+    m_Key: privacy_policy
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -20,10 +20,13 @@ public static class SaveSystem
         public int version;
         public long savedAtUnix;
         public double personalMoney;
+        public double dollars;
+        public bool tutorialDone;
         public int diamonds;
         public int forbesRank;
         public bool freeBonus;
         public EventsState events;
+        public ShopState shop;
         public List<BranchSave> branches = new List<BranchSave>();
     }
 
@@ -46,6 +49,7 @@ public static class SaveSystem
         public bool manager;
         public int till;
         public int mood;
+        public string sign;
     }
 
     public static void Save()
@@ -58,10 +62,13 @@ public static class SaveSystem
             version       = VERSION,
             savedAtUnix   = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
             personalMoney = gm.personalMoney,
+            dollars       = gm.dollars,
+            tutorialDone  = gm.TutorialDone,
             diamonds      = gm.diamonds,
             forbesRank    = gm.forbesRank,
             freeBonus     = gm.HasFreeBonus,
-            events        = gm.Events.State
+            events        = gm.Events.State,
+            shop          = gm.Shop.State
         };
 
         foreach (var branch in gm.branches)
@@ -82,7 +89,8 @@ public static class SaveSystem
                     cash = b.cashRegister,
                     manager = b.hasManager,
                     till = b.tillLevel,
-                    mood = (int)b.mood
+                    mood = (int)b.mood,
+                    sign = b.signName
                 });
             save.branches.Add(branchSave);
         }
@@ -104,9 +112,12 @@ public static class SaveSystem
         if (save == null) return 0;
 
         gm.personalMoney = save.personalMoney;
+        gm.dollars       = save.dollars;
+        gm.TutorialDone  = save.tutorialDone;
         gm.diamonds      = save.diamonds;
         gm.forbesRank    = save.forbesRank;
         gm.HasFreeBonus  = save.freeBonus;
+        gm.Shop.Init(save.shop);
 
         foreach (var branch in gm.branches)
         {
@@ -127,6 +138,8 @@ public static class SaveSystem
                 b.hasManager   = businessSave.manager;
                 b.tillLevel    = businessSave.till;
                 b.mood         = (ManagerMood)businessSave.mood;
+                // У старих збереженнях назви немає, тоді лишається щойно обрана
+                if (!string.IsNullOrEmpty(businessSave.sign)) b.signName = businessSave.sign;
             }
         }
 

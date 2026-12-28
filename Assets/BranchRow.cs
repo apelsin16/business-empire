@@ -29,8 +29,7 @@ public class BranchRow : MonoBehaviour
 
     void Build(UnityAction onShow)
     {
-        var picture = BusinessCard.BuildThumbnail(transform, PICTURE_SIZE);
-        picture.sprite = _branch.Businesses[0].Picture;
+        var picture = BusinessCard.BuildThumbnail(transform, _branch.Businesses[0].data, PICTURE_SIZE);
         if (!_branch.IsOpen)
         {
             picture.color = new Color(1, 1, 1, 0.4f);
@@ -49,5 +48,5 @@ public class BranchRow : MonoBehaviour
     void Refresh() =>
         _caption.text = _branch.IsOpen
             ? Loc.Money(_branch.branchMoney)
-            : Loc.T("branch_open", Loc.Money(GameManager.Instance.NextBranchCost));
+            : Loc.T("branch_open", Loc.Dollars(GameManager.Instance.NextBranchCost));
 }

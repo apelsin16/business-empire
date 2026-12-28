@@ -9,7 +9,7 @@ public class StartScreenUI : MonoBehaviour
 {
     private const float ROW_HEIGHT   = 170f;
     private const float ACTION_WIDTH = 220f;
-    private const float LOGO_HEIGHT  = 360f;
+    private const float LOGO_HEIGHT  = 560f;
 
     public static void Create(Transform parent, Action onChosen)
     {
@@ -23,6 +23,7 @@ public class StartScreenUI : MonoBehaviour
         var content = UIFactory.ScrollList(transform);
 
         var logoCard = UIFactory.Card(content);
+        logoCard.GetComponent<Image>().color = Theme.Paper;
         LaunchScreenUI.Logo(logoCard).gameObject.AddComponent<LayoutElement>().preferredHeight = LOGO_HEIGHT;
         LanguageUI.Create(content);
 
@@ -44,7 +45,7 @@ public class StartScreenUI : MonoBehaviour
     {
         var first = branch.Businesses[0];
         var row   = UIFactory.Row(content, ROW_HEIGHT);
-        BusinessCard.BuildThumbnail(row, 138).sprite = first.Picture;
+        BusinessCard.BuildThumbnail(row, first.data, 138);
         UIFactory.Caption(row, branch.GetLocalizedName()).text =
             Loc.T("start_first", Loc.T(first.data.businessName), first.data.cycleTime);
 

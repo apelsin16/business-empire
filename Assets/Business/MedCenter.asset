@@ -14,13 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: med_center
   baseIncome: 31000
-  upgradeCost: 175000
+  upgradeCost: 1750000
   cycleTime: 25
-  unlockCost: 900000
+  unlockCost: 9000000
   cashRegisterMax: 1250000
   managerHireCost: 5000000
   collectionCostPercent: 0.05
-  icon: {fileID: 21300000, guid: f2339bdba24f93c02b761a0178054406, type: 3}
-  levelSprites:
-  - {fileID: 21300000, guid: 795f4f1bef36df496ec26dfee22d1a21, type: 3}
-  - {fileID: 21300000, guid: 74dc4416651ff6f989aa696ba9350c9a, type: 3}

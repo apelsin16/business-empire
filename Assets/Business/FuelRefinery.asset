@@ -14,13 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: fuel_refinery
   baseIncome: 11000
-  upgradeCost: 66000
+  upgradeCost: 660000
   cycleTime: 10
-  unlockCost: 350000
+  unlockCost: 3500000
   cashRegisterMax: 440000
   managerHireCost: 2000000
   collectionCostPercent: 0.05
-  icon: {fileID: 21300000, guid: b4c4477261e0094a82fe1989e12e56b6, type: 3}
-  levelSprites:
-  - {fileID: 21300000, guid: 78c93b57de1d868e54c3fb945dc14ac1, type: 3}
-  - {fileID: 21300000, guid: d846bd406357ea94d9c2d80ceee0854c, type: 3}

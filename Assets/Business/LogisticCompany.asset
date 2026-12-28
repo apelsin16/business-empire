@@ -14,13 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: logistic_company
   baseIncome: 15000
-  upgradeCost: 80000
+  upgradeCost: 800000
   cycleTime: 15
-  unlockCost: 500000
+  unlockCost: 5000000
   cashRegisterMax: 600000
   managerHireCost: 3000000
   collectionCostPercent: 0.05
-  icon: {fileID: 21300000, guid: d9e3d1c240f6f24ba87a562029c322ac, type: 3}
-  levelSprites:
-  - {fileID: 21300000, guid: ae49ef74430bf8f99eacab79d73a627a, type: 3}
-  - {fileID: 21300000, guid: 0bd9aa4bf48f341177630788fc04a3fa, type: 3}

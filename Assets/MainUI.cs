@@ -7,8 +7,12 @@ public class MainUI : MonoBehaviour
     // Тло шапки, меню й екрана виходить за безпечну зону, під виріз камери й заокруглені кути
     public const float BLEED = 600f;
 
-    private const int BUSINESS_SCREEN = 0;
+    public  const int BUSINESS_SCREEN = 0;
+    public  const int MANAGERS_SCREEN = 1;
+    public  const int FINANCES_SCREEN = 2;
     private const int PROFILE_SCREEN  = 4;
+
+    private BottomNavUI _nav;
 
     void Start()
     {
@@ -54,8 +58,21 @@ public class MainUI : MonoBehaviour
 
         var nav = UIFactory.Create("BottomNavigation", transform);
         UIFactory.Bottom(nav, 0, BottomNavUI.HEIGHT);
-        nav.gameObject.AddComponent<BottomNavUI>().Init(screens, screen);
+        _nav = nav.gameObject.AddComponent<BottomNavUI>();
+        _nav.Init(screens, screen);
+
+        if (!GameManager.Instance.TutorialDone) ShowTutorial();
     }
+
+    // Будуємо все заново, бо в «Бізнесах» могла лишитися закрита гілка, а навчання показує відкриту
+    public void RepeatTutorial()
+    {
+        UIFactory.Clear(transform);
+        Build(BUSINESS_SCREEN);
+        ShowTutorial();
+    }
+
+    void ShowTutorial() => Tutorial.Show(transform, _nav);
 
     GameObject Screen<T>() where T : Component
     {

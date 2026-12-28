@@ -14,13 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: agro_farm
   baseIncome: 4000
-  upgradeCost: 14000
+  upgradeCost: 42000
   cycleTime: 120
-  unlockCost: 60000
+  unlockCost: 180000
   cashRegisterMax: 120000
   managerHireCost: 400000
   collectionCostPercent: 0.05
-  icon: {fileID: 21300000, guid: 309c43ea1c5eae03bffdb517c7913344, type: 3}
-  levelSprites:
-  - {fileID: 21300000, guid: 43f49348f8c9772308f4f0507ae04126, type: 3}
-  - {fileID: 21300000, guid: ea20828478de216a9758ca4e29178a62, type: 3}

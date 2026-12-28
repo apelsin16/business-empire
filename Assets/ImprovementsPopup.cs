@@ -11,8 +11,8 @@ public static class ImprovementsPopup
         panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
         var title = UIFactory.Title(panel, 41, 0, 52);
-        UIFactory.ShrinkToFit(title, 28);
-        title.text = $"{Loc.T("improvements_title")}: {Loc.T(state.data.businessName)}";
+        UIFactory.ShrinkToFit(title, 24);
+        title.text = state.FullName;
 
         for (int i = 0; i < Improvements.Levels.Length; i++)
         {

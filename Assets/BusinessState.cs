@@ -6,7 +6,7 @@ using UnityEngine;
 public class BusinessState
 {
     public const int    LEVEL_TO_UNLOCK_NEXT     = 10;  // GDD 2.2: наступний бізнес після 10 рівня
-    public const double MANAGER_COLLECT_INTERVAL = 60;  // менеджер збирає касу раз на хвилину
+    public const double MANAGER_COLLECT_INTERVAL = 10;  // як часто менеджер забирає касу, поки гру відкрито
 
     // GDD 10.3: касу розширюють окремою покупкою, для кіоску "до 2000 за 300"
     private const double TILL_GROWTH     = 2;
@@ -21,6 +21,8 @@ public class BusinessState
     private const double BOREDOM_SECONDS = 5 * 60; // за стільки часу в грі нудьга минає
 
     public readonly BusinessData data;
+
+    public string signName; // назва на вивісці, своя в кожного гравця
 
     public bool   isUnlocked;
     public int    level = 1;
@@ -44,7 +46,11 @@ public class BusinessState
     private double _managerTimer;
     private double _moodTimer;
 
-    public BusinessState(BusinessData data) => this.data = data;
+    public BusinessState(BusinessData data)
+    {
+        this.data = data;
+        signName  = BusinessNames.Pick(data.businessName);
+    }
 
     // Дохід, коли менеджер задоволений
     private double FullIncomePerCycle => data.baseIncome * level * incomeFactor;
@@ -68,13 +74,14 @@ public class BusinessState
         }
     }
 
-    // Кожні 5 рівнів — наступний малюнок (GDD 6)
-    public Sprite Picture => data.levelSprites == null || data.levelSprites.Length == 0
-        ? null : data.levelSprites[Math.Min(level / 5, data.levelSprites.Length - 1)];
-
     public double CashMax    => data.cashRegisterMax * Math.Pow(TILL_GROWTH, tillLevel);
     public double TillCost   => CashMax * TILL_COST_SHARE;
     public bool   IsCashFull => cashRegister >= CashMax;
+
+    // "Кав'ярня «Друга кава»"; назву, що вже має лапки, у другі не беремо
+    public string FullName => signName.Contains("«")
+        ? $"{Loc.T(data.businessName)}: {signName}"
+        : $"{Loc.T(data.businessName)} «{signName}»";
 
     // Скільки лишилося до наступних грошей у касі; 0, коли бізнес стоїть
     public double SecondsToIncome => IsCashFull || IsStopped || data.cycleTime <= 0
@@ -85,28 +92,35 @@ public class BusinessState
     {
         if (!isUnlocked || data.cycleTime <= 0) return 0;
 
-        if (IsCashFull || IsStopped)
-        {
-            _cycleTimer = 0; // бізнес стоїть
-        }
-        else
-        {
-            _cycleTimer += dt;
-            double cycles = Math.Floor(_cycleTimer / data.cycleTime);
-            if (cycles > 0)
-            {
-                _cycleTimer -= cycles * data.cycleTime;
-                AddToCash(IncomePerCycle * cycles);
-            }
-        }
+        if (CanHurry) Hurry(dt);
+        else _cycleTimer = 0; // бізнес стоїть
 
         if (hasManager) PassBoredom(dt);
         if (!hasManager || IsCashFrozen) return 0;
 
         _managerTimer += dt;
-        if (_managerTimer < MANAGER_COLLECT_INTERVAL) return 0;
+        // Повної каси менеджер не чекає: забирає, щойно наступні гроші не вмістяться
+        bool noRoom = cashRegister > 0 && cashRegister + IncomePerCycle > CashMax;
+        if (_managerTimer < MANAGER_COLLECT_INTERVAL && !noRoom) return 0;
         _managerTimer = 0;
         return TakeCash();
+    }
+
+    // Чи йде зараз час до прибутку
+    public bool CanHurry => isUnlocked && !IsCashFull && !IsStopped && data.cycleTime > 0;
+
+    // Просуває лише час до прибутку. Повертає гроші, що від цього прийшли в касу
+    public double Hurry(double seconds)
+    {
+        if (!CanHurry) return 0;
+        _cycleTimer += seconds;
+        double cycles = Math.Floor(_cycleTimer / data.cycleTime);
+        if (cycles <= 0) return 0;
+
+        _cycleTimer -= cycles * data.cycleTime;
+        double before = cashRegister;
+        AddToCash(IncomePerCycle * cycles);
+        return cashRegister - before;
     }
 
     void PassBoredom(double dt)
@@ -128,23 +142,21 @@ public class BusinessState
     }
 
     // Дохід за час, коли гра була закрита. Без менеджера росте лише каса (до ліміту),
-    // з менеджером — каса щохвилини переноситься на рахунок, тож повертаємо зібране.
+    // з менеджером — каса одразу переноситься на рахунок, тож повертаємо зібране.
     public double ApplyOffline(double seconds)
     {
         if (!isUnlocked || seconds <= 0) return 0;
 
-        double perSecond = IsStopped ? 0 : IncomePerSecond;
         if (!hasManager || IsCashFrozen)
         {
-            AddToCash(perSecond * seconds);
+            AddToCash(IsStopped ? 0 : IncomePerSecond * seconds);
             return 0;
         }
 
-        // Каса обмежує те, скільки можна зібрати за один прихід менеджера.
-        // Якщо цикл довший за хвилину, за один прихід буває цілий цикл.
-        double interval = Math.Max(MANAGER_COLLECT_INTERVAL, data.cycleTime);
-        double perVisit = Math.Min(perSecond * interval, CashMax);
-        return TakeCash() + perVisit * (seconds / interval);
+        // З менеджером каса обмежує лише дохід за один цикл
+        double earned = IsStopped || data.cycleTime <= 0
+            ? 0 : Math.Min(IncomePerCycle, CashMax) * (seconds / data.cycleTime);
+        return TakeCash() + earned;
     }
 
     public double TakeCash()

@@ -55,6 +55,24 @@ public static class EventsMenu
     [MenuItem("Бізнес по-українськи/Ніби мене не було/Добу")]        static void AwayDay()      => PretendAway(1);
     [MenuItem("Бізнес по-українськи/Ніби мене не було/Три дні")]     static void AwayThreeDays() => PretendAway(3);
 
+    [MenuItem("Бізнес по-українськи/Ніби мене не було/Годину, з доходом")]
+    static void ClosedForHour()
+    {
+        if (IsPlaying()) GameManager.Instance.PretendClosed(1);
+    }
+
+    [MenuItem("Бізнес по-українськи/Магазин/Додати 10 діамантів")]
+    static void AddDiamonds()
+    {
+        if (IsPlaying()) GameManager.Instance.AddDiamonds(10);
+    }
+
+    [MenuItem("Бізнес по-українськи/Магазин/Забути покупки")]
+    static void ForgetPurchases()
+    {
+        if (IsPlaying()) GameManager.Instance.ForgetPurchases();
+    }
+
     static void PretendAway(double days)
     {
         if (!IsPlaying()) return;

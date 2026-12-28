@@ -5,7 +5,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    // Власний рахунок гравця: виведене з гілок після податків і куплені долари
     public double personalMoney = 0;
+    public double dollars = 0;
     public int diamonds = 0;
     public int forbesRank = 999;
 
@@ -16,9 +18,9 @@ public class GameManager : MonoBehaviour
     // Бабусин спадок: перші гроші обраної гілки
     public const double INHERITANCE = 10000;
 
-    // Друга гілка коштує 100K, кожна наступна вдесятеро дорожча — хоч би яку відкривали
-    private const double SECOND_BRANCH_COST = 100000;
-    private const double BRANCH_COST_GROWTH = 10;
+    // У доларах: друга гілка коштує 20K, кожна наступна втричі дорожча — хоч би яку відкривали
+    private const double SECOND_BRANCH_COST = 20000;
+    private const double BRANCH_COST_GROWTH = 3;
 
     public double NextBranchCost => SECOND_BRANCH_COST * Math.Pow(BRANCH_COST_GROWTH, OpenBranchCount - 1);
 
@@ -35,9 +37,12 @@ public class GameManager : MonoBehaviour
 
     public Synergies Synergies { get; private set; }
     public GameEvents Events { get; private set; }
+    public Shop Shop { get; } = new Shop();
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
+
+    public bool TutorialDone { get; set; }
 
     public static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
@@ -51,11 +56,11 @@ public class GameManager : MonoBehaviour
     private const float AUTO_SAVE_INTERVAL = 30f;
 
     // GDD 5.4: офлайн-дохід накопичується максимум 4 години
-    private const double MAX_OFFLINE_SECONDS = 4 * 3600;
+    private const double MAX_OFFLINE_SECONDS  = 4 * 3600;
+    private const double GOLD_OFFLINE_SECONDS = 8 * 3600; // із золотим менеджером
     private const double MIN_POPUP_SECONDS   = 60;
     private DateTime? _pausedAt;
-    private double _offlineSeconds;
-    private double _offlineEarned;
+    private OfflineIncome _offline = new OfflineIncome();
     private bool _managersMissOwner;
 
     void Awake()
@@ -68,6 +73,7 @@ public class GameManager : MonoBehaviour
         Synergies = new Synergies(branches);
         Events    = new GameEvents(branches, Synergies);
         double away = SaveSystem.Load();
+        Events.InspectionGap = InspectionGap;
         currentBranch = Array.Find(branches, b => b != null && b.IsOpen); // null у новій грі
         ReturnAfter(away);
         RefreshBonuses(Now);
@@ -136,6 +142,7 @@ public class GameManager : MonoBehaviour
 
     void MissOwner(double seconds)
     {
+        if (Shop.State.goldManager) return; // його менеджери не сумують
         bool needBonus = false;
         foreach (var branch in branches)
             foreach (var business in branch.Businesses)
@@ -159,30 +166,26 @@ public class GameManager : MonoBehaviour
     {
         if (seconds <= 0) return;
         long from = Now - (long)seconds;
-        seconds = Math.Min(seconds, MAX_OFFLINE_SECONDS);
+        seconds = Math.Min(seconds, Shop.State.goldManager ? GOLD_OFFLINE_SECONDS : MAX_OFFLINE_SECONDS);
         long to = from + (long)seconds;
 
         // Ділимо час на відрізки, у яких діють одні й ті самі наслідки подій
-        double earned = 0;
+        _offline = new OfflineIncome { seconds = seconds };
         while (from < to)
         {
             long next = Events.NextExpiry(from, to);
             RefreshBonuses(from);
             foreach (var branch in branches)
-                if (branch != null) earned += branch.ApplyOffline(next - from);
+                if (branch != null) _offline.Add(branch, branch.ApplyOffline(next - from));
             from = next;
         }
         RefreshBonuses(Now);
-
-        _offlineSeconds = seconds;
-        _offlineEarned  = earned;
     }
 
     void ShowOfflinePopup()
     {
-        if (_offlineEarned > 0 && _offlineSeconds >= MIN_POPUP_SECONDS)
-            OfflinePopup.Show(_offlineEarned, _offlineSeconds);
-        _offlineEarned = 0;
+        if (_offline.total > 0 && _offline.seconds >= MIN_POPUP_SECONDS) OfflinePopup.Show(_offline);
+        _offline = new OfflineIncome();
     }
 
     void OnApplicationQuit()
@@ -190,19 +193,16 @@ public class GameManager : MonoBehaviour
         SaveSystem.Save(); // ПК / редактор
     }
 
-    // Сума рахунків відкритих гілок + особистий (для Forbes)
+    // Сума рахунків відкритих гілок + власний, долари за курсом (для Forbes)
     public double GetTotalAssets()
     {
-        double total = personalMoney;
+        double total = personalMoney + dollars * OwnAccount.DOLLAR_RATE;
         if (branches != null)
             foreach (var branch in branches)
                 if (branch != null && branch.IsOpen)
                     total += branch.branchMoney;
         return total;
     }
-
-    // Дохід за один тап у поточній гілці
-    public double GetIncomePerTap() => currentBranch != null ? currentBranch.GetIncomePerTap() : 0;
 
     // Публічний метод для зовнішніх класів (Branch тощо)
     public void NotifyMoneyChanged() => OnMoneyChanged?.Invoke();
@@ -242,6 +242,15 @@ public class GameManager : MonoBehaviour
         var result = Events.Bribe(Now);
         if (result != BribeResult.NotPossible) OnEventsChanged();
         return result;
+    }
+
+    // За діамант перевірка йде ні з чим, а аварію лагодять одразу
+    public bool SettleEventForDiamond()
+    {
+        if (!Events.State.hasPending || !SpendDiamonds(Shop.CANCEL_COST)) return false;
+        Events.Settle(Now);
+        OnEventsChanged();
+        return true;
     }
 
     public void ToggleScheme(Branch branch, Scheme scheme)
@@ -308,12 +317,56 @@ public class GameManager : MonoBehaviour
         ShowReturnPopups();
     }
 
-    // Гроші вже списано, тож зберігаємо одразу
+    // Для меню перевірки: ніби гру було закрито стільки годин, з доходом і вікном
+    public void PretendClosed(double hours)
+    {
+        ReturnAfter(hours * 3600);
+        ShowReturnPopups();
+    }
+
+    // Для меню перевірки: усі покупки зникають, діаманти лишаються
+    public void ForgetPurchases()
+    {
+        if (Shop.State.kum) Events.PostponeInspections(Now, 1);
+        Shop.Init(null);
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+    }
+
+    // ---- Власний рахунок і нові гілки ----
+
+    public void Withdraw(Branch branch, double amount)
+    {
+        if (amount <= 0 || !branch.SpendMoney(amount)) return;
+        AddMoney(OwnAccount.GetReceived(amount));
+        SaveSystem.Save();
+    }
+
+    // Обмінює всі гривні власного рахунку
+    public void BuyDollars()
+    {
+        if (personalMoney <= 0) return;
+        dollars += personalMoney / OwnAccount.DOLLAR_RATE;
+        personalMoney = 0;
+        OnMoneyChanged?.Invoke();
+        SaveSystem.Save();
+    }
+
     public bool OpenBranch(Branch branch)
     {
-        if (!branch.Open(currentBranch, NextBranchCost)) return false;
-        SaveSystem.Save();
+        double cost = NextBranchCost;
+        if (branch.IsOpen || dollars < cost) return false;
+        dollars -= cost;
+        branch.isUnlocked = true;
+        NotifyLevelsChanged();
+        SaveSystem.Save(); // гроші вже списано, тож зберігаємо одразу
         return true;
+    }
+
+    public void FinishTutorial()
+    {
+        TutorialDone = true;
+        SaveSystem.Save();
     }
 
     public void SetCurrentBranch(Branch branch)
@@ -338,6 +391,73 @@ public class GameManager : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    // ---- Магазин ----
+
+    double InspectionGap => Shop.State.kum ? Shop.KUM_INSPECTION_GAP : 1;
+
+    // Товар оплачено
+    public void Deliver(ShopItem item)
+    {
+        if (item.diamonds > 0) AddDiamonds(item.diamonds);
+        else if (!Shop.Owns(item))
+        {
+            Shop.Own(item);
+            if (item == Shop.Kum) Events.PostponeInspections(Now, InspectionGap);
+            if (item == Shop.GoldManager) CheerManagers();
+        }
+        NotifyMoneyChanged(); // картки бізнесів показують нові прикраси
+        SaveSystem.Save();
+    }
+
+    void CheerManagers()
+    {
+        foreach (var branch in branches)
+            foreach (var business in branch.Businesses) business.mood = ManagerMood.Happy;
+        HasFreeBonus = false; // премії більше не потрібні
+    }
+
+    public void UseSet(ShopItem set)
+    {
+        Shop.UseSet(set);
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+    }
+
+    public void RenameSign(BusinessState business, string name)
+    {
+        name = BusinessNames.Clean(name);
+        if (!Shop.State.ownSigns || name.Length == 0) return;
+        business.signName = name;
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+    }
+
+    public void RewardVideo()
+    {
+        if (Shop.VideosLeft <= 0) return;
+        Shop.CountVideo();
+        AddDiamonds(Shop.VIDEO_REWARD);
+        SaveSystem.Save();
+    }
+
+    public bool DoubleOffline(OfflineIncome income)
+    {
+        if (!SpendDiamonds(Shop.DOUBLE_COST)) return false;
+        income.PayAgain();
+        SaveSystem.Save();
+        return true;
+    }
+
+    // Сюжет на ТБ про гілку, відкриту на екрані "Бізнеси"
+    public bool OrderStory()
+    {
+        if (!Shop.StoryAvailable || !SpendDiamonds(Shop.STORY_COST)) return false;
+        Shop.CountStory();
+        Events.StartStory(currentBranch, Now);
+        OnEventsChanged();
+        return true;
     }
 
     public void AddDiamonds(int amount)
