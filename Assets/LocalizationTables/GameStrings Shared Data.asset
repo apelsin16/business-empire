@@ -227,10 +227,6 @@ MonoBehaviour:
     m_Key: agro_empire
     m_Metadata:
       m_Items: []
-  - m_Id: 9000000180224
-    m_Key: hurry
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000000184320
     m_Key: total
     m_Metadata:

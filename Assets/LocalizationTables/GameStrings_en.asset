@@ -230,10 +230,6 @@ MonoBehaviour:
     m_Localized: "Agro empire"
     m_Metadata:
       m_Items: []
-  - m_Id: 9000000180224
-    m_Localized: "Hurry them up +{0} s"
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000000184320
     m_Localized: "Total"
     m_Metadata:
@@ -1999,7 +1995,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001994752
-    m_Localized: "Don't want to wait? Hurry them up! Every tap moves this business one second ahead, so money reaches the till sooner."
+    m_Localized: "Don't want to wait? Tap the picture of the business to hurry it up! Every tap moves it one second ahead, so money reaches the till sooner."
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848

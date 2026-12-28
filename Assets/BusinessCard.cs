@@ -5,14 +5,14 @@ using UnityEngine.UI;
 // Картка бізнесу: лише показує BusinessState і передає натискання в гілку
 public class BusinessCard : MonoBehaviour
 {
-    // Імена кнопок, за якими їх шукає навчання
+    // Імена елементів, за якими їх шукає навчання
     public const string COLLECT = "Collect";
     public const string UPGRADE = "Upgrade";
     public const string HURRY   = "Hurry";
 
     private const double HURRY_SECONDS = 1; // на скільки ближчим до прибутку робить бізнес один тап
 
-    private const float TEXT_HEIGHT   = 508f; // усе під малюнком
+    private const float TEXT_HEIGHT   = 388f; // усе під малюнком
     private const float LOCKED_HEIGHT = 200f;
     public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
@@ -37,7 +37,6 @@ public class BusinessCard : MonoBehaviour
     private RectTransform _cycleFill;
     private TMP_Text _seconds;
     private TMP_Text _note;
-    private GameButton _hurry;
     private GameButton _collect;
     private GameButton _upgrade;
     private GameButton _expand;
@@ -64,11 +63,7 @@ public class BusinessCard : MonoBehaviour
 
     void Update()
     {
-        if (_state.isUnlocked)
-        {
-            RefreshCycle();
-            _hurry.interactable = _state.CanHurry; // каса повна або бізнес зупинено: підганяти нікого
-        }
+        if (_state.isUnlocked) RefreshCycle();
 
         // Каса росте без подій про гроші, тому стежимо за нею тут
         if (_state.cashRegister != _shownCash) RefreshCash();
@@ -84,7 +79,12 @@ public class BusinessCard : MonoBehaviour
         var root = UIFactory.Create("Open", transform);
         UIFactory.Stretch(root);
 
+        // Тап по малюнку дає бізнесу наганяя
         _art = BuildArt(root);
+        _art.name = HURRY;
+        var tap = _art.gameObject.AddComponent<Button>();
+        tap.transition = Selectable.Transition.None;
+        tap.onClick.AddListener(Hurry);
 
         var title = UIFactory.Title(root, 41);
         UIFactory.Top(title.rectTransform, BusinessArt.Height + 22, 52, SIDE, 230);
@@ -99,13 +99,6 @@ public class BusinessCard : MonoBehaviour
         BuildImprovement(root);
         BuildCashBar(root);
         BuildCycleBar(root);
-
-        _hurry = UIFactory.Button(root, Hurry);
-        _hurry.name = HURRY;
-        _hurry.SetStyle(Theme.Earn);
-        _hurry.SetFont(Theme.Bold, 38);
-        UIFactory.Top((RectTransform)_hurry.transform, BusinessArt.Height + 250, 106, SIDE, SIDE);
-        UIFactory.SetLabel(_hurry, Loc.T("hurry", HURRY_SECONDS));
 
         _collect = UIFactory.Button(root, () => _branch.Collect(_state));
         _collect.name = COLLECT;
@@ -146,12 +139,19 @@ public class BusinessCard : MonoBehaviour
 
     void Hurry()
     {
-        double earned  = _state.Hurry(HURRY_SECONDS);
-        string message = earned > 0 ? Loc.Money(earned) : Loc.T("seconds_left", HURRY_SECONDS);
+        if (_state.IsStopped) return; // підганяти нікого, причину видно на картці
 
-        // Кожен наступний напис трохи збоку, щоб швидкі тапи не зливалися
-        float x = (_taps++ * 97) % 300 - 150;
-        FlyingText.Show(_hurry.transform, "+" + message, new Vector2(x, 80));
+        string message = Loc.T("cash_full");
+        if (_state.CanHurry)
+        {
+            double earned = _state.Hurry(HURRY_SECONDS);
+            message = "+" + (earned > 0 ? Loc.Money(earned) : Loc.T("seconds_left", HURRY_SECONDS));
+        }
+
+        // Кожен наступний напис трохи збоку, щоб швидкі тапи не зливалися.
+        // Не всередині малюнка: там напис обрізала б маска
+        float x = (_taps++ * 197) % 500 - 250;
+        FlyingText.Show(_open.transform, message, new Vector2(x, -BusinessArt.Height * 0.6f));
     }
 
     void Upgrade()
@@ -220,13 +220,13 @@ public class BusinessCard : MonoBehaviour
         _seconds.color     = Theme.Muted;
     }
 
-    // Три однакові кнопки в ряд унизу картки
+    // Три однакові кнопки в ряд під касою
     static void PlaceButton(GameButton button, int index)
     {
         const float gap = 16f;
         const float shift = (SIDE * 2 - gap) / BUTTONS; // вирівнює ширину: краї ширші за проміжки
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, BusinessArt.Height + 372, 106);
+        UIFactory.Top(rect, BusinessArt.Height + 252, 106);
         rect.anchorMin = new Vector2(index / BUTTONS, 1);
         rect.anchorMax = new Vector2((index + 1) / BUTTONS, 1);
         rect.offsetMin = new Vector2(SIDE - shift * index, rect.offsetMin.y);
