@@ -63,7 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000008192
-    m_Localized: "Manager"
+    m_Localized: "Manager\ncollects"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000012288
@@ -503,7 +503,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000462848
-    m_Localized: "A manager moves the cash to the branch account every minute, even while the game is closed"
+    m_Localized: "A manager moves the cash to the branch account for you, even while the game is closed"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000466944
@@ -747,7 +747,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000712704
-    m_Localized: "String lights: open until late evening"
+    m_Localized: "Star street lamp: open until late evening"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000716800
@@ -2007,7 +2007,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000002002944
-    m_Localized: "A manager empties the till every minute, even while the game is closed, so it never overflows. But don't stay away too long: managers get sad and work worse without you."
+    m_Localized: "A manager empties the till for you, even while the game is closed, so it never overflows. But don't stay away too long: managers get sad and work worse without you."
     m_Metadata:
       m_Items: []
   - m_Id: 9000002007040

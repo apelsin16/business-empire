@@ -272,7 +272,7 @@ public class BusinessCard : MonoBehaviour
         double max = _state.CashMax;
         _cash.text = $"{HeaderUI.FormatMoney(_state.cashRegister)} / {Loc.Money(max)}";
         UIFactory.SetFill(_cashFill, max > 0 ? _state.cashRegister / max : 0);
-        _collect.interactable = _state.cashRegister > 0 && !_state.IsCashFrozen;
+        _collect.interactable = !_state.hasManager && _state.cashRegister > 0 && !_state.IsCashFrozen;
         _note.text = Note();
     }
 

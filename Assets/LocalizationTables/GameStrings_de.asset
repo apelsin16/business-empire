@@ -63,7 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000008192
-    m_Localized: "Manager"
+    m_Localized: "Manager\nkassiert"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000012288
@@ -503,7 +503,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000462848
-    m_Localized: "Ein Manager bringt das Geld jede Minute aus der Kasse auf das Konto der Branche, auch wenn das Spiel geschlossen ist"
+    m_Localized: "Ein Manager bringt das Geld von selbst aus der Kasse auf das Konto der Branche, auch wenn das Spiel geschlossen ist"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000466944
@@ -747,7 +747,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000712704
-    m_Localized: "Lichterketten: ge\u00F6ffnet bis sp\u00E4t am Abend"
+    m_Localized: "Laterne mit Stern: ge\u00f6ffnet bis sp\u00e4t am Abend"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000716800
@@ -2007,7 +2007,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000002002944
-    m_Localized: "Ein Manager leert die Kasse jede Minute, auch wenn das Spiel geschlossen ist. So l\u00e4uft sie nicht voll. Bleib aber nicht zu lange weg: Ohne dich werden Manager traurig und arbeiten schlechter."
+    m_Localized: "Ein Manager leert die Kasse von selbst, auch wenn das Spiel geschlossen ist. So l\u00e4uft sie nicht voll. Bleib aber nicht zu lange weg: Ohne dich werden Manager traurig und arbeiten schlechter."
     m_Metadata:
       m_Items: []
   - m_Id: 9000002007040

@@ -6,7 +6,7 @@ using UnityEngine;
 public class BusinessState
 {
     public const int    LEVEL_TO_UNLOCK_NEXT     = 10;  // GDD 2.2: наступний бізнес після 10 рівня
-    public const double MANAGER_COLLECT_INTERVAL = 60;  // менеджер збирає касу раз на хвилину
+    public const double MANAGER_COLLECT_INTERVAL = 10;  // як часто менеджер забирає касу, поки гру відкрито
 
     // GDD 10.3: касу розширюють окремою покупкою, для кіоску "до 2000 за 300"
     private const double TILL_GROWTH     = 2;
@@ -99,7 +99,9 @@ public class BusinessState
         if (!hasManager || IsCashFrozen) return 0;
 
         _managerTimer += dt;
-        if (_managerTimer < MANAGER_COLLECT_INTERVAL) return 0;
+        // Повної каси менеджер не чекає: забирає, щойно наступні гроші не вмістяться
+        bool noRoom = cashRegister > 0 && cashRegister + IncomePerCycle > CashMax;
+        if (_managerTimer < MANAGER_COLLECT_INTERVAL && !noRoom) return 0;
         _managerTimer = 0;
         return TakeCash();
     }
@@ -140,23 +142,21 @@ public class BusinessState
     }
 
     // Дохід за час, коли гра була закрита. Без менеджера росте лише каса (до ліміту),
-    // з менеджером — каса щохвилини переноситься на рахунок, тож повертаємо зібране.
+    // з менеджером — каса одразу переноситься на рахунок, тож повертаємо зібране.
     public double ApplyOffline(double seconds)
     {
         if (!isUnlocked || seconds <= 0) return 0;
 
-        double perSecond = IsStopped ? 0 : IncomePerSecond;
         if (!hasManager || IsCashFrozen)
         {
-            AddToCash(perSecond * seconds);
+            AddToCash(IsStopped ? 0 : IncomePerSecond * seconds);
             return 0;
         }
 
-        // Каса обмежує те, скільки можна зібрати за один прихід менеджера.
-        // Якщо цикл довший за хвилину, за один прихід буває цілий цикл.
-        double interval = Math.Max(MANAGER_COLLECT_INTERVAL, data.cycleTime);
-        double perVisit = Math.Min(perSecond * interval, CashMax);
-        return TakeCash() + perVisit * (seconds / interval);
+        // З менеджером каса обмежує лише дохід за один цикл
+        double earned = IsStopped || data.cycleTime <= 0
+            ? 0 : Math.Min(IncomePerCycle, CashMax) * (seconds / data.cycleTime);
+        return TakeCash() + earned;
     }
 
     public double TakeCash()
