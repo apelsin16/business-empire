@@ -97,9 +97,9 @@ public class HeaderUI : MonoBehaviour
             _branchText.text = Loc.T("branch_money", gm.currentBranch.GetLocalizedName());
             _moneyText.text  = Loc.Money(gm.currentBranch.branchMoney);
         }
-        _totalText.text    = $"{Loc.T("total")} {Loc.Money(gm.GetTotalAssets())}";
+        _totalText.text    = $"{Loc.T("total")} {Loc.Money(gm.GetTotalMoney())}";
         _diamondsText.text = gm.diamonds.ToString();
-        _forbesText.text   = $"  Forbes #{gm.forbesRank}";
+        _forbesText.text   = $"  {Loc.T("nav_forbes")} #{gm.forbesRank}";
     }
 
     public static string FormatMoney(double amount)

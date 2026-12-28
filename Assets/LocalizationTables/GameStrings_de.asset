@@ -2346,6 +2346,186 @@ MonoBehaviour:
     m_Localized: "Datenschutzerkl\u00e4rung"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000002359296
+    m_Localized: "Mein Verm\u00f6gen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002363392
+    m_Localized: "Auf Branchenkonten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002367488
+    m_Localized: "Luxus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002371584
+    m_Localized: "Deine Dollar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002375680
+    m_Localized: "Unter \u201eFinanzen\u201c zahlst du Geld aus einer Branche aus und tauschst es in Dollar um. Alles, was du f\u00fcr Luxus ausgibst, bleibt in deinem Verm\u00f6gen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002379776
+    m_Localized: "Bauen in der Ukraine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002383872
+    m_Localized: "Garage und Hangar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002387968
+    m_Localized: "Immobilien im Ausland"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002392064
+    m_Localized: "Als N\u00e4chstes: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002396160
+    m_Localized: "Kaufen f\u00fcr {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002400256
+    m_Localized: "Geh\u00f6rt dir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002404352
+    m_Localized: "Fertig, alles deins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002408448
+    m_Localized: "Gl\u00fcckwunsch zum Kauf!\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002412544
+    m_Localized: "\u201eH\u00e4uschen\u201c mit 2000 m\u00b2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002416640
+    m_Localized: "Bescheiden: L\u00f6wen, Strau\u00dfe und ein Goldbrot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002420736
+    m_Localized: "Fundament"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002424832
+    m_Localized: "Mauern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002428928
+    m_Localized: "S\u00e4ulen, Kuppel und L\u00f6wen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002433024
+    m_Localized: "\u00dcberall Gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002437120
+    m_Localized: "Oldtimer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002441216
+    m_Localized: "Opa w\u00fcrde vor Freude weinen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002445312
+    m_Localized: "Opas alter Kleinwagen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002449408
+    m_Localized: "Rosa Cabrio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002453504
+    m_Localized: "Limousine der 1930er"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002457600
+    m_Localized: "Historischer Rennwagen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002461696
+    m_Localized: "Luxusautos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002465792
+    m_Localized: "Die Nachbarn gr\u00fc\u00dfen nicht mehr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002469888
+    m_Localized: "Roter Sportwagen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002473984
+    m_Localized: "Goldener Gel\u00e4ndewagen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002478080
+    m_Localized: "Hochzeitslimousine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002482176
+    m_Localized: "Hypercar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002486272
+    m_Localized: "Privatjet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002490368
+    m_Localized: "Ohne Stau zur Datscha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002494464
+    m_Localized: "Villa in Italien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002498560
+    m_Localized: "Seeblick und Pasta zu Mittag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002502656
+    m_Localized: "Villa in Miami"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002506752
+    m_Localized: "Flamingos inklusive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002510848
+    m_Localized: "Schloss in Frankreich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002514944
+    m_Localized: "Mit Lavendel und eigenem Wein"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002519040
+    m_Localized: "Burg in England"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002523136
+    m_Localized: "Mit Wachen, Schafen und Nebel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002527232
+    m_Localized: "Penthouse in New York"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002531328
+    m_Localized: "Wolkenkratzer zum Greifen nah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002535424
+    m_Localized: "Penthouse in Dubai"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002539520
+    m_Localized: "Das Kamel parkt kostenlos"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

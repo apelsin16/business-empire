@@ -67,6 +67,12 @@ public static class EventsMenu
         if (IsPlaying()) GameManager.Instance.AddDiamonds(10);
     }
 
+    [MenuItem("Бізнес по-українськи/Додати $100 млн на розкіш")]
+    static void AddDollars()
+    {
+        if (IsPlaying()) GameManager.Instance.AddDollars(100e6);
+    }
+
     [MenuItem("Бізнес по-українськи/Магазин/Забути покупки")]
     static void ForgetPurchases()
     {

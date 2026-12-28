@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
     public Synergies Synergies { get; private set; }
     public GameEvents Events { get; private set; }
     public Shop Shop { get; } = new Shop();
+    public Luxury Luxury { get; } = new Luxury();
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
@@ -193,16 +194,27 @@ public class GameManager : MonoBehaviour
         SaveSystem.Save(); // ПК / редактор
     }
 
-    // Сума рахунків відкритих гілок + власний, долари за курсом (для Forbes)
-    public double GetTotalAssets()
+    // ---- Багатство гравця в гривнях, долари за курсом ----
+
+    // Рахунки відкритих гілок
+    public double GetBranchMoney()
     {
-        double total = personalMoney + dollars * OwnAccount.DOLLAR_RATE;
+        double total = 0;
         if (branches != null)
             foreach (var branch in branches)
                 if (branch != null && branch.IsOpen)
                     total += branch.branchMoney;
         return total;
     }
+
+    // Власний рахунок
+    public double GetOwnMoney() => personalMoney + dollars * OwnAccount.DOLLAR_RATE;
+
+    // Усі гроші, які ще можна витратити
+    public double GetTotalMoney() => GetBranchMoney() + GetOwnMoney();
+
+    // Для рейтингу багатіїв: гроші й усе, що витрачено на розкіш
+    public double GetTotalAssets() => GetTotalMoney() + Luxury.State.spent * OwnAccount.DOLLAR_RATE;
 
     // Публічний метод для зовнішніх класів (Branch тощо)
     public void NotifyMoneyChanged() => OnMoneyChanged?.Invoke();
@@ -361,6 +373,23 @@ public class GameManager : MonoBehaviour
         NotifyLevelsChanged();
         SaveSystem.Save(); // гроші вже списано, тож зберігаємо одразу
         return true;
+    }
+
+    public bool BuyLuxury(LuxuryItem item)
+    {
+        if (Luxury.IsComplete(item) || dollars < Luxury.NextCost(item)) return false;
+        dollars -= Luxury.NextCost(item);
+        Luxury.Own(item);
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+        return true;
+    }
+
+    // Для меню перевірки: перевірити розкіш, не накопичуючи на неї
+    public void AddDollars(double amount)
+    {
+        dollars += amount;
+        NotifyMoneyChanged();
     }
 
     public void FinishTutorial()
