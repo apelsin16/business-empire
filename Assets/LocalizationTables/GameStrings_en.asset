@@ -2639,11 +2639,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000002658304
-    m_Localized: "Crimson jacket"
+    m_Localized: "Jacket"
     m_Metadata:
       m_Items: []
   - m_Id: 9000002662400
-    m_Localized: "Everyone respects you in it. Or fears you."
+    m_Localized: "A crimson one. Everyone respects you in it. Or fears you."
     m_Metadata:
       m_Items: []
   - m_Id: 9000002666496
