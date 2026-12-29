@@ -34,6 +34,7 @@ public class BusinessState
     // Бонуси синергій і подій, їх виставляє GameManager.RefreshBonuses
     public double incomeFactor      = 1;
     public double upgradeCostFactor = 1;
+    public double cashFactor        = 1; // знахідки збільшують і касу, інакше більший дохід у неї не вмістився б
 
     // Наслідки подій: до якого часу (unix), 0 = не діє
     public long stoppedUntil;
@@ -74,8 +75,9 @@ public class BusinessState
         }
     }
 
-    public double CashMax    => data.cashRegisterMax * Math.Pow(TILL_GROWTH, tillLevel);
-    public double TillCost   => CashMax * TILL_COST_SHARE;
+    private double OwnCashMax => data.cashRegisterMax * Math.Pow(TILL_GROWTH, tillLevel);
+    public double CashMax    => OwnCashMax * cashFactor;
+    public double TillCost   => OwnCashMax * TILL_COST_SHARE;
     public bool   IsCashFull => cashRegister >= CashMax;
 
     // "Кав'ярня «Друга кава»"; назву, що вже має лапки, у другі не беремо

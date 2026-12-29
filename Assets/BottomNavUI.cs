@@ -7,13 +7,17 @@ public class BottomNavUI : MonoBehaviour
 {
     public const float HEIGHT = 124f;
 
+    private const string FINDS = "nav_finds";
+    private const float  BADGE = 38f;
+
     // Порядок екранів у MainUI. Іконка: Resources/UI/nav_*, напис: ключ nav_* у GameStrings
     private static readonly string[] Items =
-        { "nav_business", "nav_managers", "nav_finances", "nav_forbes", "nav_profile" };
+        { "nav_business", "nav_managers", "nav_finances", FINDS, "nav_forbes", "nav_profile" };
 
     private GameObject[] _screens;
     private Image[] _icons;
     private TMP_Text[] _labels;
+    private TMP_Text _newFinds;
 
     public void Init(GameObject[] screens, int first)
     {
@@ -29,6 +33,37 @@ public class BottomNavUI : MonoBehaviour
 
         for (int i = 0; i < Items.Length; i++) BuildItem(i);
         ShowScreen(first);
+
+        GameManager.Instance.OnFindsChanged += RefreshNewFinds;
+        RefreshNewFinds();
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.OnFindsChanged -= RefreshNewFinds;
+    }
+
+    // Червоний кружок: скільки знахідок гравець ще не бачив у колекції
+    void BuildBadge(Transform item)
+    {
+        var badge = UIFactory.Create("New", item, typeof(Image));
+        badge.anchorMin = badge.anchorMax = new Vector2(0.5f, 1);
+        badge.sizeDelta        = new Vector2(BADGE, BADGE);
+        badge.anchoredPosition = new Vector2(36, -24);
+        UIFactory.Round(badge.GetComponent<Image>(), Theme.Alert, BADGE / 2);
+        badge.GetComponent<Image>().raycastTarget = false;
+
+        _newFinds = UIFactory.Title(badge, 25);
+        UIFactory.Stretch(_newFinds.rectTransform);
+        _newFinds.alignment = TextAlignmentOptions.Center;
+        _newFinds.color     = Color.white;
+    }
+
+    void RefreshNewFinds()
+    {
+        int unseen = GameManager.Instance.Finds.State.unseen;
+        _newFinds.transform.parent.gameObject.SetActive(unseen > 0);
+        _newFinds.text = unseen.ToString();
     }
 
     void BuildItem(int index)
@@ -51,6 +86,8 @@ public class BottomNavUI : MonoBehaviour
         _labels[index].text      = Loc.T(Items[index]);
         UIFactory.ShrinkToFit(_labels[index], 20);
         UIFactory.Top(_labels[index].rectTransform, 70, 38, 4, 4);
+
+        if (Items[index] == FINDS) BuildBadge(item);
     }
 
     public GameObject ShowScreen(int index)
@@ -63,6 +100,7 @@ public class BottomNavUI : MonoBehaviour
             _labels[i].color = active ? Theme.Accent : Theme.Muted;
             _labels[i].font  = active ? Theme.Bold : Theme.Regular;
         }
+        if (Items[index] == FINDS) GameManager.Instance.SeeFinds();
         return _screens[index];
     }
 }

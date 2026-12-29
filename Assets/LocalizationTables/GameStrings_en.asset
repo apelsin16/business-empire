@@ -2530,6 +2530,194 @@ MonoBehaviour:
     m_Localized: "Top #{0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000002547712
+    m_Localized: "Finds"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002551808
+    m_Localized: "Income from finds"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002555904
+    m_Localized: "Catch the goose courier on the business pictures. Each find adds {0}% to the income of all branches, the same one counts up to {1} times. A full set multiplies income by another {2}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002560000
+    m_Localized: "Income of all branches: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002564096
+    m_Localized: "+{0:0}% income in all branches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002568192
+    m_Localized: "Set complete!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002572288
+    m_Localized: "Another one, the bonus has grown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002576384
+    m_Localized: "Take it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002580480
+    m_Localized: "Income \u00d7{0} for {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002584576
+    m_Localized: "Income \u00d7{0}: {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002588672
+    m_Localized: "A goose is running with a parcel! Tap it before it gets away"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002592768
+    m_Localized: "Grandma\u2019s chest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002596864
+    m_Localized: "The wild nineties"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002600960
+    m_Localized: "The entrepreneur\u2019s desk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002605056
+    m_Localized: "Goose luck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002609152
+    m_Localized: "Clay bowl"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002613248
+    m_Localized: "It grinds everything down, even debts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002617344
+    m_Localized: "Rushnyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002621440
+    m_Localized: "An embroidered cloth to greet the dearest clients."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002625536
+    m_Localized: "Rolling pin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002629632
+    m_Localized: "The main argument in negotiations."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002633728
+    m_Localized: "Pickles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002637824
+    m_Localized: "A strategic reserve in case of a crisis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002641920
+    m_Localized: "Pager"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002646016
+    m_Localized: "Someone is still asking where the money is."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002650112
+    m_Localized: "Hand cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002654208
+    m_Localized: "The family\u2019s first logistics company."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002658304
+    m_Localized: "Jacket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002662400
+    m_Localized: "A crimson one. Everyone respects you in it. Or fears you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002666496
+    m_Localized: "Abacus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002670592
+    m_Localized: "Works without power or internet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002674688
+    m_Localized: "First hryvnia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002678784
+    m_Localized: "Earned honestly. Almost."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002682880
+    m_Localized: "Stamp"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002686976
+    m_Localized: "Nobody believes you without it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002691072
+    m_Localized: "Cactus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002695168
+    m_Localized: "Protects you from the computer and inspections."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002699264
+    m_Localized: "Lucky pen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002703360
+    m_Localized: "Signs only profitable contracts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002707456
+    m_Localized: "Golden egg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002711552
+    m_Localized: "The goose won\u2019t say how she did it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002715648
+    m_Localized: "Horseshoe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002719744
+    m_Localized: "Hangs over the door and guards the till."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002723840
+    m_Localized: "Pysanka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002727936
+    m_Localized: "Brings plenty all year round."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002732032
+    m_Localized: "Golden feather"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002736128
+    m_Localized: "It fell out for joy after the tax report."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -52,6 +52,18 @@ public class Branch : MonoBehaviour
         }
     }
 
+    // Дохід відкритих бізнесів разом
+    public double IncomePerSecond
+    {
+        get
+        {
+            double income = 0;
+            foreach (var business in Businesses)
+                if (business.isUnlocked && !business.IsStopped) income += business.IncomePerSecond;
+            return income;
+        }
+    }
+
     // Викликає GameManager для всіх гілок, незалежно від того, яка на екрані
     public void Tick(double dt)
     {

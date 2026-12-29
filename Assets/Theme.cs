@@ -32,6 +32,7 @@ public static class Theme
     public static readonly Color Money     = Hex("#FFC72C");
     public static readonly Color Accent    = Hex("#1B4FB4");
     public static readonly Color Positive  = Hex("#17663A");
+    public static readonly Color Alert     = Hex("#C9202F"); // кружок із числом нового
     public static readonly Color SignTop    = Hex("#FFDF7A"); // літери на вивісках
     public static readonly Color SignBottom = Hex("#F2A51E");
 
@@ -46,7 +47,7 @@ public static class Theme
     private const string LETTERS =
         "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя" +
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüßé" +
-        "0123456789 .,:;!?+-/%#()«»„“–—’'\"₴$№²";
+        "0123456789 .,:;!?+-×/%#()«»„“–—’'\"₴$№²";
 
     private static TMP_FontAsset _regular;
     private static TMP_FontAsset _bold;

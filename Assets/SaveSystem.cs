@@ -28,6 +28,7 @@ public static class SaveSystem
         public EventsState events;
         public ShopState shop;
         public LuxuryState luxury;
+        public FindsState finds;
         public List<BranchSave> branches = new List<BranchSave>();
     }
 
@@ -70,7 +71,8 @@ public static class SaveSystem
             freeBonus     = gm.HasFreeBonus,
             events        = gm.Events.State,
             shop          = gm.Shop.State,
-            luxury        = gm.Luxury.State
+            luxury        = gm.Luxury.State,
+            finds         = gm.Finds.State
         };
 
         foreach (var branch in gm.branches)
@@ -121,6 +123,7 @@ public static class SaveSystem
         gm.HasFreeBonus  = save.freeBonus;
         gm.Shop.Init(save.shop);
         gm.Luxury.Init(save.luxury);
+        gm.Finds.Init(save.finds);
 
         foreach (var branch in gm.branches)
         {
