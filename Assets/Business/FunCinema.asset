@@ -18,5 +18,5 @@ MonoBehaviour:
   cycleTime: 18
   unlockCost: 54000
   cashRegisterMax: 31000
-  managerHireCost: 130000
+  managerHireCost: 32000
   collectionCostPercent: 0.05
