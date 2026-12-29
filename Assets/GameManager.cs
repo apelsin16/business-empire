@@ -39,6 +39,7 @@ public class GameManager : MonoBehaviour
     public GameEvents Events { get; private set; }
     public Shop Shop { get; } = new Shop();
     public Luxury Luxury { get; } = new Luxury();
+    public Finds Finds { get; } = new Finds();
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
@@ -51,9 +52,11 @@ public class GameManager : MonoBehaviour
     public event Action OnMoneyChanged;
     public event Action OnDiamondsChanged;
     public event Action OnBranchChanged;
+    public event Action OnFindsChanged;
 
     private float _eventTimer = -5f; // даємо гравцю роздивитися після запуску
     private float _saveTimer = 0f;
+    private bool _boosted; // чи враховано зараз прискорення з пакунка
     private const float AUTO_SAVE_INTERVAL = 30f;
 
     // GDD 5.4: офлайн-дохід накопичується максимум 4 години
@@ -105,6 +108,7 @@ public class GameManager : MonoBehaviour
         {
             _eventTimer = 0f;
             if (Events.Tick(Now)) OnEventsChanged();
+            if (_boosted && !Finds.IsBoosted(Now)) NotifyLevelsChanged();
         }
 
         foreach (var branch in branches)
@@ -174,7 +178,7 @@ public class GameManager : MonoBehaviour
         _offline = new OfflineIncome { seconds = seconds };
         while (from < to)
         {
-            long next = Events.NextExpiry(from, to);
+            long next = Finds.NextExpiry(from, Events.NextExpiry(from, to));
             RefreshBonuses(from);
             foreach (var branch in branches)
                 if (branch != null) _offline.Add(branch, branch.ApplyOffline(next - from));
@@ -230,6 +234,35 @@ public class GameManager : MonoBehaviour
     {
         Synergies.Refresh();
         Events.ApplyEffects(now);
+
+        _boosted = Finds.IsBoosted(now);
+        double factor = Finds.IncomeFactor(now);
+        foreach (var branch in branches)
+            foreach (var business in branch.Businesses)
+            {
+                business.incomeFactor *= factor;
+                business.cashFactor    = factor;
+            }
+    }
+
+    // ---- Знахідки ----
+
+    // Гравець зловив посильного. Гроші йдуть на рахунок гілки, відкритої на екрані "Бізнеси"
+    public Parcel OpenParcel()
+    {
+        var parcel = Finds.Open(Now, currentBranch.IncomePerSecond);
+        if (parcel.kind == ParcelKind.Cash) currentBranch.AddMoney(parcel.cash);
+        else NotifyLevelsChanged(); // дохід змінився
+        OnFindsChanged?.Invoke();
+        SaveSystem.Save();
+        return parcel;
+    }
+
+    // Гравець відкрив колекцію
+    public void SeeFinds()
+    {
+        Finds.State.unseen = 0;
+        OnFindsChanged?.Invoke();
     }
 
     // ---- Випадкові події ----

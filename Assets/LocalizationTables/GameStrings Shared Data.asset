@@ -2527,6 +2527,194 @@ MonoBehaviour:
     m_Key: rich_rank
     m_Metadata:
       m_Items: []
+  - m_Id: 9000002547712
+    m_Key: nav_finds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002551808
+    m_Key: finds_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002555904
+    m_Key: finds_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002560000
+    m_Key: finds_income
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002564096
+    m_Key: finds_bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002568192
+    m_Key: finds_set_complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002572288
+    m_Key: finds_again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002576384
+    m_Key: finds_take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002580480
+    m_Key: finds_boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002584576
+    m_Key: finds_boost_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002588672
+    m_Key: courier_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002592768
+    m_Key: finds_set_grandma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002596864
+    m_Key: finds_set_nineties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002600960
+    m_Key: finds_set_entrepreneur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002605056
+    m_Key: finds_set_goose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002609152
+    m_Key: find_makitra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002613248
+    m_Key: find_makitra_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002617344
+    m_Key: find_rushnyk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002621440
+    m_Key: find_rushnyk_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002625536
+    m_Key: find_kachalka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002629632
+    m_Key: find_kachalka_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002633728
+    m_Key: find_ohirky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002637824
+    m_Key: find_ohirky_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002641920
+    m_Key: find_peidzher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002646016
+    m_Key: find_peidzher_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002650112
+    m_Key: find_kravchuchka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002654208
+    m_Key: find_kravchuchka_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002658304
+    m_Key: find_pidzhak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002662400
+    m_Key: find_pidzhak_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002666496
+    m_Key: find_rakhivnytsia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002670592
+    m_Key: find_rakhivnytsia_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002674688
+    m_Key: find_hryvnia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002678784
+    m_Key: find_hryvnia_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002682880
+    m_Key: find_pechatka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002686976
+    m_Key: find_pechatka_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002691072
+    m_Key: find_kaktus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002695168
+    m_Key: find_kaktus_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002699264
+    m_Key: find_ruchka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002703360
+    m_Key: find_ruchka_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002707456
+    m_Key: find_yaitse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002711552
+    m_Key: find_yaitse_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002715648
+    m_Key: find_pidkova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002719744
+    m_Key: find_pidkova_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002723840
+    m_Key: find_pysanka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002727936
+    m_Key: find_pysanka_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002732032
+    m_Key: find_pero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002736128
+    m_Key: find_pero_text
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

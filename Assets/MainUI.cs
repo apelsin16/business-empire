@@ -10,7 +10,7 @@ public class MainUI : MonoBehaviour
     public  const int BUSINESS_SCREEN = 0;
     public  const int MANAGERS_SCREEN = 1;
     public  const int FINANCES_SCREEN = 2;
-    private const int PROFILE_SCREEN  = 4;
+    private const int PROFILE_SCREEN  = 5;
 
     private BottomNavUI _nav;
 
@@ -52,6 +52,7 @@ public class MainUI : MonoBehaviour
             Screen<BranchUI>(),
             Screen<ManagersScreenUI>(),
             Screen<FinancesScreenUI>(),
+            Screen<FindsScreenUI>(),
             Screen<ForbesScreenUI>(),
             Screen<ProfileScreenUI>()
         };

@@ -2530,6 +2530,194 @@ MonoBehaviour:
     m_Localized: "Top #{0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 9000002547712
+    m_Localized: "Funde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002551808
+    m_Localized: "Einnahmen durch Funde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002555904
+    m_Localized: "Fang den G\u00e4nseboten auf den Bildern der Betriebe. Jeder Fund bringt allen Branchen {0} % mehr Einnahmen, derselbe z\u00e4hlt bis zu {1}-mal. Ein volles Set multipliziert die Einnahmen noch einmal mit {2}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002560000
+    m_Localized: "Einnahmen aller Branchen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002564096
+    m_Localized: "+{0:0} % Einnahmen in allen Branchen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002568192
+    m_Localized: "Set vollst\u00e4ndig!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002572288
+    m_Localized: "Noch einmal derselbe, der Bonus w\u00e4chst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002576384
+    m_Localized: "Mitnehmen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002580480
+    m_Localized: "Einnahmen \u00d7{0} f\u00fcr {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002584576
+    m_Localized: "\u00d7{0} noch {1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002588672
+    m_Localized: "Da rennt eine Gans mit einem Paket! Tippe sie an, bevor sie weg ist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002592768
+    m_Localized: "Omas Truhe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002596864
+    m_Localized: "Die wilden Neunziger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002600960
+    m_Localized: "Der Schreibtisch des Chefs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002605056
+    m_Localized: "G\u00e4nsegl\u00fcck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002609152
+    m_Localized: "Tonsch\u00fcssel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002613248
+    m_Localized: "Sie zerreibt alles, sogar Schulden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002617344
+    m_Localized: "Ruschnyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002621440
+    m_Localized: "Ein besticktes Tuch f\u00fcr die liebsten Kunden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002625536
+    m_Localized: "Nudelholz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002629632
+    m_Localized: "Das beste Argument in Verhandlungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002633728
+    m_Localized: "Gurken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002637824
+    m_Localized: "Die strategische Reserve f\u00fcr Krisenzeiten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002641920
+    m_Localized: "Pager"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002646016
+    m_Localized: "Jemand fragt immer noch, wo das Geld ist."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002650112
+    m_Localized: "Sackkarre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002654208
+    m_Localized: "Die erste Spedition der Familie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002658304
+    m_Localized: "Himbeerrotes Sakko"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002662400
+    m_Localized: "Darin respektieren dich alle. Oder sie f\u00fcrchten dich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002666496
+    m_Localized: "Abakus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002670592
+    m_Localized: "L\u00e4uft ohne Strom und Internet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002674688
+    m_Localized: "Erste Hrywnja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002678784
+    m_Localized: "Ehrlich verdient. Fast."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002682880
+    m_Localized: "Stempel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002686976
+    m_Localized: "Ohne ihn glaubt dir keiner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002691072
+    m_Localized: "Kaktus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002695168
+    m_Localized: "Sch\u00fctzt vor dem Computer und vor Kontrollen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002699264
+    m_Localized: "Gl\u00fccksstift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002703360
+    m_Localized: "Unterschreibt nur gute Vertr\u00e4ge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002707456
+    m_Localized: "Goldenes Ei"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002711552
+    m_Localized: "Die Gans verr\u00e4t nicht, wie sie das gemacht hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002715648
+    m_Localized: "Hufeisen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002719744
+    m_Localized: "H\u00e4ngt \u00fcber der T\u00fcr und h\u00e4lt die Kasse zusammen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002723840
+    m_Localized: "Pysanka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002727936
+    m_Localized: "Bringt das ganze Jahr Wohlstand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002732032
+    m_Localized: "Goldene Feder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002736128
+    m_Localized: "Vor Freude nach dem Bericht ausgefallen."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

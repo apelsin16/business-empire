@@ -36,6 +36,7 @@ public class BranchUI : MonoBehaviour
         listArea.offsetMax = new Vector2(0, -TABS_HEIGHT);
         _list = UIFactory.ScrollList(listArea);
         _synergies = SynergiesUI.Create(_list);
+        Courier.Create(listArea, _cards);
 
         int current = System.Array.IndexOf(_branches, GameManager.Instance.currentBranch);
         ShowBranch(current);
