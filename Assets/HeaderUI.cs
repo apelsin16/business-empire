@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Шапка: гроші відкритої гілки, усі гроші разом, алмази і місце у Forbes
+// Шапка: гроші відкритої гілки, усі гроші разом, діаманти і місце серед багатіїв
 public class HeaderUI : MonoBehaviour
 {
     public const float HEIGHT = 162f;
@@ -97,9 +97,9 @@ public class HeaderUI : MonoBehaviour
             _branchText.text = Loc.T("branch_money", gm.currentBranch.GetLocalizedName());
             _moneyText.text  = Loc.Money(gm.currentBranch.branchMoney);
         }
-        _totalText.text    = $"{Loc.T("total")} {Loc.Money(gm.GetTotalAssets())}";
+        _totalText.text    = $"{Loc.T("total")} {Loc.Money(gm.GetTotalMoney())}";
         _diamondsText.text = gm.diamonds.ToString();
-        _forbesText.text   = $"  Forbes #{gm.forbesRank}";
+        _forbesText.text   = "  " + Loc.T("rich_rank", gm.forbesRank);
     }
 
     public static string FormatMoney(double amount)

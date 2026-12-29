@@ -455,7 +455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000421888
-    m_Localized: "The Forbes ranking is coming in a later version"
+    m_Localized: "The Rich list ranking is coming in a later version"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000425984
@@ -471,7 +471,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000438272
-    m_Localized: "Forbes"
+    m_Localized: "Rich list"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
@@ -2344,6 +2344,190 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002355200
     m_Localized: "Privacy policy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002359296
+    m_Localized: "My assets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002363392
+    m_Localized: "On branch accounts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002367488
+    m_Localized: "Luxury"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002371584
+    m_Localized: "Your dollars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002375680
+    m_Localized: "Withdraw money from a branch and exchange it for dollars in \u201cFinances\u201d. Everything you spend on luxury stays in your assets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002379776
+    m_Localized: "Building in Ukraine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002383872
+    m_Localized: "Garage and hangar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002387968
+    m_Localized: "Homes abroad"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002392064
+    m_Localized: "Next: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002396160
+    m_Localized: "Buy for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002400256
+    m_Localized: "It is yours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002404352
+    m_Localized: "Complete, all yours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002408448
+    m_Localized: "Congratulations on your purchase!\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002412544
+    m_Localized: "A 2000 m\u00b2 \u201ccottage\u201d"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002416640
+    m_Localized: "Modest: lions, ostriches and a golden loaf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002420736
+    m_Localized: "Foundation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002424832
+    m_Localized: "Walls"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002428928
+    m_Localized: "Columns, a dome and lions"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002433024
+    m_Localized: "Gold everywhere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002437120
+    m_Localized: "Vintage cars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002441216
+    m_Localized: "Grandpa would cry with joy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002445312
+    m_Localized: "Grandpa\u2019s old runabout"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002449408
+    m_Localized: "Pink convertible"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002453504
+    m_Localized: "1930s limousine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002457600
+    m_Localized: "Vintage racing car"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002461696
+    m_Localized: "Luxury cars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002465792
+    m_Localized: "The neighbours no longer say hello"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002469888
+    m_Localized: "Red sports car"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002473984
+    m_Localized: "Golden SUV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002478080
+    m_Localized: "Wedding limousine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002482176
+    m_Localized: "Hypercar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002486272
+    m_Localized: "Private jet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002490368
+    m_Localized: "No more traffic on the way to the dacha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002494464
+    m_Localized: "Villa in Italy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002498560
+    m_Localized: "A lake view and pasta for lunch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002502656
+    m_Localized: "Villa in Miami"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002506752
+    m_Localized: "Flamingos included"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002510848
+    m_Localized: "Castle in France"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002514944
+    m_Localized: "With lavender and its own wine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002519040
+    m_Localized: "Castle in England"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002523136
+    m_Localized: "With guards, sheep and fog"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002527232
+    m_Localized: "Penthouse in New York"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002531328
+    m_Localized: "Skyscrapers within arm\u2019s reach"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002535424
+    m_Localized: "Penthouse in Dubai"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002539520
+    m_Localized: "The camel parks for free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002543616
+    m_Localized: "Top #{0}"
     m_Metadata:
       m_Items: []
   references:
