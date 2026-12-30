@@ -18,11 +18,12 @@ public class GameManager : MonoBehaviour
     // Бабусин спадок: перші гроші обраної гілки
     public const double INHERITANCE = 10000;
 
-    // У доларах: друга гілка коштує 20K, кожна наступна втричі дорожча — хоч би яку відкривали
-    private const double SECOND_BRANCH_COST = 20000;
-    private const double BRANCH_COST_GROWTH = 3;
+    // Скільки доларів коштує друга, третя … дванадцята гілка, хоч би яку відкривали. Підібрано розрахунком: три гілки
+    // в перший день, далі нова що день-два, остання приблизно на 17-й день
+    private static readonly double[] BranchCosts =
+        { 20e3, 30e3, 1e6, 30e6, 1e9, 10e9, 30e9, 70e9, 150e9, 250e9, 400e9 };
 
-    public double NextBranchCost => SECOND_BRANCH_COST * Math.Pow(BRANCH_COST_GROWTH, OpenBranchCount - 1);
+    public double NextBranchCost => BranchCosts[Math.Max(0, Math.Min(OpenBranchCount, BranchCosts.Length) - 1)];
 
     public int OpenBranchCount
     {

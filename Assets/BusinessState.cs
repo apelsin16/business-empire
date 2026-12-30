@@ -7,7 +7,7 @@ public class BusinessState
 {
     public const int    LEVEL_TO_UNLOCK_NEXT     = 10;  // GDD 2.2: наступний бізнес після 10 рівня
     public const int    MAX_LEVEL                = 25;  // далі бізнес не росте: він легендарний
-    public const double LEGENDARY_BONUS          = 0.5; // +50% до доходу; з ним гра з межею триває стільки ж, скільки без неї
+    public const double LEGENDARY_BONUS          = 0.5; // +50% до доходу; від нього залежить темп, див. GameManager.BranchCosts
     public const double MANAGER_COLLECT_INTERVAL = 10;  // як часто менеджер забирає касу, поки гру відкрито
 
     // GDD 10.3: касу розширюють окремою покупкою, для кіоску "до 2000 за 300"
