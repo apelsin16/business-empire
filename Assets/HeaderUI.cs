@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Шапка: гроші відкритої гілки, усі гроші разом, діаманти і місце серед багатіїв
+// Шапка: гроші відкритої гілки, усі гроші разом, діаманти, місце серед багатіїв і налаштування
 public class HeaderUI : MonoBehaviour
 {
     public const float HEIGHT = 162f;
@@ -10,6 +10,8 @@ public class HeaderUI : MonoBehaviour
     public const string SHOP = "ShopButton";
 
     private const float SIDE = 36f;
+    private const float GEAR = 88f;
+    private const float GEAR_GAP = 22f;
 
     private TMP_Text _branchText;
     private TMP_Text _moneyText;
@@ -25,6 +27,8 @@ public class HeaderUI : MonoBehaviour
         background.offsetMax = new Vector2(MainUI.BLEED, MainUI.BLEED);
         background.GetComponent<Image>().color = Theme.Ink;
 
+        BuildGear();
+
         var top = Row(12, 42);
         _branchText = Text(top, 32, 0, Theme.OnInk);
         UIFactory.ShrinkToFit(_branchText, 22);
@@ -35,6 +39,21 @@ public class HeaderUI : MonoBehaviour
         _moneyText = Text(bottom, 77, 0, Theme.Money);
         _moneyText.font = Theme.Bold;
         _totalText = Text(bottom, 32, UIFactory.AUTO, Theme.OnInk);
+    }
+
+    void BuildGear()
+    {
+        var button = UIFactory.Create("SettingsButton", transform, typeof(Image), typeof(Button));
+        button.anchorMin = button.anchorMax = button.pivot = new Vector2(1, 0.5f);
+        button.anchoredPosition = new Vector2(-SIDE, 0);
+        button.sizeDelta        = new Vector2(GEAR, GEAR);
+        UIFactory.Round(button.GetComponent<Image>(), Theme.Tab, 30);
+        button.GetComponent<Button>().onClick.AddListener(SettingsPopup.Show);
+
+        var icon = UIFactory.Create("Icon", button, typeof(Image));
+        icon.sizeDelta = new Vector2(56, 56);
+        icon.GetComponent<Image>().sprite        = Theme.Icon("gear");
+        icon.GetComponent<Image>().raycastTarget = false;
     }
 
     // Лічильник діамантів відкриває магазин
@@ -74,7 +93,7 @@ public class HeaderUI : MonoBehaviour
     RectTransform Row(float top, float height)
     {
         var row = UIFactory.Create("Row", transform, typeof(HorizontalLayoutGroup));
-        UIFactory.Top(row, top, height, SIDE, SIDE);
+        UIFactory.Top(row, top, height, SIDE, SIDE + GEAR + GEAR_GAP);
         var layout = row.GetComponent<HorizontalLayoutGroup>();
         layout.spacing = 12;
         layout.childForceExpandWidth = false;

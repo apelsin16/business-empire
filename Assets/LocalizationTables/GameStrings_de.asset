@@ -271,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000229376
-    m_Localized: "{0}: Keine Feuerl\u00F6scher gefunden! Du kannst sie im Profil kaufen."
+    m_Localized: "{0}: Keine Feuerl\u00f6scher gefunden! Du kannst sie unter \u201eSchutz\u201c kaufen."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000237568
@@ -475,7 +475,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
-    m_Localized: "Profil"
+    m_Localized: "Einstellungen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000001
+    m_Localized: "Schutz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000002
+    m_Localized: "So sch\u00fctzt du dich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000003
+    m_Localized: "Zur\u00fcck zur Kontrolle"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000446464
