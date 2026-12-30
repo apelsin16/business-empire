@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 // Вікно налаштувань за шестірнею в шапці: мова, повтор навчання, політика конфіденційності
 public static class SettingsPopup
@@ -12,12 +13,14 @@ public static class SettingsPopup
         var main = Object.FindFirstObjectByType<MainUI>();
 
         UIFactory.PopupTitle(panel, Loc.T("settings_title"));
-        LanguageUI.Create(panel, () =>
+        var language = LanguageUI.Create(panel, () =>
         {
             Object.Destroy(root);
             main.Rebuild();
             Show(); // те саме вікно вже новою мовою
         });
+        // У вікні свої поля, другі лише звужують кнопки
+        language.GetComponent<VerticalLayoutGroup>().padding = new RectOffset();
 
         QuietButton(panel, "tutorial_repeat", () =>
         {

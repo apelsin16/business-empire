@@ -38,6 +38,7 @@ public class HeaderUI : MonoBehaviour
         var bottom = Row(58, 88);
         _moneyText = Text(bottom, 77, 0, Theme.Money);
         _moneyText.font = Theme.Bold;
+        UIFactory.ShrinkToFit(_moneyText, 48);
         _totalText = Text(bottom, 32, UIFactory.AUTO, Theme.OnInk);
     }
 
