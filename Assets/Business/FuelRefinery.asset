@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: FuelRefinery
   m_EditorClassIdentifier: 
   businessName: fuel_refinery
-  baseIncome: 11000
-  upgradeCost: 660000
+  baseIncome: 2900
+  customerCost: 720000
+  customerCostGrowth: 1.12
+  targets: 0a000000190000003200000064000000
   cycleTime: 10
-  unlockCost: 3500000
-  cashRegisterMax: 440000
-  managerHireCost: 670000
+  unlockCost: 2400000
+  cashRegisterMax: 290000
+  managerHireCost: 120000
   collectionCostPercent: 0.05

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ITStartup
   m_EditorClassIdentifier: 
   businessName: it_startup
-  baseIncome: 2200
-  upgradeCost: 45000
+  baseIncome: 1800
+  customerCost: 7500
+  customerCostGrowth: 1.08
+  targets: 14000000320000006400000096000000
   cycleTime: 60
-  unlockCost: 150000
-  cashRegisterMax: 100000
-  managerHireCost: 88000
+  unlockCost: 25000
+  cashRegisterMax: 180000
+  managerHireCost: 9400
   collectionCostPercent: 0.05

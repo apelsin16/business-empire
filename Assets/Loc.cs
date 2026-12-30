@@ -8,6 +8,16 @@ public static class Loc
 
     public static string T(string key, params object[] args) => string.Format(T(key), args);
 
+    // "1 клієнт", "3 клієнти", "20 клієнтів"; в англійській і німецькій форми _few і _many однакові
+    public static string Customers(int count)
+    {
+        int tens = count % 100, ones = count % 10;
+        bool ukrainian = Language.Current == "uk";
+        string form = (ukrainian ? ones == 1 && tens != 11 : count == 1) ? "one"
+            : ukrainian && ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? "few" : "many";
+        return T("customers_" + form, count);
+    }
+
     // Час, що лишився: "2 дн 5 год" або "1 год 20 хв"
     public static string Duration(long seconds)
     {

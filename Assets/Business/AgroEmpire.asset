@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: AgroEmpire
   m_EditorClassIdentifier: 
   businessName: agro_empire
-  baseIncome: 4000000
-  upgradeCost: 300000000
+  baseIncome: 340000
+  customerCost: 82000000
+  customerCostGrowth: 1.2
+  targets: 0a000000140000002300000032000000
   cycleTime: 120
-  unlockCost: 1200000000
-  cashRegisterMax: 120000000
-  managerHireCost: 100000000
+  unlockCost: 230000000
+  cashRegisterMax: 34000000
+  managerHireCost: 1400000
   collectionCostPercent: 0.05

@@ -5,12 +5,15 @@ using UnityEngine;
 // панелі знищуються при зміні таба, а бізнес має працювати далі.
 public class BusinessState
 {
-    public const int    LEVEL_TO_UNLOCK_NEXT     = 10;  // GDD 2.2: наступний бізнес після 10 рівня
+    // У скільки разів росте дохід на кожній цілі. Від цього залежить темп, див. GameManager.BranchCosts
+    public static readonly double[] TargetFactors = { 2, 2, 3, 3 };
+
     public const double MANAGER_COLLECT_INTERVAL = 10;  // як часто менеджер забирає касу, поки гру відкрито
 
     // GDD 10.3: касу розширюють окремою покупкою, для кіоску "до 2000 за 300"
     private const double TILL_GROWTH     = 2;
     private const double TILL_COST_SHARE = 0.3; // частка від поточного розміру каси
+    private const double TILL_CUSTOMERS  = 10;  // на стількох клієнтів розрахована каса, від якої починає бізнес
 
     // Премія: дохід за стільки секунд, але не менше за мінімум (GDD 10.3 і 10.5)
     private const double SAD_BONUS_SECONDS    = 5 * 60;
@@ -25,7 +28,7 @@ public class BusinessState
     public string signName; // назва на вивісці, своя в кожного гравця
 
     public bool   isUnlocked;
-    public int    level = 1;
+    public int    customers = 1;
     public double cashRegister;
     public bool   hasManager;
     public ManagerMood mood;
@@ -33,7 +36,7 @@ public class BusinessState
 
     // Бонуси синергій і подій, їх виставляє GameManager.RefreshBonuses
     public double incomeFactor      = 1;
-    public double upgradeCostFactor = 1;
+    public double customerCostFactor = 1;
     public double cashFactor        = 1; // знахідки збільшують і касу, інакше більший дохід у неї не вмістився б
 
     // Наслідки подій: до якого часу (unix), 0 = не діє
@@ -53,13 +56,77 @@ public class BusinessState
         signName  = BusinessNames.Pick(data.businessName);
     }
 
+    // ---- Клієнти й цілі ----
+
+    public int FirstTarget  => data.targets[0];
+    public int MaxCustomers => data.targets[data.targets.Length - 1];
+
+    // Скільки цілей уже досягнуто
+    public int TargetsReached
+    {
+        get
+        {
+            int count = 0;
+            while (count < data.targets.Length && customers >= data.targets[count]) count++;
+            return count;
+        }
+    }
+
+    // Усі цілі досягнуто, далі бізнес не росте
+    public bool IsLegendary => isUnlocked && customers >= MaxCustomers;
+
+    // Скільки шляху від попередньої цілі до наступної пройдено, 0…1
+    public double TargetProgress
+    {
+        get
+        {
+            int reached = TargetsReached;
+            if (reached == data.targets.Length) return 1;
+            double from = reached > 0 ? data.targets[reached - 1] : 0;
+            return (customers - from) / (data.targets[reached] - from);
+        }
+    }
+
+    private double TargetFactor
+    {
+        get
+        {
+            double factor = 1;
+            for (int i = TargetsReached - 1; i >= 0; i--) factor *= TargetFactors[i];
+            return factor;
+        }
+    }
+
+    // Кожен клієнт дорожчий за попереднього, тож ціна гурту — сума геометричної прогресії
+    public double CustomersCost(int count) => NextCustomerCost
+        * (Math.Pow(data.customerCostGrowth, count) - 1) / (data.customerCostGrowth - 1);
+
+    private double NextCustomerCost =>
+        data.customerCost * Math.Pow(data.customerCostGrowth, customers) * customerCostFactor;
+
+    // На скількох клієнтів вистачить грошей
+    public int AffordableCustomers(double money)
+    {
+        double growth = data.customerCostGrowth;
+        double count  = Math.Floor(Math.Log(1 + money * (growth - 1) / NextCustomerCost) / Math.Log(growth));
+        int result = (int)Math.Min(MaxCustomers - customers, Math.Max(0, count));
+        if (result > 0 && CustomersCost(result) > money) result--; // похибка логарифма
+        return result;
+    }
+
+    // ---- Дохід ----
+
+    // Без синергій, подій і настрою менеджера: від нього рахують штрафи
+    public double BaseIncomePerSecond => data.cycleTime > 0 ? OwnIncomePerCycle / data.cycleTime : 0;
+
+    private double OwnIncomePerCycle => data.baseIncome * customers * TargetFactor;
+
     // Дохід, коли менеджер задоволений
-    private double FullIncomePerCycle => data.baseIncome * level * incomeFactor;
+    private double FullIncomePerCycle => OwnIncomePerCycle * incomeFactor;
 
     public double IncomePerCycle  => FullIncomePerCycle * (hasManager ? ManagerMoods.IncomeFactor(mood) : 1);
     public double IncomePerSecond => data.cycleTime > 0 ? IncomePerCycle / data.cycleTime : 0;
-    public double UpgradeCost     => data.upgradeCost * level * upgradeCostFactor;
-    public double ManagerCost     => data.managerHireCost * level;
+    public double ManagerCost     => data.managerHireCost * customers;
 
     public bool NeedsBonus => isUnlocked && hasManager && mood >= ManagerMood.Sad;
 
@@ -75,7 +142,9 @@ public class BusinessState
         }
     }
 
-    private double OwnCashMax => data.cashRegisterMax * Math.Pow(TILL_GROWTH, tillLevel);
+    // Росте разом із доходом, інакше після кількох цілей він у касу не вмістився б
+    private double OwnCashMax => data.cashRegisterMax * Math.Max(1, customers / TILL_CUSTOMERS)
+        * TargetFactor * Math.Pow(TILL_GROWTH, tillLevel);
     public double CashMax    => OwnCashMax * cashFactor;
     public double TillCost   => OwnCashMax * TILL_COST_SHARE;
     public bool   IsCashFull => cashRegister >= CashMax;

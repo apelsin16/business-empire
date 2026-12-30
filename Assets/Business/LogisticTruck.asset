@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: LogisticTruck
   m_EditorClassIdentifier: 
   businessName: logistic_truck
-  baseIncome: 450
-  upgradeCost: 9000
+  baseIncome: 360
+  customerCost: 6000
+  customerCostGrowth: 1.08
+  targets: 14000000320000006400000096000000
   cycleTime: 15
-  unlockCost: 45000
-  cashRegisterMax: 20000
-  managerHireCost: 25000
+  unlockCost: 20000
+  cashRegisterMax: 36000
+  managerHireCost: 7500
   collectionCostPercent: 0.05

@@ -4,25 +4,25 @@ using System.Collections.Generic;
 public enum SynergyEffect
 {
     Income,      // більше доходу цільової гілки
-    UpgradeCost, // дешевші апгрейди в усіх гілках
+    CustomerCost, // дешевші клієнти в усіх гілках
     TransferTax, // менший податок на перекази
     Fines        // менші штрафи від перевірок
 }
 
 public class Synergy
 {
-    public readonly string[] sourceBranches; // branchNameKey; рівня має досягти кожна
-    public readonly int requiredLevel;
+    public readonly string[] sourceBranches; // branchNameKey; стільки клієнтів має зібрати кожна
+    public readonly int requiredCustomers;
     public readonly SynergyEffect effect;
     public readonly double value;            // 0.2 = 20%
     public readonly string textKey;          // опис бонусу в GameStrings
     public readonly string[] targetBranches; // лише для Income
 
-    public Synergy(string[] sourceBranches, int requiredLevel, SynergyEffect effect, double value,
+    public Synergy(string[] sourceBranches, int requiredCustomers, SynergyEffect effect, double value,
                    string textKey, params string[] targetBranches)
     {
         this.sourceBranches = sourceBranches;
-        this.requiredLevel  = requiredLevel;
+        this.requiredCustomers  = requiredCustomers;
         this.effect         = effect;
         this.value          = value;
         this.textKey        = textKey;
@@ -30,7 +30,7 @@ public class Synergy
     }
 }
 
-// Бонуси між гілками (GDD 4 і 11.7). Рівень гілки — сума рівнів її відкритих бізнесів.
+// Бонуси між гілками (GDD 4 і 11.7). Рахуються клієнти всіх відкритих бізнесів гілки.
 public class Synergies
 {
     private const string FOOD = "branch_food", TRADE = "branch_trade", BEAUTY = "branch_beauty",
@@ -39,18 +39,18 @@ public class Synergies
 
     public static readonly Synergy[] All =
     {
-        Income(0.20, 5, new[] { LOGISTICS },      FOOD, TRADE),
-        Income(0.30, 5, new[] { FUEL },           LOGISTICS),
-        Income(0.25, 5, new[] { FOOD, HOTELS },   FOOD, HOTELS),
-        Income(0.15, 8, new[] { TRADE },          PRODUCTION),
-        Income(0.20, 6, new[] { BEAUTY, HOTELS }, BEAUTY, HOTELS),
-        new Synergy(new[] { IT }, 3, SynergyEffect.UpgradeCost, 0.15, "synergy_upgrade_cost"),
-        new Synergy(new[] { IT }, 5, SynergyEffect.Fines,       0.15, "synergy_fines"),
-        new Synergy(new[] { IT }, 7, SynergyEffect.TransferTax, 0.10, "synergy_transfer_tax"),
+        Income(0.20, 50, new[] { LOGISTICS },      FOOD, TRADE),
+        Income(0.30, 50, new[] { FUEL },           LOGISTICS),
+        Income(0.25, 50, new[] { FOOD, HOTELS },   FOOD, HOTELS),
+        Income(0.15, 80, new[] { TRADE },          PRODUCTION),
+        Income(0.20, 60, new[] { BEAUTY, HOTELS }, BEAUTY, HOTELS),
+        new Synergy(new[] { IT }, 30, SynergyEffect.CustomerCost, 0.15, "synergy_upgrade_cost"),
+        new Synergy(new[] { IT }, 50, SynergyEffect.Fines,       0.15, "synergy_fines"),
+        new Synergy(new[] { IT }, 70, SynergyEffect.TransferTax, 0.10, "synergy_transfer_tax"),
     };
 
-    static Synergy Income(double value, int level, string[] sources, params string[] targets) =>
-        new Synergy(sources, level, SynergyEffect.Income, value, "synergy_income", targets);
+    static Synergy Income(double value, int customers, string[] sources, params string[] targets) =>
+        new Synergy(sources, customers, SynergyEffect.Income, value, "synergy_income", targets);
 
     private readonly IReadOnlyList<Branch> _branches;
 
@@ -71,20 +71,20 @@ public class Synergies
     }
 
     // Якщо гілок кілька, рахується найслабша
-    public int GetSourceLevel(Synergy synergy)
+    public int GetSourceCustomers(Synergy synergy)
     {
-        int level = int.MaxValue;
+        int customers = int.MaxValue;
         foreach (var key in synergy.sourceBranches)
-            level = Math.Min(level, FindBranch(key)?.Level ?? 0);
-        return level;
+            customers = Math.Min(customers, FindBranch(key)?.Customers ?? 0);
+        return customers;
     }
 
-    public bool IsActive(Synergy synergy) => GetSourceLevel(synergy) >= synergy.requiredLevel;
+    public bool IsActive(Synergy synergy) => GetSourceCustomers(synergy) >= synergy.requiredCustomers;
 
     // Викликає GameManager.RefreshBonuses
     public void Refresh()
     {
-        double upgradeCost = 1;
+        double customerCost = 1;
         double tax = 1;
         double fines = 1;
         var income = new Dictionary<string, double>();
@@ -101,7 +101,7 @@ public class Synergies
                         income[target] = current + synergy.value;
                     }
                     break;
-                case SynergyEffect.UpgradeCost: upgradeCost -= synergy.value; break;
+                case SynergyEffect.CustomerCost: customerCost -= synergy.value; break;
                 case SynergyEffect.TransferTax: tax -= synergy.value; break;
                 case SynergyEffect.Fines:       fines -= synergy.value; break;
                 default: throw new ArgumentOutOfRangeException();
@@ -117,7 +117,7 @@ public class Synergies
             foreach (var business in branch.Businesses)
             {
                 business.incomeFactor      = 1 + bonus;
-                business.upgradeCostFactor = upgradeCost;
+                business.customerCostFactor = customerCost;
             }
         }
     }

@@ -3,7 +3,7 @@ public enum EventEffect
     Stop,        // бізнес не заробляє
     FreezeCash,  // касу не можна забрати
     Income,      // множник доходу бізнесу
-    UpgradeCost  // множник ціни апгрейдів у всіх гілках
+    CustomerCost // множник ціни клієнтів у всіх гілках
 }
 
 public class EventDefinition
@@ -13,7 +13,7 @@ public class EventDefinition
     public double minDays;        // як часто буває (GDD 11.1)
     public double maxDays;
     public EventEffect effect;
-    public double value = 1;      // множник для Income та UpgradeCost
+    public double value = 1;      // множник для Income та CustomerCost
     public double hours;          // тривалість; 0 = назавжди
     public double baseFine;       // 0 = відкупитися не можна; для аварії — ціна ремонту
     public bool accident;         // аварія, а не перевірка: лагодимо, хабара дати нікому
@@ -28,7 +28,7 @@ public class EventDefinition
 public class ProtectionDefinition
 {
     public string id;    // ключ у GameStrings: protection_<id>
-    public double cost;  // за один рівень бізнесів, які він захищає
+    public double cost;  // за одного клієнта бізнесів, які він захищає
     public int days;     // 0 = разова покупка назавжди
 }
 
@@ -82,7 +82,7 @@ public static class EventDefinitions
         new EventDefinition { id = "award", positive = true, minDays = 50, maxDays = 70,
                               effect = EventEffect.Income, value = 1.05, hours = 0 },
         new EventDefinition { id = "supplier", positive = true, minDays = 10, maxDays = 14,
-                              effect = EventEffect.UpgradeCost, value = 0.8, hours = 7 * 24 },
+                              effect = EventEffect.CustomerCost, value = 0.8, hours = 7 * 24 },
     };
 
     // Сюжет, який замовляють у магазині: сам не трапляється, тож у списку його немає

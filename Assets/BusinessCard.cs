@@ -7,17 +7,20 @@ public class BusinessCard : MonoBehaviour
 {
     // Імена елементів, за якими їх шукає навчання
     public const string COLLECT = "Collect";
-    public const string UPGRADE = "Upgrade";
+    public const string CUSTOMERS = "CustomersBlock";
+    public const string ATTRACT   = "Attract";
     public const string HURRY   = "Hurry";
 
     private const double HURRY_SECONDS = 1; // на скільки ближчим до прибутку робить бізнес один тап
 
-    private const float TEXT_HEIGHT   = 388f; // усе під малюнком
+    private const float TEXT_HEIGHT   = 508f; // усе під малюнком
     private const float LOCKED_HEIGHT = 200f;
     public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
     private const float UNLOCK_WIDTH  = 290f;
-    private const float BUTTONS       = 3f;
+    private const float BUTTONS       = 2f;
+    private const float RING_SIZE     = 168f;
+    private const float RING_SPACE    = SIDE + RING_SIZE + 24f; // лівий край усього, що праворуч від кільця
     private const float SECONDS_WIDTH = 92f;
 
     private Branch _branch;
@@ -30,15 +33,15 @@ public class BusinessCard : MonoBehaviour
     // Відкритий бізнес
     private GameObject _open;
     private BusinessArt _art;
-    private TMP_Text _level;
-    private TMP_Text _improvement;
+    private CustomerRing _ring;
+    private TMP_Text _target;
     private RectTransform _cashFill;
     private TMP_Text _cash;
     private RectTransform _cycleFill;
     private TMP_Text _seconds;
     private TMP_Text _note;
     private GameButton _collect;
-    private GameButton _upgrade;
+    private GameButton _attract;
     private GameButton _expand;
 
     // Закритий бізнес
@@ -87,45 +90,55 @@ public class BusinessCard : MonoBehaviour
         tap.onClick.AddListener(Hurry);
 
         var title = UIFactory.Title(root, 41);
-        UIFactory.Top(title.rectTransform, BusinessArt.Height + 22, 52, SIDE, 230);
+        UIFactory.Top(title.rectTransform, BusinessArt.Height + 22, 52, SIDE, SIDE);
         UIFactory.ShrinkToFit(title, 28);
         title.text = Loc.T(_state.data.businessName);
 
-        _level = UIFactory.Text(root, 32);
-        UIFactory.Top(_level.rectTransform, BusinessArt.Height + 22, 52, SIDE, SIDE);
-        _level.alignment = TextAlignmentOptions.MidlineRight;
-        _level.color     = Theme.Muted;
-
-        BuildImprovement(root);
         BuildCashBar(root);
         BuildCycleBar(root);
+        BuildCustomers(root);
 
         _collect = UIFactory.Button(root, () => _branch.Collect(_state));
         _collect.name = COLLECT;
         _collect.SetStyle(Theme.Earn);
         _collect.SetFont(Theme.Bold, 36);
         PlaceButton(_collect, 0);
-        _upgrade = UIFactory.Button(root, Upgrade);
-        _upgrade.name = UPGRADE;
-        PlaceButton(_upgrade, 1);
         _expand = UIFactory.Button(root, () => _branch.ExpandTill(_state));
-        PlaceButton(_expand, 2);
+        PlaceButton(_expand, 1);
         return root.gameObject;
     }
 
-    // Рядок із наступним покращенням; натискання показує всі
-    void BuildImprovement(Transform root)
+    // Кільце з клієнтами, праворуч від нього наступна ціль і кнопка, що до неї веде
+    void BuildCustomers(Transform root)
     {
-        var row = UIFactory.Create("Improvement", root, typeof(Image), typeof(Button));
-        UIFactory.Top(row, BusinessArt.Height + 74, 52, SIDE, SIDE);
+        var block = UIFactory.Create(CUSTOMERS, root);
+        UIFactory.Top(block, BusinessArt.Height + 184, 178);
+
+        _ring = CustomerRing.Create(block, RING_SIZE);
+        var ring = (RectTransform)_ring.transform;
+        ring.anchorMin = ring.anchorMax = new Vector2(0, 1);
+        ring.anchoredPosition = new Vector2(SIDE + RING_SIZE / 2, -6 - RING_SIZE / 2);
+
+        BuildTarget(block);
+
+        _attract = UIFactory.Button(block, Attract);
+        _attract.name = ATTRACT;
+        _attract.SetFont(Theme.Bold, 36);
+        UIFactory.Top((RectTransform)_attract.transform, 56, 118, RING_SPACE, SIDE);
+    }
+
+    // Рядок із наступною ціллю; натискання показує всі
+    void BuildTarget(Transform block)
+    {
+        var row = UIFactory.Create("Target", block, typeof(Image), typeof(Button));
+        UIFactory.Top(row, 0, 52, RING_SPACE, SIDE);
         row.GetComponent<Image>().color = Color.clear;
         row.GetComponent<Button>().onClick.AddListener(() => ImprovementsPopup.Show(_state));
 
-        _improvement = UIFactory.Text(row, 30);
-        UIFactory.Stretch(_improvement.rectTransform);
-        _improvement.rectTransform.offsetMax = new Vector2(-48, 0);
-        _improvement.color = Theme.Muted;
-        UIFactory.ShrinkToFit(_improvement, 22);
+        _target = UIFactory.Text(row, 32);
+        UIFactory.Stretch(_target.rectTransform);
+        _target.rectTransform.offsetMax = new Vector2(-48, 0);
+        UIFactory.ShrinkToFit(_target, 22);
 
         var arrow = UIFactory.Create("Arrow", row, typeof(Image));
         arrow.anchorMin = arrow.anchorMax = arrow.pivot = new Vector2(1, 0.5f);
@@ -154,12 +167,21 @@ public class BusinessCard : MonoBehaviour
         FlyingText.Show(_open.transform, message, new Vector2(x, -BusinessArt.Height * 0.6f));
     }
 
-    void Upgrade()
+    void Attract()
     {
-        if (!_branch.Upgrade(_state)) return;
-        int got = Improvements.At(_state.level);
-        if (got >= 0)
-            Toast.Show($"{Improvements.Name(_state, got)}!\n{Improvements.Details(_state, got)}");
+        int before = _state.TargetsReached;
+        if (!_branch.AttractCustomers(_state, BuyMode.Count(_state, _branch.branchMoney))) return;
+        int reached = _state.TargetsReached;
+        if (reached == before) return;
+
+        double factor = 1; // за один дотик буває й кілька цілей
+        for (int i = before; i < reached; i++) factor *= BusinessState.TargetFactors[i];
+        _ring.Pulse();
+        var (legendary, total) = GameManager.Instance.GetLegendary();
+        string text = _state.IsLegendary
+            ? Loc.T("legendary_count", legendary, total)
+            : $"{Loc.Customers(_state.data.targets[reached - 1])}: {Improvements.Name(_state, reached - 1)}";
+        TargetBanner.Show(_open.transform, Loc.T("target_reached", factor), text, -BusinessArt.Height / 2);
     }
 
     // Малюнок заповнює верх картки; зайве по краях обрізає маска
@@ -184,7 +206,7 @@ public class BusinessCard : MonoBehaviour
     void BuildCashBar(Transform root)
     {
         var bar = UIFactory.Create("Cash", root);
-        UIFactory.Top(bar, BusinessArt.Height + 138, 55, SIDE, SIDE);
+        UIFactory.Top(bar, BusinessArt.Height + 84, 55, SIDE, SIDE);
 
         _cashFill = UIFactory.Bar(bar, Theme.Money, 27);
         UIFactory.Stretch((RectTransform)_cashFill.parent);
@@ -206,7 +228,7 @@ public class BusinessCard : MonoBehaviour
     void BuildCycleBar(Transform root)
     {
         var row = UIFactory.Create("Cycle", root);
-        UIFactory.Top(row, BusinessArt.Height + 200, 36, SIDE, SIDE);
+        UIFactory.Top(row, BusinessArt.Height + 144, 36, SIDE, SIDE);
 
         _cycleFill = UIFactory.Bar(row, Theme.Accent, 8);
         var track = (RectTransform)_cycleFill.parent;
@@ -220,13 +242,13 @@ public class BusinessCard : MonoBehaviour
         _seconds.color     = Theme.Muted;
     }
 
-    // Три однакові кнопки в ряд під касою
+    // Дві однакові кнопки в ряд унизу картки
     static void PlaceButton(GameButton button, int index)
     {
         const float gap = 16f;
         const float shift = (SIDE * 2 - gap) / BUTTONS; // вирівнює ширину: краї ширші за проміжки
         var rect = (RectTransform)button.transform;
-        UIFactory.Top(rect, BusinessArt.Height + 252, 106);
+        UIFactory.Top(rect, BusinessArt.Height + 378, 102);
         rect.anchorMin = new Vector2(index / BUTTONS, 1);
         rect.anchorMax = new Vector2((index + 1) / BUTTONS, 1);
         rect.offsetMin = new Vector2(SIDE - shift * index, rect.offsetMin.y);
@@ -275,21 +297,36 @@ public class BusinessCard : MonoBehaviour
 
     void RefreshOpen()
     {
-        _level.text = $"{Loc.T("level")} {_state.level}";
         UIFactory.SetLabel(_collect, Loc.T(_state.hasManager ? "manager" : "collect"));
-        UIFactory.SetLabel(_upgrade, $"{Loc.T("upgrade")}\n{Loc.Money(_state.UpgradeCost)}");
-        _upgrade.interactable = _branch.branchMoney >= _state.UpgradeCost;
+        RefreshCustomers();
         UIFactory.SetLabel(_expand, $"{Loc.T("till_expand")}\n{Loc.Money(_state.TillCost)}");
         _expand.interactable = _branch.branchMoney >= _state.TillCost;
-
-        int next = Improvements.Next(_state.level);
-        _improvement.text = next < Improvements.Levels.Length
-            ? Loc.T("improvement_next", Improvements.Levels[next], Improvements.Name(_state, next))
-            : Loc.T("improvements_done");
 
         _art.Show(_state);
 
         RefreshCash();
+    }
+
+    void RefreshCustomers()
+    {
+        _ring.Show(_state.customers, _state.TargetProgress);
+        if (_state.IsLegendary)
+        {
+            _target.text  = Loc.T("legendary");
+            _target.color = Theme.Positive;
+            UIFactory.SetLabel(_attract, Loc.T("customers_all"));
+            _attract.interactable = false;
+            return;
+        }
+
+        int reached = _state.TargetsReached;
+        _target.text = Loc.T("target_next", Loc.Customers(_state.data.targets[reached] - _state.customers),
+            BusinessState.TargetFactors[reached]);
+
+        int count   = BuyMode.Count(_state, _branch.branchMoney);
+        double cost = _state.CustomersCost(count);
+        UIFactory.SetLabel(_attract, $"+{Loc.Customers(count)}\n{Loc.Money(cost)}");
+        _attract.interactable = _branch.branchMoney >= cost;
     }
 
     void RefreshCash()
@@ -330,7 +367,7 @@ public class BusinessCard : MonoBehaviour
         _requirement.gameObject.SetActive(blocking != null);
         if (blocking != null)
             _requirement.text = Loc.T("unlock_requirement",
-                Loc.T(blocking.data.businessName), BusinessState.LEVEL_TO_UNLOCK_NEXT);
+                Loc.T(blocking.data.businessName), Loc.Customers(blocking.FirstTarget));
 
         _unlock.gameObject.SetActive(blocking == null);
         _unlock.interactable = _branch.branchMoney >= _state.data.unlockCost;

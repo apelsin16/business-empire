@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Навчання: тато-гусак проводить екранами й підсвічує те, про що розповідає.
-// Показується один раз, повторити можна з профілю
+// Показується один раз, повторити можна з налаштувань
 public class Tutorial : MonoBehaviour
 {
     private const float SIDE        = 32f;
@@ -30,7 +30,7 @@ public class Tutorial : MonoBehaviour
         new Step(MainUI.BUSINESS_SCREEN, "BusinessCard",          "tutorial_business"),
         new Step(MainUI.BUSINESS_SCREEN, BusinessCard.COLLECT,    "tutorial_collect"),
         new Step(MainUI.BUSINESS_SCREEN, BusinessCard.HURRY,      "tutorial_tap"),
-        new Step(MainUI.BUSINESS_SCREEN, BusinessCard.UPGRADE,    "tutorial_upgrade"),
+        new Step(MainUI.BUSINESS_SCREEN, BusinessCard.CUSTOMERS,  "tutorial_customers"),
         new Step(MainUI.MANAGERS_SCREEN, "Row",                   "tutorial_managers"),
         new Step(MainUI.FINANCES_SCREEN, OwnAccountUI.NAME,       "tutorial_account"),
         new Step(MainUI.FINANCES_SCREEN, FinancesScreenUI.ACCOUNTS, "tutorial_accounts"),
@@ -120,7 +120,7 @@ public class Tutorial : MonoBehaviour
         switch (key)
         {
             case "tutorial_business": return Loc.T(key, Loc.T(gm.currentBranch.Businesses[0].data.businessName));
-            case "tutorial_upgrade":  return Loc.T(key, BusinessState.LEVEL_TO_UNLOCK_NEXT);
+            case "tutorial_customers": return Loc.T(key, Loc.Customers(gm.currentBranch.Businesses[0].FirstTarget));
             case "tutorial_account":  return Loc.T(key, OwnAccount.TAXES * 100);
             case "tutorial_branches": return Loc.T(key, Loc.Dollars(gm.NextBranchCost));
             default:                  return Loc.T(key);

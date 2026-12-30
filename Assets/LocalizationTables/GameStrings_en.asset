@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5414862184448
-    m_Localized: Upgrade
+    m_Localized: "{0} to go: income \u00d7{1}"
     m_Metadata:
       m_Items: []
   - m_Id: 5950780989440
@@ -35,7 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6283557068800
-    m_Localized: Level
+    m_Localized: "{0} customer"
     m_Metadata:
       m_Items: []
   - m_Id: 6471524802560
@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000016384
-    m_Localized: "Opens when {0} reaches level {1}"
+    m_Localized: "Opens when {0} has {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000020480
@@ -243,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000200704
-    m_Localized: "-{0}% upgrade cost"
+    m_Localized: "-{0}% customer cost"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000204800
@@ -271,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000229376
-    m_Localized: "{0}: no fire extinguishers found! You can buy them in your profile."
+    m_Localized: "{0}: no fire extinguishers found! You can buy them on the Protection tab."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000237568
@@ -323,7 +323,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000286720
-    m_Localized: "You found a good supplier. All upgrades are 20% cheaper for a week."
+    m_Localized: "You found a good supplier. Attracting customers is 20% cheaper for a week."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000290816
@@ -355,7 +355,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000319488
-    m_Localized: "Protection"
+    m_Localized: "Protection against inspections and weather"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000323584
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000368640
-    m_Localized: "Active now"
+    m_Localized: "Event effects"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000372736
@@ -475,7 +475,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
-    m_Localized: "Profile"
+    m_Localized: "Settings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000001
+    m_Localized: "Protection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000002
+    m_Localized: "How to protect yourself"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000003
+    m_Localized: "Back to the inspection"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000446464
@@ -647,15 +659,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000618496
-    m_Localized: "Improvements"
+    m_Localized: "{0} customers"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000622592
-    m_Localized: "Next, level {0}: {1}"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9000000626688
-    m_Localized: "All improvements done"
+    m_Localized: "Income \u00d7{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000630784
@@ -1995,7 +2003,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848
-    m_Localized: "Grandma's inheritance is already on the branch account. Invest it in upgrades: the higher the level, the bigger the income. At level {0} you can open the next business."
+    m_Localized: "Grandma's inheritance is already on the branch account. Use it to attract customers: the more you have, the bigger the income. Fill the ring and the income doubles at once! With {0} you can open the next business."
     m_Metadata:
       m_Items: []
   - m_Id: 9000002002944
@@ -2716,6 +2724,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002736128
     m_Localized: "It fell out for joy after the tax report."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002740224
+    m_Localized: "Legendary business"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002744320
+    m_Localized: "A bigger till and a golden sign: the business is legendary!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002748416
+    m_Localized: "{0} customers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002756608
+    m_Localized: "Legendary businesses: {0} of {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002760704
+    m_Localized: "Legendary: {0} of {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002764800
+    m_Localized: "At its last customer target a business gets a golden sign. Collect them all!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002768896
+    m_Localized: "All customers are yours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002772992
+    m_Localized: "Customers at once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002777088
+    m_Localized: "MAX"
     m_Metadata:
       m_Items: []
   references:

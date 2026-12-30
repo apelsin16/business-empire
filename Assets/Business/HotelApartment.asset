@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: hotel_apartment
   baseIncome: 110
-  upgradeCost: 900
+  customerCost: 120
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 45
   unlockCost: 0
-  cashRegisterMax: 5500
-  managerHireCost: 3100
+  cashRegisterMax: 11000
+  managerHireCost: 760
   collectionCostPercent: 0.05

@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: logistic_pickup
   baseIncome: 30
-  upgradeCost: 250
+  customerCost: 100
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 15
   unlockCost: 0
-  cashRegisterMax: 1500
-  managerHireCost: 1200
+  cashRegisterMax: 3000
+  managerHireCost: 620
   collectionCostPercent: 0.05

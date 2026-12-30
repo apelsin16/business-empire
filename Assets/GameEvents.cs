@@ -306,19 +306,19 @@ public class GameEvents
 
     public long GetProtectionUntil(string id) => State.protections.Find(p => p.id == id)?.at ?? 0;
 
-    // Як і найм менеджера, дорожчає з кожним покращенням: ціна з GDD на суму рівнів
-    // відкритих бізнесів, яким загрожує ця подія
+    // Як і найм менеджера, дорожчає з кожним клієнтом: ціна з GDD на число клієнтів
+    // у відкритих бізнесах, яким загрожує ця подія
     public double ProtectionCost(ProtectionDefinition protection)
     {
         var threat = Array.Find(EventDefinitions.Events, e => e.protection == protection.id);
-        int levels = 0;
+        int customers = 0;
         foreach (var branch in _branches)
         {
             if (!CanHit(threat, branch)) continue;
             foreach (var business in branch.Businesses)
-                if (CanHit(threat, business)) levels += business.level;
+                if (CanHit(threat, business)) customers += business.customers;
         }
-        return protection.cost * Math.Max(1, levels);
+        return protection.cost * Math.Max(1, customers);
     }
 
     public bool BuyProtection(ProtectionDefinition protection, Branch payer, long now)
@@ -338,12 +338,12 @@ public class GameEvents
     // Викликати після Synergies.Refresh: множники накладаються на бонуси синергій
     public void ApplyEffects(long now)
     {
-        double upgradeCost = 1;
+        double customerCost = 1;
         foreach (var effect in State.effects)
         {
             var definition = EventDefinitions.FindEvent(effect.eventId);
-            if (definition != null && definition.effect == EventEffect.UpgradeCost && !IsExpired(effect, now))
-                upgradeCost *= definition.value;
+            if (definition != null && definition.effect == EventEffect.CustomerCost && !IsExpired(effect, now))
+                customerCost *= definition.value;
         }
 
         foreach (var branch in _branches)
@@ -353,7 +353,7 @@ public class GameEvents
             foreach (var business in branch.Businesses)
             {
                 business.incomeFactor      *= schemes;
-                business.upgradeCostFactor *= upgradeCost;
+                business.customerCostFactor *= customerCost;
                 business.stoppedUntil = 0;
                 business.frozenUntil  = 0;
                 foreach (var effect in State.effects)
@@ -432,7 +432,7 @@ public class GameEvents
                 // Той самий наслідок двічі не накладаємо (нагорода діє назавжди)
                 // Знижка на апгрейди спільна для всіх, тож для неї бізнес не важливий
                 if (State.effects.Exists(e => e.eventId == definition.id && !IsExpired(e, now) &&
-                    (e.business == key || definition.effect == EventEffect.UpgradeCost))) continue;
+                    (e.business == key || definition.effect == EventEffect.CustomerCost))) continue;
                 if (!definition.positive && !ignoreLimits &&
                     State.lastNegative.Exists(t => t.id == key && now - t.at < NEGATIVE_PER_BUSINESS)) continue;
                 targets.Add((branch, business));
@@ -447,8 +447,7 @@ public class GameEvents
         if (definition.baseFine <= 0) return 0;
         double income = 0;
         foreach (var business in branch.Businesses)
-            if (business.isUnlocked && business.data.cycleTime > 0)
-                income += business.data.baseIncome * business.level / business.data.cycleTime;
+            if (business.isUnlocked) income += business.BaseIncomePerSecond;
         return definition.accident
             ? Math.Round(Math.Max(definition.baseFine, income * REPAIR_INCOME_SECONDS))
             : Math.Round(Math.Max(definition.baseFine, income * FINE_INCOME_SECONDS) * (1 + schemes) * _synergies.FineFactor);

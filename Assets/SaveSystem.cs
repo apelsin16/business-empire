@@ -46,7 +46,8 @@ public static class SaveSystem
     {
         public string key;
         public bool unlocked;
-        public int level;
+        public int customers;
+        public int level; // лише у збереженнях до того, як рівні замінили на клієнтів
         public double cash;
         public bool manager;
         public int till;
@@ -89,7 +90,7 @@ public static class SaveSystem
                 {
                     key = b.data.businessName,
                     unlocked = b.isUnlocked,
-                    level = b.level,
+                    customers = b.customers,
                     cash = b.cashRegister,
                     manager = b.hasManager,
                     till = b.tillLevel,
@@ -139,7 +140,7 @@ public static class SaveSystem
                 var businessSave = branchSave.businesses.Find(s => s.key == b.data.businessName);
                 if (businessSave == null) continue;
                 b.isUnlocked   = businessSave.unlocked;
-                b.level        = Math.Max(1, businessSave.level);
+                b.customers    = Math.Min(b.MaxCustomers, Math.Max(1, Math.Max(businessSave.customers, businessSave.level)));
                 b.cashRegister = businessSave.cash;
                 b.hasManager   = businessSave.manager;
                 b.tillLevel    = businessSave.till;

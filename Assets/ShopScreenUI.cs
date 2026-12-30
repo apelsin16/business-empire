@@ -12,17 +12,14 @@ public class ShopScreenUI : MonoBehaviour
     private const int BEAUTY   = 2;
 
     private const float TITLE_HEIGHT = 124f;
-    private const float TABS_HEIGHT  = 105f;
     private const float SIDE         = 27f;
-    private const float GAP          = 14f;
     private const float PRICE_WIDTH  = 150f;
 
     private static readonly string[] Tabs = { "shop_helpers", "shop_diamonds", "shop_beauty" };
 
     private static ShopScreenUI _open;
 
-    private readonly Image[] _tabs = new Image[Tabs.Length];
-    private readonly TMP_Text[] _tabLabels = new TMP_Text[Tabs.Length];
+    private TabBar _tabs;
     private TMP_Text _diamonds;
     private ScrollRect _scroll;
     private RectTransform _list;
@@ -59,17 +56,17 @@ public class ShopScreenUI : MonoBehaviour
         var safe = UIFactory.Create("Safe", transform, typeof(SafeArea));
 
         var header = UIFactory.Create("Header", safe, typeof(Image));
-        UIFactory.Top(header, 0, TITLE_HEIGHT + TABS_HEIGHT);
+        UIFactory.Top(header, 0, TITLE_HEIGHT + TabBar.HEIGHT);
         header.offsetMin -= new Vector2(MainUI.BLEED, 0);
         header.offsetMax += new Vector2(MainUI.BLEED, MainUI.BLEED);
         header.GetComponent<Image>().color = Theme.Ink;
 
         BuildTitle(safe);
-        BuildTabs(safe);
+        _tabs = new TabBar(safe, Tabs, TITLE_HEIGHT, Show);
 
         var area = UIFactory.Create("List", safe);
         UIFactory.Stretch(area);
-        area.offsetMax = new Vector2(0, -TITLE_HEIGHT - TABS_HEIGHT);
+        area.offsetMax = new Vector2(0, -TITLE_HEIGHT - TabBar.HEIGHT);
         _list   = UIFactory.ScrollList(area);
         _scroll = _list.GetComponentInParent<ScrollRect>();
     }
@@ -97,26 +94,6 @@ public class ShopScreenUI : MonoBehaviour
         cross.GetComponent<Image>().raycastTarget = false;
     }
 
-    void BuildTabs(Transform parent)
-    {
-        var bar = UIFactory.Line(parent);
-        UIFactory.Top(bar, TITLE_HEIGHT, TABS_HEIGHT, SIDE, SIDE);
-        bar.GetComponent<HorizontalLayoutGroup>().spacing = GAP;
-        for (int i = 0; i < Tabs.Length; i++)
-        {
-            int index = i;
-            var tab = UIFactory.Create("Tab", bar, typeof(Image), typeof(Button), typeof(LayoutElement));
-            Share(tab);
-            tab.GetComponent<Button>().onClick.AddListener(() => Show(index));
-            _tabs[i] = tab.GetComponent<Image>();
-            _tabLabels[i] = UIFactory.Title(tab, 36);
-            _tabLabels[i].alignment = TextAlignmentOptions.Center;
-            _tabLabels[i].text      = Loc.T(Tabs[i]);
-            UIFactory.Stretch(_tabLabels[i].rectTransform);
-            UIFactory.ShrinkToFit(_tabLabels[i], 24);
-        }
-    }
-
     // Однакова частка рядка для кожного елемента
     public static void Share(RectTransform rect)
     {
@@ -130,12 +107,7 @@ public class ShopScreenUI : MonoBehaviour
     {
         _tab = tab;
         _beauty = null; // інша вкладка починає з початку
-        for (int i = 0; i < _tabs.Length; i++)
-        {
-            bool active = i == tab;
-            UIFactory.Round(_tabs[i], active ? Theme.Sky : Theme.Tab, 36, true);
-            _tabLabels[i].color = active ? Theme.Ink : Color.white;
-        }
+        _tabs.Select(tab);
         Refresh();
         _scroll.verticalNormalizedPosition = 1;
     }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0a1f1e08ab3480563dffd45a59d71922
+guid: 472713b9528cd8ba09217da03ee3b07e
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -85,7 +85,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: b72524660435c8717b77e0e88eaa9ff7
+    spriteID: 77f68ffca5b8f9c60800000000000000
     internalID: 0
     vertices: []
     indices: 

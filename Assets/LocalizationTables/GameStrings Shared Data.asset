@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5414862184448
-    m_Key: upgrade
+    m_Key: target_next
     m_Metadata:
       m_Items: []
   - m_Id: 5950780989440
@@ -32,7 +32,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6283557068800
-    m_Key: level
+    m_Key: customers_one
     m_Metadata:
       m_Items: []
   - m_Id: 6471524802560
@@ -472,7 +472,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
-    m_Key: nav_profile
+    m_Key: settings_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000001
+    m_Key: tab_protection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000002
+    m_Key: event_protect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000003
+    m_Key: event_back
     m_Metadata:
       m_Items: []
   - m_Id: 9000000446464
@@ -644,15 +656,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000618496
-    m_Key: improvements_title
+    m_Key: customers_many
     m_Metadata:
       m_Items: []
   - m_Id: 9000000622592
-    m_Key: improvement_next
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9000000626688
-    m_Key: improvements_done
+    m_Key: target_reached
     m_Metadata:
       m_Items: []
   - m_Id: 9000000630784
@@ -1992,7 +2000,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848
-    m_Key: tutorial_upgrade
+    m_Key: tutorial_customers
     m_Metadata:
       m_Items: []
   - m_Id: 9000002002944
@@ -2713,6 +2721,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002736128
     m_Key: find_pero_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002740224
+    m_Key: legendary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002744320
+    m_Key: legendary_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002748416
+    m_Key: customers_few
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002756608
+    m_Key: legendary_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002760704
+    m_Key: legendary_in_branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002764800
+    m_Key: legendary_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002768896
+    m_Key: customers_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002772992
+    m_Key: buy_mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002777088
+    m_Key: buy_max
     m_Metadata:
       m_Items: []
   m_Metadata:

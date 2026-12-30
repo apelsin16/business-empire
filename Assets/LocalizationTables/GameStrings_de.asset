@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5414862184448
-    m_Localized: "Ausbauen"
+    m_Localized: "Noch {0}: Einnahmen \u00d7{1}"
     m_Metadata:
       m_Items: []
   - m_Id: 5950780989440
@@ -35,7 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6283557068800
-    m_Localized: "Stufe"
+    m_Localized: "{0} Kunde"
     m_Metadata:
       m_Items: []
   - m_Id: 6471524802560
@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000016384
-    m_Localized: "\u00D6ffnet, sobald {0} Stufe {1} erreicht"
+    m_Localized: "\u00d6ffnet, sobald {0} {1} hat"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000020480
@@ -243,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000200704
-    m_Localized: "-{0}% Ausbaukosten"
+    m_Localized: "-{0}% Kosten pro Kunde"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000204800
@@ -271,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000229376
-    m_Localized: "{0}: Keine Feuerl\u00F6scher gefunden! Du kannst sie im Profil kaufen."
+    m_Localized: "{0}: Keine Feuerl\u00f6scher gefunden! Du kannst sie unter \u201eSchutz\u201c kaufen."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000237568
@@ -323,7 +323,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000286720
-    m_Localized: "Du hast einen g\u00FCnstigen Lieferanten gefunden. Eine Woche lang ist jeder Ausbau 20% billiger."
+    m_Localized: "Du hast einen g\u00fcnstigen Lieferanten gefunden. Eine Woche lang ist es 20% billiger, Kunden zu gewinnen."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000290816
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000368640
-    m_Localized: "Gerade aktiv"
+    m_Localized: "Folgen der Ereignisse"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000372736
@@ -475,7 +475,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
-    m_Localized: "Profil"
+    m_Localized: "Einstellungen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000001
+    m_Localized: "Schutz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000002
+    m_Localized: "So sch\u00fctzt du dich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000003
+    m_Localized: "Zur\u00fcck zur Kontrolle"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000446464
@@ -647,15 +659,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000618496
-    m_Localized: "Verbesserungen"
+    m_Localized: "{0} Kunden"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000622592
-    m_Localized: "Ab Stufe {0}: {1}"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9000000626688
-    m_Localized: "Alle Verbesserungen erreicht"
+    m_Localized: "Einnahmen \u00d7{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000630784
@@ -1995,7 +2003,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001998848
-    m_Localized: "Omas Erbe liegt schon auf dem Konto der Branche. Investiere es in Verbesserungen: je h\u00f6her die Stufe, desto mehr Einnahmen. Ab Stufe {0} kannst du den n\u00e4chsten Betrieb er\u00f6ffnen."
+    m_Localized: "Omas Erbe liegt schon auf dem Konto der Branche. Gewinne damit Kunden: je mehr, desto h\u00f6her die Einnahmen. Ist der Ring voll, verdoppeln sie sich sofort! Mit {0} kannst du den n\u00e4chsten Betrieb er\u00f6ffnen."
     m_Metadata:
       m_Items: []
   - m_Id: 9000002002944
@@ -2716,6 +2724,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002736128
     m_Localized: "Vor Freude nach dem Bericht ausgefallen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002740224
+    m_Localized: "Legend\u00e4rer Betrieb"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002744320
+    m_Localized: "Eine gr\u00f6\u00dfere Kasse und ein goldenes Schild: Der Betrieb ist legend\u00e4r!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002748416
+    m_Localized: "{0} Kunden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002756608
+    m_Localized: "Legend\u00e4re Betriebe: {0} von {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002760704
+    m_Localized: "Legend\u00e4r: {0} von {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002764800
+    m_Localized: "Beim letzten Kundenziel bekommt ein Betrieb ein goldenes Schild. Sammle alle!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002768896
+    m_Localized: "Alle Kunden geh\u00f6ren dir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002772992
+    m_Localized: "Kunden auf einmal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002777088
+    m_Localized: "MAX"
     m_Metadata:
       m_Items: []
   references:

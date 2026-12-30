@@ -12,6 +12,11 @@ public class EventPopup : MonoBehaviour
     private Button _payButton;
     private Button _bribeButton;
     private GameObject _kum;
+    private GameObject _protection; // вкладка захисту, поки гравець роздивляється її замість вікна
+
+    private static EventPopup _shown;
+
+    public static bool IsWaiting => _shown != null && _shown._protection != null;
 
     public static void Show()
     {
@@ -29,6 +34,7 @@ public class EventPopup : MonoBehaviour
         var panel = UIFactory.Popup("EventPopup", height, out var root);
         if (panel == null) return;
         var popup = root.AddComponent<EventPopup>();
+        _shown = popup;
 
         var text = UIFactory.PopupText(panel);
         text.text = $"<size=130%>{Loc.T("event_" + definition.id)}</size>\n\n" +
@@ -61,11 +67,37 @@ public class EventPopup : MonoBehaviour
             : Loc.T("event_ok"));
         accept.SetStyle(pending.fine > 0 ? Theme.Quiet : Theme.Earn);
 
+        // Сіру схему захист не врятує, тож там його й не радимо
+        if (definition.IsInspection && definition.protection != null && pending.schemes.Count == 0 &&
+            !gm.Events.HasProtection(definition.protection, GameManager.Now))
+        {
+            var protect = UIFactory.Button(panel, popup.OpenProtection);
+            protect.SetStyle(Theme.Quiet);
+            protect.SetContent(Loc.T("event_protect"), Theme.Icon("protection_" + definition.protection), true);
+        }
+
         if (!offerKum) return;
         var kum = UIFactory.Button(panel, () => ShopScreenUI.Open(ShopScreenUI.HELPERS));
         kum.SetStyle(Theme.Quiet);
         kum.SetContent(Loc.T("event_kum"), ShopScreenUI.Picture("kum"), true);
         popup._kum = kum.gameObject;
+    }
+
+    // Перевірка нікуди не дівається: вікно ховається, лише поки видно вкладку захисту
+    void OpenProtection()
+    {
+        _protection = FindFirstObjectByType<MainUI>().ShowProtection();
+        GetComponent<Image>().enabled = false;
+        foreach (Transform child in transform) child.gameObject.SetActive(false);
+    }
+
+    // Будуємо заново: могли купити захист або змінити мову
+    public static void Return()
+    {
+        if (_shown == null) return;
+        _shown.gameObject.SetActive(false); // Destroy спрацює лише в кінці кадру
+        Destroy(_shown.gameObject);
+        Show();
     }
 
     static string Description(EventDefinition definition, EventsState.Occurrence pending)
@@ -93,6 +125,12 @@ public class EventPopup : MonoBehaviour
 
     void Update()
     {
+        if (!ReferenceEquals(_protection, null))
+        {
+            if (_protection == null || !_protection.activeInHierarchy) Return();
+            return;
+        }
+
         // Гроші можуть з'явитися, поки вікно відкрите
         var events = GameManager.Instance.Events;
         if (_kum != null && GameManager.Instance.Shop.State.kum) _kum.SetActive(false);

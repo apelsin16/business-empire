@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ProdShopFloor
   m_EditorClassIdentifier: 
   businessName: prod_shop_floor
-  baseIncome: 1000
-  upgradeCost: 20100
+  baseIncome: 900
+  customerCost: 7500
+  customerCostGrowth: 1.08
+  targets: 14000000320000006400000096000000
   cycleTime: 30
-  unlockCost: 90000
-  cashRegisterMax: 45000
-  managerHireCost: 50000
+  unlockCost: 25000
+  cashRegisterMax: 90000
+  managerHireCost: 9400
   collectionCostPercent: 0.05

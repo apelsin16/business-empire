@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: med_pharmacy
   baseIncome: 62
-  upgradeCost: 450
+  customerCost: 120
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 25
   unlockCost: 0
-  cashRegisterMax: 3100
-  managerHireCost: 2100
+  cashRegisterMax: 6200
+  managerHireCost: 770
   collectionCostPercent: 0.05

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: TradeSupermarket
   m_EditorClassIdentifier: 
   businessName: trade_supermarkt
-  baseIncome: 3500
-  upgradeCost: 100000
+  baseIncome: 840
+  customerCost: 700000
+  customerCostGrowth: 1.12
+  targets: 0a000000190000003200000064000000
   cycleTime: 3
-  unlockCost: 1500000
-  cashRegisterMax: 200000
-  managerHireCost: 330000
+  unlockCost: 2300000
+  cashRegisterMax: 84000
+  managerHireCost: 120000
   collectionCostPercent: 0.05

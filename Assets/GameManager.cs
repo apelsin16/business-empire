@@ -18,11 +18,12 @@ public class GameManager : MonoBehaviour
     // Бабусин спадок: перші гроші обраної гілки
     public const double INHERITANCE = 10000;
 
-    // У доларах: друга гілка коштує 20K, кожна наступна втричі дорожча — хоч би яку відкривали
-    private const double SECOND_BRANCH_COST = 20000;
-    private const double BRANCH_COST_GROWTH = 3;
+    // Скільки доларів коштує друга, третя … дванадцята гілка, хоч би яку відкривали. Підібрано розрахунком: три гілки
+    // в перший день, далі нова що день-два, остання приблизно на 16-й день
+    private static readonly double[] BranchCosts =
+        { 100e3, 3e6, 20e6, 300e6, 2e9, 10e9, 30e9, 70e9, 150e9, 250e9, 400e9 };
 
-    public double NextBranchCost => SECOND_BRANCH_COST * Math.Pow(BRANCH_COST_GROWTH, OpenBranchCount - 1);
+    public double NextBranchCost => BranchCosts[Math.Max(0, Math.Min(OpenBranchCount, BranchCosts.Length) - 1)];
 
     public int OpenBranchCount
     {
@@ -108,7 +109,7 @@ public class GameManager : MonoBehaviour
         {
             _eventTimer = 0f;
             if (Events.Tick(Now)) OnEventsChanged();
-            if (_boosted && !Finds.IsBoosted(Now)) NotifyLevelsChanged();
+            if (_boosted && !Finds.IsBoosted(Now)) NotifyBusinessesChanged();
         }
 
         foreach (var branch in branches)
@@ -220,11 +221,23 @@ public class GameManager : MonoBehaviour
     // Для рейтингу багатіїв: гроші й усе, що витрачено на розкіш
     public double GetTotalAssets() => GetTotalMoney() + Luxury.State.spent * OwnAccount.DOLLAR_RATE;
 
+    // Легендарні бізнеси в усіх гілках і скільки бізнесів у грі всього
+    public (int count, int total) GetLegendary()
+    {
+        int count = 0, total = 0;
+        foreach (var branch in branches)
+        {
+            count += branch.LegendaryCount;
+            total += branch.Businesses.Count;
+        }
+        return (count, total);
+    }
+
     // Публічний метод для зовнішніх класів (Branch тощо)
     public void NotifyMoneyChanged() => OnMoneyChanged?.Invoke();
 
-    // Відкрито бізнес або куплено апгрейд
-    public void NotifyLevelsChanged()
+    // Відкрито бізнес або прийшли клієнти
+    public void NotifyBusinessesChanged()
     {
         RefreshBonuses(Now);
         NotifyMoneyChanged();
@@ -252,7 +265,7 @@ public class GameManager : MonoBehaviour
     {
         var parcel = Finds.Open(Now, currentBranch.IncomePerSecond);
         if (parcel.kind == ParcelKind.Cash) currentBranch.AddMoney(parcel.cash);
-        else NotifyLevelsChanged(); // дохід змінився
+        else NotifyBusinessesChanged(); // дохід змінився
         OnFindsChanged?.Invoke();
         SaveSystem.Save();
         return parcel;
@@ -338,7 +351,7 @@ public class GameManager : MonoBehaviour
         branch.isUnlocked  = true;
         branch.branchMoney = INHERITANCE;
         SetCurrentBranch(branch);
-        NotifyLevelsChanged();
+        NotifyBusinessesChanged();
         SaveSystem.Save();
     }
 
@@ -403,7 +416,7 @@ public class GameManager : MonoBehaviour
         if (branch.IsOpen || dollars < cost) return false;
         dollars -= cost;
         branch.isUnlocked = true;
-        NotifyLevelsChanged();
+        NotifyBusinessesChanged();
         SaveSystem.Save(); // гроші вже списано, тож зберігаємо одразу
         return true;
     }

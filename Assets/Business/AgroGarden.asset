@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: agro_garten
   baseIncome: 280
-  upgradeCost: 1200
+  customerCost: 120
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 120
   unlockCost: 0
-  cashRegisterMax: 9000
-  managerHireCost: 3800
+  cashRegisterMax: 28000
+  managerHireCost: 720
   collectionCostPercent: 0.05

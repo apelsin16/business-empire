@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 
-// Картка з вибором мови: на екрані "Профіль" і на початку гри
+// Картка з вибором мови: у налаштуваннях і на початку гри
 public static class LanguageUI
 {
-    public static void Create(Transform list)
+    public static RectTransform Create(Transform list, Action onChanged)
     {
         var card = UIFactory.Card(list);
         UIFactory.Title(card, 41).text = Loc.T("language_title");
@@ -16,10 +17,11 @@ public static class LanguageUI
             {
                 if (current) return;
                 Language.Choose(code);
-                list.GetComponentInParent<MainUI>().Rebuild();
+                onChanged();
             });
             UIFactory.SetLabel(button, name);
             button.SetStyle(current ? Theme.Spend : Theme.Quiet);
         }
+        return card;
     }
 }

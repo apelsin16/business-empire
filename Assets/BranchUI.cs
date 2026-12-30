@@ -23,7 +23,9 @@ public class BranchUI : MonoBehaviour
     private ScrollRect _tabScroll;
     private Image _allTab;
     private TMP_Text _allLabel;
+    private RectTransform _listArea;
     private RectTransform _list;
+    private GameObject _buyModes;
     private Transform _synergies;
 
     void Awake()
@@ -31,12 +33,12 @@ public class BranchUI : MonoBehaviour
         _branches = System.Array.FindAll(GameManager.Instance.branches, b => b != null && b.data != null);
         BuildTabs();
 
-        var listArea = UIFactory.Create("List", transform);
-        UIFactory.Stretch(listArea);
-        listArea.offsetMax = new Vector2(0, -TABS_HEIGHT);
-        _list = UIFactory.ScrollList(listArea);
+        _listArea = UIFactory.Create("List", transform);
+        UIFactory.Stretch(_listArea);
+        _list = UIFactory.ScrollList(_listArea);
+        _buyModes = BuyModeBar.Create(transform, TABS_HEIGHT);
         _synergies = SynergiesUI.Create(_list);
-        Courier.Create(listArea, _cards);
+        Courier.Create(_listArea, _cards);
 
         int current = System.Array.IndexOf(_branches, GameManager.Instance.currentBranch);
         ShowBranch(current);
@@ -127,6 +129,21 @@ public class BranchUI : MonoBehaviour
         UIFactory.ShrinkToFit(_allLabel, 22);
     }
 
+    // Ціль над списком гілок: скільки бізнесів уже легендарні
+    GameObject BuildLegendary()
+    {
+        var (count, total) = GameManager.Instance.GetLegendary();
+        var card = UIFactory.Card(_list);
+        UIFactory.Title(card, 38).text = Loc.T("legendary_count", count, total);
+        var bar = UIFactory.Bar(card, Theme.Money, 14);
+        bar.parent.gameObject.AddComponent<LayoutElement>().preferredHeight = 28;
+        UIFactory.SetFill(bar, total > 0 ? (double)count / total : 0);
+        var hint = UIFactory.Text(card, 30);
+        hint.color = Theme.Muted;
+        hint.text  = Loc.T("legendary_hint");
+        return card.gameObject;
+    }
+
     void ShowBranch(int index)
     {
         // Стан бізнесів лишається в Branch, картки створюємо заново
@@ -140,6 +157,8 @@ public class BranchUI : MonoBehaviour
         bool all   = index == ALL_BRANCHES;
         var branch = all ? null : _branches[index];
         if (all)
+        {
+            _cards.Add(BuildLegendary());
             for (int i = 0; i < _branches.Length; i++)
             {
                 int chosen = i;
@@ -149,6 +168,7 @@ public class BranchUI : MonoBehaviour
                     ScrollToTab(chosen);
                 }));
             }
+        }
         else if (branch.IsOpen)
         {
             foreach (var business in branch.Businesses)
@@ -157,6 +177,9 @@ public class BranchUI : MonoBehaviour
         }
         else
             _cards.Add(LockedBranchCard.Create(_list, branch, () => ShowBranch(index)));
+        bool open = !all && branch.IsOpen; // лише тоді на екрані є кому залучати клієнтів
+        _buyModes.SetActive(open);
+        _listArea.offsetMax = new Vector2(0, -TABS_HEIGHT - (open ? BuyModeBar.HEIGHT : 0));
         _synergies.gameObject.SetActive(!all);
         _synergies.SetAsLastSibling();
         _list.anchoredPosition = Vector2.zero;
