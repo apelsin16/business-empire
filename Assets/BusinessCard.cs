@@ -7,7 +7,8 @@ public class BusinessCard : MonoBehaviour
 {
     // Імена елементів, за якими їх шукає навчання
     public const string COLLECT = "Collect";
-    public const string CUSTOMERS = "Attract";
+    public const string CUSTOMERS = "CustomersBlock";
+    public const string ATTRACT   = "Attract";
     public const string HURRY   = "Hurry";
 
     private const double HURRY_SECONDS = 1; // на скільки ближчим до прибутку робить бізнес один тап
@@ -110,24 +111,27 @@ public class BusinessCard : MonoBehaviour
     // Кільце з клієнтами, праворуч від нього наступна ціль і кнопка, що до неї веде
     void BuildCustomers(Transform root)
     {
-        _ring = CustomerRing.Create(root, RING_SIZE);
+        var block = UIFactory.Create(CUSTOMERS, root);
+        UIFactory.Top(block, BusinessArt.Height + 184, 178);
+
+        _ring = CustomerRing.Create(block, RING_SIZE);
         var ring = (RectTransform)_ring.transform;
         ring.anchorMin = ring.anchorMax = new Vector2(0, 1);
-        ring.anchoredPosition = new Vector2(SIDE + RING_SIZE / 2, -BusinessArt.Height - 190 - RING_SIZE / 2);
+        ring.anchoredPosition = new Vector2(SIDE + RING_SIZE / 2, -6 - RING_SIZE / 2);
 
-        BuildTarget(root);
+        BuildTarget(block);
 
-        _attract = UIFactory.Button(root, Attract);
-        _attract.name = CUSTOMERS;
+        _attract = UIFactory.Button(block, Attract);
+        _attract.name = ATTRACT;
         _attract.SetFont(Theme.Bold, 36);
-        UIFactory.Top((RectTransform)_attract.transform, BusinessArt.Height + 240, 118, RING_SPACE, SIDE);
+        UIFactory.Top((RectTransform)_attract.transform, 56, 118, RING_SPACE, SIDE);
     }
 
     // Рядок із наступною ціллю; натискання показує всі
-    void BuildTarget(Transform root)
+    void BuildTarget(Transform block)
     {
-        var row = UIFactory.Create("Target", root, typeof(Image), typeof(Button));
-        UIFactory.Top(row, BusinessArt.Height + 184, 52, RING_SPACE, SIDE);
+        var row = UIFactory.Create("Target", block, typeof(Image), typeof(Button));
+        UIFactory.Top(row, 0, 52, RING_SPACE, SIDE);
         row.GetComponent<Image>().color = Color.clear;
         row.GetComponent<Button>().onClick.AddListener(() => ImprovementsPopup.Show(_state));
 
@@ -173,13 +177,11 @@ public class BusinessCard : MonoBehaviour
         double factor = 1; // за один дотик буває й кілька цілей
         for (int i = before; i < reached; i++) factor *= BusinessState.TargetFactors[i];
         _ring.Pulse();
-        TargetBanner.Show(_open.transform, Loc.T("target_reached", factor),
-            $"{Loc.Customers(_state.data.targets[reached - 1])}: {Improvements.Name(_state, reached - 1)}",
-            -BusinessArt.Height / 2);
-
-        if (!_state.IsLegendary) return;
-        var (count, total) = GameManager.Instance.GetLegendary();
-        Toast.Show($"{Loc.T("legendary_now", _state.FullName)}\n{Loc.T("legendary_count", count, total)}");
+        var (legendary, total) = GameManager.Instance.GetLegendary();
+        string text = _state.IsLegendary
+            ? Loc.T("legendary_count", legendary, total)
+            : $"{Loc.Customers(_state.data.targets[reached - 1])}: {Improvements.Name(_state, reached - 1)}";
+        TargetBanner.Show(_open.transform, Loc.T("target_reached", factor), text, -BusinessArt.Height / 2);
     }
 
     // Малюнок заповнює верх картки; зайве по краях обрізає маска

@@ -2726,10 +2726,6 @@ MonoBehaviour:
     m_Localized: "{0} customers"
     m_Metadata:
       m_Items: []
-  - m_Id: 9000002752512
-    m_Localized: "{0} is now a legendary business!"
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000002756608
     m_Localized: "Legendary businesses: {0} of {1}"
     m_Metadata:

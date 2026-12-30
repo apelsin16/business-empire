@@ -2723,10 +2723,6 @@ MonoBehaviour:
     m_Key: customers_few
     m_Metadata:
       m_Items: []
-  - m_Id: 9000002752512
-    m_Key: legendary_now
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000002756608
     m_Key: legendary_count
     m_Metadata:
