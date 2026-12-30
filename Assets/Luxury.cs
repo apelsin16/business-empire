@@ -30,26 +30,28 @@ public class LuxuryItem
 // Каталог розкоші й те, що з нього куплено. Нічого не знає про UI та рахунки гравця
 public class Luxury
 {
+    // Ціни підібрано до цін гілок (GameManager.BranchCosts): щодня є на що збирати,
+    // а останній крок хатинки дорожчий за останню гілку
     public static readonly LuxuryItem[] Vehicles =
     {
-        new LuxuryItem("classic", 30e3, 120e3, 400e3, 1.5e6),
-        new LuxuryItem("sport",   250e3, 400e3, 900e3, 4e6),
-        new LuxuryItem("jet",     60e6),
+        new LuxuryItem("classic", 30e3, 2e6, 20e6, 200e6),
+        new LuxuryItem("sport",   5e6, 100e6, 500e6, 3e9),
+        new LuxuryItem("jet",     60e9),
     };
 
     public static readonly LuxuryItem[] Homes =
     {
-        new LuxuryItem("villa_italy",     3e6),
-        new LuxuryItem("villa_miami",     8e6),
-        new LuxuryItem("castle_france",   12e6),
-        new LuxuryItem("penthouse_ny",    20e6),
-        new LuxuryItem("penthouse_dubai", 30e6),
-        new LuxuryItem("castle_england",  45e6),
+        new LuxuryItem("villa_italy",     1.5e9),
+        new LuxuryItem("villa_miami",     5e9),
+        new LuxuryItem("castle_france",   8e9),
+        new LuxuryItem("penthouse_ny",    15e9),
+        new LuxuryItem("penthouse_dubai", 25e9),
+        new LuxuryItem("castle_england",  45e9),
     };
 
     public static readonly LuxuryItem[] Building =
     {
-        new LuxuryItem("hut", 1e6, 5e6, 20e6, 100e6),
+        new LuxuryItem("hut", 2e9, 20e9, 100e9, 500e9),
     };
 
     public LuxuryState State { get; private set; } = new LuxuryState();
