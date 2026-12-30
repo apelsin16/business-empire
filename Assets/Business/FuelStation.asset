@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: fuel_station
   baseIncome: 24
-  upgradeCost: 200
+  customerCost: 120
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 10
   unlockCost: 0
-  cashRegisterMax: 1200
-  managerHireCost: 750
+  cashRegisterMax: 2400
+  managerHireCost: 740
   collectionCostPercent: 0.05

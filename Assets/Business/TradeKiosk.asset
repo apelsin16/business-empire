@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: trade_kiosk
   baseIncome: 10
-  upgradeCost: 100
+  customerCost: 100
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 5
   unlockCost: 0
   cashRegisterMax: 1000

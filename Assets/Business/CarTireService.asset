@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: car_tire_service
   baseIncome: 28
-  upgradeCost: 230
+  customerCost: 120
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 12
   unlockCost: 0
-  cashRegisterMax: 1400
-  managerHireCost: 880
+  cashRegisterMax: 2800
+  managerHireCost: 720
   collectionCostPercent: 0.05

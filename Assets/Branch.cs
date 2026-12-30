@@ -39,16 +39,16 @@ public class Branch : MonoBehaviour
             _businesses[0].isUnlocked = true;
     }
 
-    // Рівень гілки — сума рівнів відкритих бізнесів (як наскрізні рівні 1–30 у GDD 5)
-    public int Level
+    // Клієнти всіх відкритих бізнесів, від них залежать синергії
+    public int Customers
     {
         get
         {
-            int level = 0;
-            if (!IsOpen) return level;
+            int customers = 0;
+            if (!IsOpen) return customers;
             foreach (var business in Businesses)
-                if (business.isUnlocked) level += business.level;
-            return level;
+                if (business.isUnlocked) customers += business.customers;
+            return customers;
         }
     }
 
@@ -99,13 +99,13 @@ public class Branch : MonoBehaviour
 
     // ---- Дії з бізнесами ----
 
-    // Попередній бізнес, якщо він ще не дав права відкрити цей; інакше null
+    // Попередній бізнес, якщо він ще не досяг першої цілі й не дав права відкрити цей; інакше null
     public BusinessState GetBlockingBusiness(BusinessState business)
     {
         int index = IndexOf(business);
         if (index <= 0) return null;
         var previous = Businesses[index - 1];
-        bool ready = previous.isUnlocked && previous.level >= BusinessState.LEVEL_TO_UNLOCK_NEXT;
+        bool ready = previous.isUnlocked && previous.TargetsReached > 0;
         return ready ? null : previous;
     }
 
@@ -114,15 +114,16 @@ public class Branch : MonoBehaviour
         if (business.isUnlocked || GetBlockingBusiness(business) != null) return false;
         if (!SpendMoney(business.data.unlockCost)) return false;
         business.isUnlocked = true;
-        GameManager.Instance?.NotifyLevelsChanged();
+        GameManager.Instance?.NotifyBusinessesChanged();
         return true;
     }
 
-    public bool Upgrade(BusinessState business)
+    public bool AttractCustomers(BusinessState business, int count)
     {
-        if (!business.isUnlocked || business.IsLegendary || !SpendMoney(business.UpgradeCost)) return false;
-        business.level++;
-        GameManager.Instance?.NotifyLevelsChanged();
+        if (!business.isUnlocked || count < 1 || business.customers + count > business.MaxCustomers) return false;
+        if (!SpendMoney(business.CustomersCost(count))) return false;
+        business.customers += count;
+        GameManager.Instance?.NotifyBusinessesChanged();
         return true;
     }
 

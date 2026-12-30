@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: prod_workshop
   baseIncome: 75
-  upgradeCost: 600
+  customerCost: 120
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 30
   unlockCost: 0
-  cashRegisterMax: 3750
-  managerHireCost: 2200
+  cashRegisterMax: 7500
+  managerHireCost: 780
   collectionCostPercent: 0.05

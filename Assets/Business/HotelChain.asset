@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: HotelChain
   m_EditorClassIdentifier: 
   businessName: hotel_chain
-  baseIncome: 1500000
-  upgradeCost: 255000000
+  baseIncome: 130000
+  customerCost: 86000000
+  customerCostGrowth: 1.2
+  targets: 0a000000140000002300000032000000
   cycleTime: 45
-  unlockCost: 1800000000
-  cashRegisterMax: 60000000
-  managerHireCost: 83000000
+  unlockCost: 240000000
+  cashRegisterMax: 13000000
+  managerHireCost: 1500000
   collectionCostPercent: 0.05

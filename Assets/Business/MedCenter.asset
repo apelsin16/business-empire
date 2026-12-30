@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: MedCenter
   m_EditorClassIdentifier: 
   businessName: med_center
-  baseIncome: 31000
-  upgradeCost: 1750000
+  baseIncome: 7400
+  customerCost: 740000
+  customerCostGrowth: 1.12
+  targets: 0a000000190000003200000064000000
   cycleTime: 25
-  unlockCost: 9000000
-  cashRegisterMax: 1250000
-  managerHireCost: 1700000
+  unlockCost: 2500000
+  cashRegisterMax: 740000
+  managerHireCost: 120000
   collectionCostPercent: 0.05

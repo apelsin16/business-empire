@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: LogisticCorporation
   m_EditorClassIdentifier: 
   businessName: logistic_corporation
-  baseIncome: 450000
-  upgradeCost: 75000000
+  baseIncome: 36000
+  customerCost: 70000000
+  customerCostGrowth: 1.2
+  targets: 0a000000140000002300000032000000
   cycleTime: 15
-  unlockCost: 750000000
-  cashRegisterMax: 20000000
-  managerHireCost: 27000000
+  unlockCost: 200000000
+  cashRegisterMax: 3600000
+  managerHireCost: 1200000
   collectionCostPercent: 0.05

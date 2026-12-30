@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: MedDentistry
   m_EditorClassIdentifier: 
   businessName: med_dentistry
-  baseIncome: 930
-  upgradeCost: 18000
+  baseIncome: 740
+  customerCost: 7400
+  customerCostGrowth: 1.08
+  targets: 14000000320000006400000096000000
   cycleTime: 25
-  unlockCost: 75000
-  cashRegisterMax: 43000
-  managerHireCost: 45000
+  unlockCost: 25000
+  cashRegisterMax: 74000
+  managerHireCost: 9300
   collectionCostPercent: 0.05

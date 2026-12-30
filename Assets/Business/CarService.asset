@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: CarService
   m_EditorClassIdentifier: 
   businessName: car_service
-  baseIncome: 400
-  upgradeCost: 7800
+  baseIncome: 340
+  customerCost: 7000
+  customerCostGrowth: 1.08
+  targets: 14000000320000006400000096000000
   cycleTime: 12
-  unlockCost: 36000
-  cashRegisterMax: 18000
-  managerHireCost: 20000
+  unlockCost: 23000
+  cashRegisterMax: 34000
+  managerHireCost: 8800
   collectionCostPercent: 0.05

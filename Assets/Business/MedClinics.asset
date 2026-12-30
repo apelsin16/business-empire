@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: MedClinics
   m_EditorClassIdentifier: 
   businessName: med_clinics
-  baseIncome: 1000000
-  upgradeCost: 165000000
+  baseIncome: 74000
+  customerCost: 87000000
+  customerCostGrowth: 1.2
+  targets: 0a000000140000002300000032000000
   cycleTime: 25
-  unlockCost: 1050000000
-  cashRegisterMax: 40000000
-  managerHireCost: 55000000
+  unlockCost: 250000000
+  cashRegisterMax: 7400000
+  managerHireCost: 1500000
   collectionCostPercent: 0.05

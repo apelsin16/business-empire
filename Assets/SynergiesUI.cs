@@ -57,7 +57,7 @@ public class SynergiesUI : MonoBehaviour
             bool active = synergies.IsActive(synergy);
             _bonuses[i].text  = Loc.T(synergy.textKey, synergy.value * 100, Names(synergy.targetBranches));
             _progress[i].text = $"{Names(synergy.sourceBranches)} " +
-                (active ? Loc.T("synergy_active") : $"{synergies.GetSourceLevel(synergy)}/{synergy.requiredLevel}");
+                (active ? Loc.T("synergy_active") : $"{synergies.GetSourceCustomers(synergy)}/{synergy.requiredCustomers}");
             _bonuses[i].color = _progress[i].color = active ? Theme.Positive : Theme.Ink;
         }
     }

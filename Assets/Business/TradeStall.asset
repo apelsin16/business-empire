@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: trade_stall
   baseIncome: 7
-  upgradeCost: 70
+  customerCost: 120
+  customerCostGrowth: 1.07
+  targets: 140000003200000064000000c8000000
   cycleTime: 3
   unlockCost: 0
   cashRegisterMax: 700
-  managerHireCost: 500
+  managerHireCost: 720
   collectionCostPercent: 0.05

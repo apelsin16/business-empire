@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Малюнок бізнесу: основа, назва на вивісці й прикраси, які додаються з рівнями.
+// Малюнок бізнесу: основа, назва на вивісці й прикраси, які додаються з кожною ціллю за клієнтами.
 // Файли лежать у Resources/Art: <бізнес>, <бізнес>_up1…4 і спільні small_*
 public class BusinessArt : MonoBehaviour
 {
@@ -23,25 +23,28 @@ public class BusinessArt : MonoBehaviour
     // Золота дошка легендарного бізнесу; лежить під назвою, а не перед нею, як прикраси
     private const string GOLD_SIGN = "small_legend";
 
-    // Прикраси від дальніх до ближніх. {0} — ключ бізнесу, {1} — набір гостей.
-    // Рівні 2, 5, 10 і 20 — це покращення з Improvements, на решті спільні прикраси
-    private static readonly (int level, string picture)[] Layers =
+    private const string GUESTS = "small_guests_{1}"; // замість цих гусей набір приводить своїх
+    private const string FAMILY = "small_family_{1}";
+
+    // Прикраси від дальніх до ближніх і номер цілі, на якій вони з'являються: кожна ціль міняє
+    // малюнок помітно. {0} — ключ бізнесу, {1} — набір гостей. up1…4 — це покращення з Improvements
+    private static readonly (int target, string picture)[] Layers =
     {
-        (3,  "small_garland"),
-        (6,  "small_band"),
-        (7,  "small_lanterns"),
-        (9,  "small_awning"),
-        (16, "small_bulbs"),
-        (18, "small_balloons"),
-        (Improvements.Levels[0], "{0}_up1"),
-        (Improvements.Levels[1], "{0}_up2"),
-        (Improvements.Levels[2], "{0}_up3"),
-        (Improvements.Levels[3], "{0}_up4"),
-        (14, "small_carpet"),
-        (4,  "small_pots"),
-        (GUESTS_LEVEL, "small_guests_{1}"),
-        (FAMILY_LEVEL, "small_family_{1}"),
-        (25, "small_rich"),
+        (1, "small_garland"),
+        (2, "small_band"),
+        (2, "small_lanterns"),
+        (3, "small_awning"),
+        (4, "small_bulbs"),
+        (4, "small_balloons"),
+        (1, "{0}_up1"),
+        (2, "{0}_up2"),
+        (3, "{0}_up3"),
+        (4, "{0}_up4"),
+        (3, "small_carpet"),
+        (2, "small_pots"),
+        (1, GUESTS),
+        (3, FAMILY),
+        (4, "small_rich"),
     };
 
     [Serializable]
@@ -60,9 +63,6 @@ public class BusinessArt : MonoBehaviour
 
     private static Dictionary<string, Place> _places;
 
-    private const int GUESTS_LEVEL = 8;  // замість цих гусей набір приводить своїх
-    private const int FAMILY_LEVEL = 12;
-
     private readonly GameObject[] _layers = new GameObject[Layers.Length];
     private readonly List<(Transform layer, float start)> _popping = new List<(Transform, float)>();
     private Transform _picture;
@@ -70,7 +70,7 @@ public class BusinessArt : MonoBehaviour
     private GameObject _gold;
     private Image _set;
     private string _shownSet;
-    private int _shownLevel;
+    private int _shownTargets = -1;
 
     public static BusinessArt Create(RectTransform frame) => frame.gameObject.AddComponent<BusinessArt>();
 
@@ -97,13 +97,14 @@ public class BusinessArt : MonoBehaviour
         }
         SetSign(state.signName);
         ShowSet(GameManager.Instance.Shop.SetFor(state.data.businessName));
-        if (_shownLevel == state.level) return;
-        _shownLevel = state.level;
+        int reached = state.TargetsReached;
+        if (_shownTargets == reached) return;
+        _shownTargets = reached;
         if (state.IsLegendary && _gold == null) BuildGoldSign(!first);
 
         for (int i = 0; i < Layers.Length; i++)
         {
-            if (_layers[i] != null || state.level < Layers[i].level) continue;
+            if (_layers[i] != null || reached < Layers[i].target) continue;
             _layers[i] = BuildLayer(i, state.data.businessName);
             // Нова прикраса вистрибує, а ті, що вже були, просто стоять
             if (!first && _layers[i] != null) _popping.Add((_layers[i].transform, Time.unscaledTime));
@@ -111,7 +112,7 @@ public class BusinessArt : MonoBehaviour
         ShowCrowd();
     }
 
-    // Для магазину: бізнес без рівнів, із чужою назвою й набором, якого ще не куплено
+    // Для магазину: бізнес без прикрас, із чужою назвою й набором, якого ще не куплено
     public void ShowPreview(BusinessData business, string signName, string set)
     {
         if (_picture == null)
@@ -141,7 +142,7 @@ public class BusinessArt : MonoBehaviour
     void ShowCrowd()
     {
         for (int i = 0; i < Layers.Length; i++)
-            if (_layers[i] != null && (Layers[i].level == GUESTS_LEVEL || Layers[i].level == FAMILY_LEVEL))
+            if (_layers[i] != null && (Layers[i].picture == GUESTS || Layers[i].picture == FAMILY))
                 _layers[i].SetActive(_shownSet == null);
     }
 

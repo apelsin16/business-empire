@@ -176,7 +176,7 @@ public class ProfileScreenUI : MonoBehaviour
     static string EventTitle(string eventId, string business)
     {
         string title = Loc.T("event_" + eventId);
-        bool shared  = EventDefinitions.FindEvent(eventId)?.effect == EventEffect.UpgradeCost;
+        bool shared  = EventDefinitions.FindEvent(eventId)?.effect == EventEffect.CustomerCost;
         return shared ? title : $"{title} ({Loc.T(business)})";
     }
 }

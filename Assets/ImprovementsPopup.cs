@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Вікно з усіма покращеннями бізнесу: отримані зелені, майбутні сірі
+// Вікно з усіма цілями бізнесу: досягнуті зелені, майбутні сірі
 public static class ImprovementsPopup
 {
     public static void Show(BusinessState state)
@@ -14,18 +14,16 @@ public static class ImprovementsPopup
         UIFactory.ShrinkToFit(title, 24);
         title.text = state.FullName;
 
-        for (int i = 0; i < Improvements.Levels.Length; i++)
-            AddItem(panel, state, Improvements.Levels[i], Improvements.Name(state, i), Improvements.Details(state, i));
-        AddItem(panel, state, BusinessState.MAX_LEVEL, Loc.T("legendary"),
-            Loc.T("legendary_text", BusinessState.LEGENDARY_BONUS * 100));
+        for (int i = 0; i < state.data.targets.Length; i++) AddItem(panel, state, i);
 
         var close = UIFactory.Button(panel, () => Object.Destroy(root));
         UIFactory.SetLabel(close, Loc.T("close"));
     }
 
-    static void AddItem(Transform panel, BusinessState state, int level, string title, string text)
+    static void AddItem(Transform panel, BusinessState state, int target)
     {
-        bool done = state.level >= level;
+        bool done = state.TargetsReached > target;
+        bool last = target == state.data.targets.Length - 1;
 
         var item = UIFactory.Create("Improvement", panel, typeof(VerticalLayoutGroup));
         var layout = item.GetComponent<VerticalLayoutGroup>();
@@ -35,10 +33,11 @@ public static class ImprovementsPopup
         var name = UIFactory.Title(item, 34, 0, 44);
         UIFactory.ShrinkToFit(name, 24);
         name.color = done ? Theme.Positive : Theme.Muted;
-        name.text  = $"{Loc.T("level")} {level}: {title}";
+        name.text  = $"{Loc.Customers(state.data.targets[target])}: {Loc.T("target_reached", BusinessState.TargetFactors[target])}";
 
         var details = UIFactory.Text(item, 30);
         details.color = done ? Theme.Ink : Theme.Muted;
-        details.text  = text;
+        details.text  = $"{Improvements.Name(state, target)}. {Improvements.Details(state, target)}." +
+                        (last ? "\n" + Loc.T("legendary_text") : "");
     }
 }
