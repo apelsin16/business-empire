@@ -80,20 +80,20 @@ public class CiShot : MonoBehaviour
         }
         yield return null;
         yield return Shot("02_start"); Look("start");
-        Press(In(0, BusinessCard.CUSTOMERS), "attract"); Look("one");
+        Press(In(0, BusinessCard.ATTRACT), "attract"); Look("one");
         Tap("МАКС"); yield return null;
         yield return Shot("03_max");
-        Press(In(0, BusinessCard.CUSTOMERS), "attract");
+        Press(In(0, BusinessCard.ATTRACT), "attract");
         yield return new WaitForSecondsRealtime(0.45f); yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot(Arg("-shots") + "/04_banner.png"); yield return new WaitForSecondsRealtime(2);
         yield return Shot("05_after"); Look("max");
         food.AddMoney(5e5); food.HireManager(food.Businesses[0]); food.Unlock(food.Businesses[1]); Tap("×10"); yield return null;
-        Press(In(1, BusinessCard.CUSTOMERS), "attract cafe"); Press(In(1, BusinessCard.CUSTOMERS), "attract cafe");
+        Press(In(1, BusinessCard.ATTRACT), "attract cafe"); Press(In(1, BusinessCard.ATTRACT), "attract cafe");
         yield return new WaitForSecondsRealtime(2); yield return Shot("06_two"); Look("ten");
         Press(In(0, "Target"), "target"); yield return Shot("07_targets"); Tap(Loc.T("close")); yield return null;
         food.AddMoney(1e13);
         foreach (var b in food.Businesses) { food.Unlock(b); food.AttractCustomers(b, b.MaxCustomers - b.customers - (b == food.Businesses[0] || b == food.Businesses[2] ? 1 : 0)); }
-        yield return null; Press(In(0, BusinessCard.CUSTOMERS), "last");
+        yield return null; Press(In(0, BusinessCard.ATTRACT), "last");
         yield return new WaitForSecondsRealtime(0.6f); yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot(Arg("-shots") + "/08_legend.png"); yield return new WaitForSecondsRealtime(5);
         yield return Shot("09_legend_after");
@@ -106,7 +106,7 @@ public class CiShot : MonoBehaviour
         foreach (var l in new[] { "de", "en" })
         {
             Language.Choose(l); yield return new WaitForSecondsRealtime(1);
-            FindObjectOfType<MainUI>().Rebuild(); yield return null; yield return Shot("14_" + l); Look(l);
+            FindObjectOfType<MainUI>().Rebuild(); yield return null; Tab(0); yield return Shot("14_" + l); Look(l);
         }
         food.Businesses[0].customers = 200; Language.Choose("uk"); SaveSystem.Save();
         Application.Quit();
