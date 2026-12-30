@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Навчання: тато-гусак проводить екранами й підсвічує те, про що розповідає.
-// Показується один раз, повторити можна з профілю
+// Показується один раз, повторити можна з налаштувань
 public class Tutorial : MonoBehaviour
 {
     private const float SIDE        = 32f;

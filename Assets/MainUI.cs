@@ -10,7 +10,6 @@ public class MainUI : MonoBehaviour
     public  const int BUSINESS_SCREEN = 0;
     public  const int MANAGERS_SCREEN = 1;
     public  const int FINANCES_SCREEN = 2;
-    private const int PROFILE_SCREEN  = 5;
 
     private BottomNavUI _nav;
 
@@ -21,13 +20,17 @@ public class MainUI : MonoBehaviour
         LaunchScreenUI.Create(transform);
     }
 
-    // Після зміни мови: тексти ставляться один раз, тож будуємо все заново.
-    // Мову міняють у профілі, туди й повертаємося
+    // Після зміни мови: тексти ставляться один раз, тож будуємо все заново
+    // й лишаємося на тому самому екрані. На початку гри меню ще немає
     public void Rebuild()
     {
+        int screen = _nav != null ? _nav.Current : BUSINESS_SCREEN;
         UIFactory.Clear(transform);
-        Build(PROFILE_SCREEN);
+        Build(screen);
     }
+
+    public GameObject ShowProtection() =>
+        _nav.ShowScreen(MANAGERS_SCREEN).GetComponent<TeamScreenUI>().ShowProtection();
 
     void Build(int screen)
     {
@@ -50,11 +53,10 @@ public class MainUI : MonoBehaviour
         var screens = new[]
         {
             Screen<BranchUI>(),
-            Screen<ManagersScreenUI>(),
+            Screen<TeamScreenUI>(),
             Screen<FinancesScreenUI>(),
             Screen<FindsScreenUI>(),
-            Screen<ForbesScreenUI>(),
-            Screen<ProfileScreenUI>()
+            Screen<ForbesScreenUI>()
         };
 
         var nav = UIFactory.Create("BottomNavigation", transform);

@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Екран "Менеджери": наймання для кожного відкритого бізнесу, згруповано за гілками
+// Вкладка "Менеджери": наймання для кожного відкритого бізнесу, згруповано за гілками
 public class ManagersScreenUI : MonoBehaviour
 {
     private const float ROW_HEIGHT   = 162f;

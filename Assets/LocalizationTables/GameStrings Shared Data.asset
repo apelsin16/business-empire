@@ -472,7 +472,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
-    m_Key: nav_profile
+    m_Key: settings_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000001
+    m_Key: tab_protection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000002
+    m_Key: event_protect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000003
+    m_Key: event_back
     m_Metadata:
       m_Items: []
   - m_Id: 9000000446464

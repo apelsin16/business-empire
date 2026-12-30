@@ -12,12 +12,14 @@ public class BottomNavUI : MonoBehaviour
 
     // Порядок екранів у MainUI. Іконка: Resources/UI/nav_*, напис: ключ nav_* у GameStrings
     private static readonly string[] Items =
-        { "nav_business", "nav_managers", "nav_finances", FINDS, "nav_forbes", "nav_profile" };
+        { "nav_business", "nav_managers", "nav_finances", FINDS, "nav_forbes" };
 
     private GameObject[] _screens;
     private Image[] _icons;
     private TMP_Text[] _labels;
     private TMP_Text _newFinds;
+
+    public int Current { get; private set; }
 
     public void Init(GameObject[] screens, int first)
     {
@@ -92,6 +94,7 @@ public class BottomNavUI : MonoBehaviour
 
     public GameObject ShowScreen(int index)
     {
+        Current = index;
         for (int i = 0; i < Items.Length; i++)
         {
             bool active = i == index;

@@ -271,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000229376
-    m_Localized: "{0}: no fire extinguishers found! You can buy them in your profile."
+    m_Localized: "{0}: no fire extinguishers found! You can buy them on the Protection tab."
     m_Metadata:
       m_Items: []
   - m_Id: 9000000237568
@@ -355,7 +355,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000319488
-    m_Localized: "Protection"
+    m_Localized: "Protection against inspections and weather"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000323584
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000368640
-    m_Localized: "Active now"
+    m_Localized: "Event effects"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000372736
@@ -475,7 +475,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000000442368
-    m_Localized: "Profile"
+    m_Localized: "Settings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000001
+    m_Localized: "Protection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000002
+    m_Localized: "How to protect yourself"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000000003
+    m_Localized: "Back to the inspection"
     m_Metadata:
       m_Items: []
   - m_Id: 9000000446464
