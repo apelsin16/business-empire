@@ -651,10 +651,6 @@ MonoBehaviour:
     m_Key: improvement_next
     m_Metadata:
       m_Items: []
-  - m_Id: 9000000626688
-    m_Key: improvements_done
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000000630784
     m_Key: close
     m_Metadata:
@@ -2713,6 +2709,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002736128
     m_Key: find_pero_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002740224
+    m_Key: legendary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002744320
+    m_Key: legendary_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002748416
+    m_Key: legendary_income
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002752512
+    m_Key: legendary_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002756608
+    m_Key: legendary_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002760704
+    m_Key: legendary_in_branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002764800
+    m_Key: legendary_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002768896
+    m_Key: max_level
     m_Metadata:
       m_Items: []
   m_Metadata:

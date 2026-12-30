@@ -127,6 +127,21 @@ public class BranchUI : MonoBehaviour
         UIFactory.ShrinkToFit(_allLabel, 22);
     }
 
+    // Ціль над списком гілок: скільки бізнесів уже легендарні
+    GameObject BuildLegendary()
+    {
+        var (count, total) = GameManager.Instance.GetLegendary();
+        var card = UIFactory.Card(_list);
+        UIFactory.Title(card, 38).text = Loc.T("legendary_count", count, total);
+        var bar = UIFactory.Bar(card, Theme.Money, 14);
+        bar.parent.gameObject.AddComponent<LayoutElement>().preferredHeight = 28;
+        UIFactory.SetFill(bar, total > 0 ? (double)count / total : 0);
+        var hint = UIFactory.Text(card, 30);
+        hint.color = Theme.Muted;
+        hint.text  = Loc.T("legendary_hint", BusinessState.MAX_LEVEL, BusinessState.LEGENDARY_BONUS * 100);
+        return card.gameObject;
+    }
+
     void ShowBranch(int index)
     {
         // Стан бізнесів лишається в Branch, картки створюємо заново
@@ -140,6 +155,8 @@ public class BranchUI : MonoBehaviour
         bool all   = index == ALL_BRANCHES;
         var branch = all ? null : _branches[index];
         if (all)
+        {
+            _cards.Add(BuildLegendary());
             for (int i = 0; i < _branches.Length; i++)
             {
                 int chosen = i;
@@ -149,6 +166,7 @@ public class BranchUI : MonoBehaviour
                     ScrollToTab(chosen);
                 }));
             }
+        }
         else if (branch.IsOpen)
         {
             foreach (var business in branch.Businesses)

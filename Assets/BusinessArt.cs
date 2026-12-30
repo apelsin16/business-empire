@@ -20,6 +20,9 @@ public class BusinessArt : MonoBehaviour
     // Місце назви на вивісці, частки малюнка; однакове для всіх бізнесів
     private static readonly Rect SignArea = new Rect(0.305f, 0.505f, 0.39f, 0.14f);
 
+    // Золота дошка легендарного бізнесу; лежить під назвою, а не перед нею, як прикраси
+    private const string GOLD_SIGN = "small_legend";
+
     // Прикраси від дальніх до ближніх. {0} — ключ бізнесу, {1} — набір гостей.
     // Рівні 2, 5, 10 і 20 — це покращення з Improvements, на решті спільні прикраси
     private static readonly (int level, string picture)[] Layers =
@@ -64,6 +67,7 @@ public class BusinessArt : MonoBehaviour
     private readonly List<(Transform layer, float start)> _popping = new List<(Transform, float)>();
     private Transform _picture;
     private TMP_Text _sign;
+    private GameObject _gold;
     private Image _set;
     private string _shownSet;
     private int _shownLevel;
@@ -95,6 +99,7 @@ public class BusinessArt : MonoBehaviour
         ShowSet(GameManager.Instance.Shop.SetFor(state.data.businessName));
         if (_shownLevel == state.level) return;
         _shownLevel = state.level;
+        if (state.IsLegendary && _gold == null) BuildGoldSign(!first);
 
         for (int i = 0; i < Layers.Length; i++)
         {
@@ -170,11 +175,36 @@ public class BusinessArt : MonoBehaviour
         _sign = text;
     }
 
+    void BuildGoldSign(bool pop)
+    {
+        _gold = BuildPicture(GOLD_SIGN);
+        if (_gold == null) return;
+        _gold.transform.SetAsFirstSibling();
+        _sign.enableVertexGradient = false; // золоті літери на золоті не прочитати
+        _sign.color = Theme.Ink;
+        if (pop) _popping.Add((_gold.transform, Time.unscaledTime));
+    }
+
     GameObject BuildLayer(int index, string businessKey)
     {
         int crowd = 0;
         foreach (char letter in businessKey) crowd += letter;
         string picture = string.Format(Layers[index].picture, businessKey, crowd % CROWDS);
+        var layer = BuildPicture(picture);
+        if (layer == null) return null;
+
+        // Порядок накладання не залежить від того, що з'явилося раніше.
+        // Назва лежить одразу над основою, тож перед нею стоять лише ближчі прикраси
+        int position = _gold == null ? 1 : 2;
+        for (int i = 0; i < index; i++)
+            if (_layers[i] != null) position++;
+        layer.transform.SetSiblingIndex(position);
+        return layer;
+    }
+
+    // Обрізаний малюнок на своєму місці; null, якщо його немає
+    GameObject BuildPicture(string picture)
+    {
         if (!FindPlace(picture, out var place)) return null;
 
         var layer = UIFactory.Create(picture, _picture, typeof(Image));
@@ -184,13 +214,6 @@ public class BusinessArt : MonoBehaviour
         var image = layer.GetComponent<Image>();
         image.sprite        = Resources.Load<Sprite>(FOLDER + picture);
         image.raycastTarget = false;
-
-        // Порядок накладання не залежить від того, що з'явилося раніше.
-        // Назва лежить одразу над основою, тож перед нею стоять лише ближчі прикраси
-        int position = 1;
-        for (int i = 0; i < index; i++)
-            if (_layers[i] != null) position++;
-        layer.SetSiblingIndex(position);
         return layer.gameObject;
     }
 

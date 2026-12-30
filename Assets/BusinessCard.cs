@@ -157,6 +157,12 @@ public class BusinessCard : MonoBehaviour
     void Upgrade()
     {
         if (!_branch.Upgrade(_state)) return;
+        if (_state.IsLegendary)
+        {
+            var (count, total) = GameManager.Instance.GetLegendary();
+            Toast.Show($"{Loc.T("legendary_now", _state.FullName)}\n{Loc.T("legendary_count", count, total)}");
+            return;
+        }
         int got = Improvements.At(_state.level);
         if (got >= 0)
             Toast.Show($"{Improvements.Name(_state, got)}!\n{Improvements.Details(_state, got)}");
@@ -277,19 +283,29 @@ public class BusinessCard : MonoBehaviour
     {
         _level.text = $"{Loc.T("level")} {_state.level}";
         UIFactory.SetLabel(_collect, Loc.T(_state.hasManager ? "manager" : "collect"));
-        UIFactory.SetLabel(_upgrade, $"{Loc.T("upgrade")}\n{Loc.Money(_state.UpgradeCost)}");
-        _upgrade.interactable = _branch.branchMoney >= _state.UpgradeCost;
+        bool legendary = _state.IsLegendary;
+        UIFactory.SetLabel(_upgrade, legendary
+            ? Loc.T("max_level")
+            : $"{Loc.T("upgrade")}\n{Loc.Money(_state.UpgradeCost)}");
+        _upgrade.interactable = !legendary && _branch.branchMoney >= _state.UpgradeCost;
         UIFactory.SetLabel(_expand, $"{Loc.T("till_expand")}\n{Loc.Money(_state.TillCost)}");
         _expand.interactable = _branch.branchMoney >= _state.TillCost;
 
-        int next = Improvements.Next(_state.level);
-        _improvement.text = next < Improvements.Levels.Length
-            ? Loc.T("improvement_next", Improvements.Levels[next], Improvements.Name(_state, next))
-            : Loc.T("improvements_done");
+        _improvement.text  = legendary ? Loc.T("legendary_income", BusinessState.LEGENDARY_BONUS * 100) : NextImprovement();
+        _improvement.color = legendary ? Theme.Positive : Theme.Muted;
 
         _art.Show(_state);
 
         RefreshCash();
+    }
+
+    // Після останнього покращення лишається тільки стати легендарним
+    string NextImprovement()
+    {
+        int next = Improvements.Next(_state.level);
+        return next < Improvements.Levels.Length
+            ? Loc.T("improvement_next", Improvements.Levels[next], Improvements.Name(_state, next))
+            : Loc.T("improvement_next", BusinessState.MAX_LEVEL, Loc.T("legendary"));
     }
 
     void RefreshCash()

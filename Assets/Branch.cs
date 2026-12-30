@@ -52,6 +52,18 @@ public class Branch : MonoBehaviour
         }
     }
 
+    public int LegendaryCount
+    {
+        get
+        {
+            int count = 0;
+            if (!IsOpen) return count;
+            foreach (var business in Businesses)
+                if (business.IsLegendary) count++;
+            return count;
+        }
+    }
+
     // Дохід відкритих бізнесів разом
     public double IncomePerSecond
     {
@@ -108,7 +120,7 @@ public class Branch : MonoBehaviour
 
     public bool Upgrade(BusinessState business)
     {
-        if (!business.isUnlocked || !SpendMoney(business.UpgradeCost)) return false;
+        if (!business.isUnlocked || business.IsLegendary || !SpendMoney(business.UpgradeCost)) return false;
         business.level++;
         GameManager.Instance?.NotifyLevelsChanged();
         return true;

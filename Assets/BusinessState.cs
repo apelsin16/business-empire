@@ -6,6 +6,8 @@ using UnityEngine;
 public class BusinessState
 {
     public const int    LEVEL_TO_UNLOCK_NEXT     = 10;  // GDD 2.2: наступний бізнес після 10 рівня
+    public const int    MAX_LEVEL                = 25;  // далі бізнес не росте: він легендарний
+    public const double LEGENDARY_BONUS          = 0.5; // +50% до доходу; з ним гра з межею триває стільки ж, скільки без неї
     public const double MANAGER_COLLECT_INTERVAL = 10;  // як часто менеджер забирає касу, поки гру відкрито
 
     // GDD 10.3: касу розширюють окремою покупкою, для кіоску "до 2000 за 300"
@@ -53,8 +55,13 @@ public class BusinessState
         signName  = BusinessNames.Pick(data.businessName);
     }
 
+    // У старих збереженнях рівень буває вищим за межу: він лишається і теж отримує бонус
+    public bool IsLegendary => isUnlocked && level >= MAX_LEVEL;
+
+    private double LegendaryFactor => IsLegendary ? 1 + LEGENDARY_BONUS : 1;
+
     // Дохід, коли менеджер задоволений
-    private double FullIncomePerCycle => data.baseIncome * level * incomeFactor;
+    private double FullIncomePerCycle => data.baseIncome * level * incomeFactor * LegendaryFactor;
 
     public double IncomePerCycle  => FullIncomePerCycle * (hasManager ? ManagerMoods.IncomeFactor(mood) : 1);
     public double IncomePerSecond => data.cycleTime > 0 ? IncomePerCycle / data.cycleTime : 0;
@@ -76,7 +83,7 @@ public class BusinessState
     }
 
     private double OwnCashMax => data.cashRegisterMax * Math.Pow(TILL_GROWTH, tillLevel);
-    public double CashMax    => OwnCashMax * cashFactor;
+    public double CashMax    => OwnCashMax * cashFactor * LegendaryFactor; // більший дохід має вміститися
     public double TillCost   => OwnCashMax * TILL_COST_SHARE;
     public bool   IsCashFull => cashRegister >= CashMax;
 

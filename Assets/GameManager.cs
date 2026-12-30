@@ -220,6 +220,18 @@ public class GameManager : MonoBehaviour
     // Для рейтингу багатіїв: гроші й усе, що витрачено на розкіш
     public double GetTotalAssets() => GetTotalMoney() + Luxury.State.spent * OwnAccount.DOLLAR_RATE;
 
+    // Легендарні бізнеси в усіх гілках і скільки бізнесів у грі всього
+    public (int count, int total) GetLegendary()
+    {
+        int count = 0, total = 0;
+        foreach (var branch in branches)
+        {
+            count += branch.LegendaryCount;
+            total += branch.Businesses.Count;
+        }
+        return (count, total);
+    }
+
     // Публічний метод для зовнішніх класів (Branch тощо)
     public void NotifyMoneyChanged() => OnMoneyChanged?.Invoke();
 

@@ -654,10 +654,6 @@ MonoBehaviour:
     m_Localized: "Next, level {0}: {1}"
     m_Metadata:
       m_Items: []
-  - m_Id: 9000000626688
-    m_Localized: "All improvements done"
-    m_Metadata:
-      m_Items: []
   - m_Id: 9000000630784
     m_Localized: "Close"
     m_Metadata:
@@ -2716,6 +2712,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9000002736128
     m_Localized: "It fell out for joy after the tax report."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002740224
+    m_Localized: "Legendary business"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002744320
+    m_Localized: "Income up by {0}%, a bigger till and a golden sign. There is no higher level."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002748416
+    m_Localized: "Legendary business: income +{0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002752512
+    m_Localized: "{0} is now a legendary business!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002756608
+    m_Localized: "Legendary businesses: {0} of {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002760704
+    m_Localized: "Legendary: {0} of {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002764800
+    m_Localized: "At level {0} a business gets a golden sign and {1}% more income. Collect them all!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9000002768896
+    m_Localized: "Top\nlevel"
     m_Metadata:
       m_Items: []
   references:
