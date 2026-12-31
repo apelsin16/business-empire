@@ -88,8 +88,20 @@ public static class EventsMenu
         var state = GameManager.Instance.Elections.State;
         state.level = Elections.LEVELS;
         state.mandateUntil = GameManager.Now + Elections.MANDATE_DAYS * 24 * 3600;
+        GameManager.Instance.SyncCouncil();
         GameManager.Instance.NotifyBusinessesChanged();
         ElectionScreenUI.Open(); // картка вгорі з'являється лише від двох гілок
+    }
+
+    [MenuItem("Бізнес по-українськи/Вибори/Наступна сесія ради зараз")]
+    static void NextSession()
+    {
+        if (!IsPlaying()) return;
+        var gm = GameManager.Instance;
+        gm.SyncCouncil();
+        if (!gm.Council.HasMoreSessions(gm.Elections)) return;
+        long wait = System.Math.Max(0, gm.Council.NextAt - GameManager.Now);
+        gm.Elections.State.mandateUntil = gm.Council.State.mandate -= wait; // мандат скінчиться раніше на стільки ж
     }
 
     [MenuItem("Бізнес по-українськи/Магазин/Забути покупки")]

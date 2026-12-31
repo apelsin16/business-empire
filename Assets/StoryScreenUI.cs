@@ -1,10 +1,11 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
 // Екран поверх усієї гри, де історію розповідають картками: шапка, список, малюнок, репліки, вибір.
-// На ньому стоять вибори й Нацбанк
+// На ньому стоять вибори, сесія ради й Нацбанк
 public abstract class StoryScreenUI : MonoBehaviour
 {
     private const float HEADER_HEIGHT = 124f;
@@ -13,6 +14,8 @@ public abstract class StoryScreenUI : MonoBehaviour
     private const float FACE          = 130f;
     private const float RADIUS        = 34f;
     private const float PRICE_WIDTH   = 170f;
+    private const float CONTROL       = 88f; // висота повзунка й кнопок біля нього
+    private const float KNOB          = 56f;
 
     protected static readonly Color Right = Theme.Hex("#CFEBD9");
     protected static readonly Color Wrong = Theme.Hex("#F8D5D8");
@@ -136,6 +139,60 @@ public abstract class StoryScreenUI : MonoBehaviour
         price.color     = Theme.Accent;
         price.text      = text;
         return price;
+    }
+
+    // Повзунок із кнопками «−» і «+». set може взяти не все, тож рукоятка стає туди, що каже get
+    protected static void Stepper(Transform card, int min, int max, Func<int> get, Action<int> set)
+    {
+        var line = UIFactory.Line(card);
+        Slider slider = null;
+        void Move(int value)
+        {
+            set(Mathf.Clamp(value, min, max));
+            slider.SetValueWithoutNotify(get());
+        }
+        SmallButton(line, "−", () => Move(get() - 1), CONTROL);
+
+        var root = UIFactory.Create("Slider", line, typeof(Image), typeof(Slider), typeof(LayoutElement));
+        root.GetComponent<Image>().color = new Color(0, 0, 0, 0); // уся висота ловить палець
+        var size = root.GetComponent<LayoutElement>();
+        size.minHeight = CONTROL;
+        size.flexibleWidth = 1;
+        var fill = UIFactory.Bar(root, Theme.Accent, 9);
+        var track = (RectTransform)fill.parent;
+        track.anchorMin = new Vector2(0, 0.5f);
+        track.anchorMax = new Vector2(1, 0.5f);
+        track.sizeDelta = new Vector2(0, 18);
+        track.GetComponent<Image>().raycastTarget = fill.GetComponent<Image>().raycastTarget = false;
+        var area = UIFactory.Create("Area", root);
+        UIFactory.Stretch(area);
+        area.offsetMin = new Vector2(KNOB / 2, 0);
+        area.offsetMax = new Vector2(-KNOB / 2, 0);
+        var knob = UIFactory.Create("Knob", area, typeof(Image));
+        knob.sizeDelta = new Vector2(KNOB, KNOB - CONTROL); // висоту рукоятки Slider розтягує
+        UIFactory.Round(knob.GetComponent<Image>(), Theme.Accent, KNOB / 2);
+
+        slider = root.GetComponent<Slider>();
+        slider.transition   = Selectable.Transition.None;
+        slider.fillRect     = fill;
+        slider.handleRect   = knob;
+        slider.wholeNumbers = true;
+        slider.minValue     = min;
+        slider.maxValue     = max;
+        slider.SetValueWithoutNotify(get());
+        slider.onValueChanged.AddListener(value => Move((int)value));
+
+        SmallButton(line, "+", () => Move(get() + 1), CONTROL);
+    }
+
+    protected static GameButton SmallButton(Transform line, string text, UnityAction onClick, float width = 0)
+    {
+        var button = UIFactory.Button(line, onClick, width);
+        button.GetComponent<LayoutElement>().preferredHeight = CONTROL;
+        button.SetStyle(Theme.Quiet);
+        button.SetFont(Theme.Bold, 34);
+        UIFactory.SetLabel(button, text);
+        return button;
     }
 
     protected void MainButton(string text, UnityAction onClick)

@@ -71,8 +71,10 @@ public class ElectionBanner : MonoBehaviour
         {
             bool boost = gm.Elections.BoostsLeft > 0;
             bool bank  = gm.Bank.State.hasTerm || gm.Bank.IsNewOffer(gm.Elections);
-            call   = boost || bank;
+            bool council = gm.Council.State.hasSession || gm.Council.CanMeet(gm.Elections, now);
+            call   = boost || council || bank;
             status = boost ? ElectionTexts.T("boost_title")
+                : council ? CouncilTexts.T("waiting")
                 : bank ? BankTexts.T(gm.Bank.State.hasTerm ? "title" : "offer")
                 : ElectionTexts.T("mandate", Loc.Duration(state.mandateUntil - now));
         }
