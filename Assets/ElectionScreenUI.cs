@@ -11,6 +11,7 @@ public class ElectionScreenUI : MonoBehaviour
     private const float HEADER_HEIGHT = 124f;
     private const float SCENE_RATIO   = 520f / 1024f;
     private const float SCENE_HEIGHT  = 470f; // на планшеті малюнок не ширший за це
+    private const float DAY_CROP      = 0.8f; // у день кампанії малюнок нижчий, щоб усі дії були на екрані
     private const float FACE          = 130f;
     private const float RADIUS        = 34f;
     private const float PRICE_WIDTH   = 170f;
@@ -33,6 +34,8 @@ public class ElectionScreenUI : MonoBehaviour
     private static GameManager Game => GameManager.Instance;
     private static Elections Elections => GameManager.Instance.Elections;
     private static Campaign C => Elections.State.campaign;
+
+    public static bool IsOpen => _open != null;
 
     public static void Open()
     {
@@ -90,7 +93,7 @@ public class ElectionScreenUI : MonoBehaviour
         area.offsetMax = new Vector2(0, -HEADER_HEIGHT);
         _list = UIFactory.ScrollList(area);
         var layout = _list.GetComponent<VerticalLayoutGroup>();
-        layout.spacing = 20;
+        layout.spacing = 16;
     }
 
     void Show()
@@ -242,7 +245,7 @@ public class ElectionScreenUI : MonoBehaviour
 
     void ShowDay()
     {
-        Scene("hall_" + C.level);
+        Scene("hall_" + C.level, DAY_CROP);
         Rating();
 
         var days = UIFactory.Card(_list);
@@ -267,10 +270,11 @@ public class ElectionScreenUI : MonoBehaviour
                 ? T("act_wheat_text", Math.Round(Elections.ScandalChance * 100), Elections.WHEAT_SCANDAL)
             : action == ElectionAction.Quiz ? T("act_quiz_text", Elections.QUIZ_SECONDS)
             : T(key + "_text");
-        if (usable && !Elections.IsUnlimited(action)) text += ". " + T("left", left);
+        string name = T(action == ElectionAction.Project ? $"{key}_{C.level}" : key);
+        if (left > 0 && !Elections.IsUnlimited(action)) name += $" <size=75%><color=#44587C>{T("left", left)}</color></size>";
 
         var tile = Tile(_list, () => Do(() => Elections.Do(action)), usable, Theme.Card);
-        Caption(tile, T(action == ElectionAction.Project ? $"{key}_{C.level}" : key), text);
+        Caption(tile, name, text);
         int cost = Elections.Cost(action);
         Price(tile, (cost > 0 ? Fund(cost) + "\n" : "") +
             $"<size=80%><color=#17663A>{T("up_to", Elections.Gain(action))}</color></size>");
@@ -465,7 +469,8 @@ public class ElectionScreenUI : MonoBehaviour
 
     static string Fund(int units) => Loc.Dollars(Elections.Dollars(C.level, units));
 
-    void Scene(string name)
+    // crop: яку частину висоти малюнка видно, зрізаємо верх
+    void Scene(string name, float crop = 1)
     {
         // Список ще не має розміру в кадрі, коли його створено, тож рахуємо від екрана
         var canvas  = (RectTransform)UIFactory.MainCanvas();
@@ -473,12 +478,12 @@ public class ElectionScreenUI : MonoBehaviour
         float height = Mathf.Min(width * SCENE_RATIO, SCENE_HEIGHT);
 
         var place = UIFactory.Create("Scene", _list, typeof(LayoutElement));
-        place.GetComponent<LayoutElement>().minHeight = height;
+        place.GetComponent<LayoutElement>().minHeight = height * crop;
         var frame = UIFactory.Create("Frame", place, typeof(Image), typeof(Mask));
-        frame.sizeDelta = new Vector2(height / SCENE_RATIO, height);
+        frame.sizeDelta = new Vector2(height / SCENE_RATIO, height * crop);
         UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS);
         var picture = UIFactory.Create("Picture", frame, typeof(Image));
-        UIFactory.Stretch(picture);
+        UIFactory.Bottom(picture, 0, height);
         picture.GetComponent<Image>().sprite = ElectionTexts.Picture(name);
         picture.GetComponent<Image>().raycastTarget = false;
     }
