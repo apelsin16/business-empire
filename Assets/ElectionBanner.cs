@@ -69,8 +69,12 @@ public class ElectionBanner : MonoBehaviour
         }
         else if (gm.Elections.HasMandate)
         {
-            call   = gm.Elections.BoostsLeft > 0;
-            status = call ? ElectionTexts.T("boost_title") : ElectionTexts.T("mandate", Loc.Duration(state.mandateUntil - now));
+            bool boost = gm.Elections.BoostsLeft > 0;
+            bool bank  = gm.Bank.State.hasTerm || gm.Bank.IsNewOffer(gm.Elections);
+            call   = boost || bank;
+            status = boost ? ElectionTexts.T("boost_title")
+                : bank ? BankTexts.T(gm.Bank.State.hasTerm ? "title" : "offer")
+                : ElectionTexts.T("mandate", Loc.Duration(state.mandateUntil - now));
         }
         else if (now < state.retryAt)
             status = ElectionTexts.T("wait", Loc.Duration(state.retryAt - now));

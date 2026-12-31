@@ -6,27 +6,15 @@ using UnityEngine.UI;
 
 // Вибори поверх усієї гри: рада, фонд, день кампанії, ефір, дебати, двір, компромат, підсумок і мандат.
 // Після кожного кроку список будується заново зі збереженого стану
-public class ElectionScreenUI : MonoBehaviour
+public class ElectionScreenUI : StoryScreenUI
 {
-    private const float HEADER_HEIGHT = 124f;
-    private const float SCENE_RATIO   = 520f / 1024f;
-    private const float SCENE_HEIGHT  = 470f; // на планшеті малюнок не ширший за це
-    private const float DAY_CROP      = 0.8f; // у день кампанії малюнок нижчий, щоб усі дії були на екрані
-    private const float FACE          = 130f;
-    private const float RADIUS        = 34f;
-    private const float PRICE_WIDTH   = 170f;
+    private const float DAY_CROP = 0.8f; // у день кампанії малюнок нижчий, щоб усі дії були на екрані
 
-    private static readonly Color Right = Theme.Hex("#CFEBD9");
-    private static readonly Color Wrong = Theme.Hex("#F8D5D8");
     private static readonly string[] Faces = { "olga", "did", "hanna" };
     private static readonly string[] Names = { "olga", "stepan", "hanna" };
 
     private static ElectionScreenUI _open;
 
-    private TMP_Text _title;
-    private TMP_Text _money;
-    private RectTransform _safe;
-    private RectTransform _list;
     private RectTransform _timer; // смужка часу на відповідь; null, коли відповідати не треба
     private float _timeLeft;
     private int _shownLevel;
@@ -42,11 +30,7 @@ public class ElectionScreenUI : MonoBehaviour
         var canvas = UIFactory.MainCanvas();
         if (canvas == null || _open != null) return;
 
-        var root = UIFactory.Create("ElectionScreen", canvas, typeof(Image));
-        UIFactory.Stretch(root);
-        root.GetComponent<Image>().color = Theme.Sky;
-        _open = root.gameObject.AddComponent<ElectionScreenUI>();
-        _open.Build();
+        _open = Create<ElectionScreenUI>("ElectionScreen", canvas);
         _open.Show();
         Game.Events.Hold = true;
     }
@@ -65,35 +49,6 @@ public class ElectionScreenUI : MonoBehaviour
         _timeLeft -= Mathf.Min(Time.unscaledDeltaTime, 0.1f); // згорнута гра часу не забирає
         UIFactory.SetFill(_timer, _timeLeft / Elections.QUIZ_SECONDS);
         if (_timeLeft <= 0) Do(() => Elections.AnswerQuestion(-1));
-    }
-
-    // ---- Побудова ----
-
-    void Build()
-    {
-        _safe = UIFactory.Create("Safe", transform, typeof(SafeArea));
-
-        var header = UIFactory.Create("Header", _safe, typeof(Image));
-        UIFactory.Top(header, 0, HEADER_HEIGHT);
-        header.offsetMin -= new Vector2(MainUI.BLEED, 0);
-        header.offsetMax += new Vector2(MainUI.BLEED, MainUI.BLEED);
-        header.GetComponent<Image>().color = Theme.Ink;
-
-        var line = UIFactory.Line(_safe);
-        UIFactory.Top(line, 14, HEADER_HEIGHT - 28, 36, UIFactory.LIST_PADDING);
-        _title = UIFactory.Title(line, 50);
-        _title.color = Color.white;
-        UIFactory.ShrinkToFit(_title, 30);
-        _money = UIFactory.Title(line, 42, UIFactory.AUTO);
-        _money.color = Theme.Money;
-        UIFactory.CloseButton(line, () => Destroy(gameObject), HEADER_HEIGHT - 28);
-
-        var area = UIFactory.Create("List", _safe);
-        UIFactory.Stretch(area);
-        area.offsetMax = new Vector2(0, -HEADER_HEIGHT);
-        _list = UIFactory.ScrollList(area);
-        var layout = _list.GetComponent<VerticalLayoutGroup>();
-        layout.spacing = 16;
     }
 
     void Show()
@@ -156,6 +111,7 @@ public class ElectionScreenUI : MonoBehaviour
             Note(card, T("mandate", Loc.Duration(state.mandateUntil - now)), Theme.Positive);
             ShowBoosts();
         }
+        ShowBank();
         ShowPromises();
 
         if (Elections.CanRun(open, now)) ShowFund(next);
@@ -206,6 +162,23 @@ public class ElectionScreenUI : MonoBehaviour
             var mark = Price(tile, T("branch_x2"));
             mark.color = chosen ? Theme.Positive : Theme.Accent;
         }
+    }
+
+    // Депутатові Верховної Ради пропонують Нацбанк; розпочатий термін триває й після мандата
+    void ShowBank()
+    {
+        var bank = Game.Bank;
+        long now = GameManager.Now;
+        if (!bank.State.hasTerm && !bank.IsOffered(Elections) && !bank.HasBonus(now)) return;
+        if (bank.IsNewOffer(Elections)) bank.SeeOffer(Elections);
+        var card = UIFactory.Card(_list);
+        Heading(card, BankTexts.T(bank.State.hasTerm || !bank.IsOffered(Elections) ? "title" : "offer"));
+        if (bank.HasBonus(now))
+            Note(card, BankScreenUI.Reward(bank.State.bonus) + "\n" + BankTexts.T("left", Loc.Duration(bank.State.bonusUntil - now)), Theme.Positive);
+        if (!bank.State.hasTerm && !bank.IsOffered(Elections)) return;
+        Note(card, bank.State.hasTerm ? BankTexts.T("going", bank.Turn + 1, bank.Limit) : BankTexts.T("offer_text"), Theme.Muted);
+        var tile = Tile(card, () => BankScreenUI.Open(Show), true, Theme.Track);
+        UIFactory.Title(tile, 36).text = BankTexts.T(bank.State.hasTerm ? "continue" : "look");
     }
 
     void ShowPromises()
@@ -464,29 +437,14 @@ public class ElectionScreenUI : MonoBehaviour
 
     // ---- Елементи ----
 
+    void Scene(string name, float crop = 1) => Scene(ElectionTexts.Picture(name), crop);
+
+    void Talk(string face, string name, string words) => Talk(ElectionTexts.Picture("face_" + face), name, words);
+
     static string T(string key) => ElectionTexts.T(key);
     static string T(string key, params object[] args) => ElectionTexts.T(key, args);
 
     static string Fund(int units) => Loc.Dollars(Elections.Dollars(C.level, units));
-
-    // crop: яку частину висоти малюнка видно, зрізаємо верх
-    void Scene(string name, float crop = 1)
-    {
-        // Список ще не має розміру в кадрі, коли його створено, тож рахуємо від екрана
-        var canvas  = (RectTransform)UIFactory.MainCanvas();
-        float width = canvas.rect.width * (_safe.anchorMax.x - _safe.anchorMin.x) - 2 * UIFactory.LIST_PADDING;
-        float height = Mathf.Min(width * SCENE_RATIO, SCENE_HEIGHT);
-
-        var place = UIFactory.Create("Scene", _list, typeof(LayoutElement));
-        place.GetComponent<LayoutElement>().minHeight = height * crop;
-        var frame = UIFactory.Create("Frame", place, typeof(Image), typeof(Mask));
-        frame.sizeDelta = new Vector2(height / SCENE_RATIO, height * crop);
-        UIFactory.Round(frame.GetComponent<Image>(), Color.white, RADIUS);
-        var picture = UIFactory.Create("Picture", frame, typeof(Image));
-        UIFactory.Bottom(picture, 0, height);
-        picture.GetComponent<Image>().sprite = ElectionTexts.Picture(name);
-        picture.GetComponent<Image>().raycastTarget = false;
-    }
 
     // Ви зліва, суперник справа, між ними ті, хто вагається; риска посередині: 50%
     void Rating()
@@ -523,70 +481,12 @@ public class ElectionScreenUI : MonoBehaviour
         UIFactory.ShrinkToFit(text, 22);
     }
 
-    void Talk(string face, string name, string words)
-    {
-        var card = UIFactory.Card(_list);
-        var line = UIFactory.Line(card);
-        UIFactory.Picture(line, ElectionTexts.Picture("face_" + face), FACE, FACE);
-        var stack = UIFactory.Create("Words", line, typeof(VerticalLayoutGroup), typeof(LayoutElement));
-        stack.GetComponent<LayoutElement>().preferredWidth = 0;
-        stack.GetComponent<LayoutElement>().flexibleWidth  = 1;
-        stack.GetComponent<VerticalLayoutGroup>().childForceExpandHeight = false;
-        stack.GetComponent<VerticalLayoutGroup>().childAlignment = TextAnchor.MiddleLeft;
-        stack.GetComponent<VerticalLayoutGroup>().spacing = 6;
-        Note(stack, name, Theme.Muted);
-        UIFactory.Text(stack, 36).text = words;
-    }
-
-    static void Heading(Transform card, string text) => UIFactory.Title(card, 41).text = text;
-
-    static void Note(Transform card, string text, Color color)
-    {
-        var note = UIFactory.Text(card, 32);
-        note.color = color;
-        note.text  = text;
-    }
-
     static void Verdict(Transform card, string name, int delta)
     {
         string change = delta == 0 ? T("no_change") : delta > 0 ? $"+{delta}%" : $"−{-delta}%";
         var text = UIFactory.Title(card, 41);
         string color = delta > 0 ? "17663A" : delta < 0 ? "C9202F" : "44587C";
         text.text = (name == "" ? "" : name + "  ") + $"<color=#{color}>{change}</color>";
-    }
-
-    // Рядок, на який натискають; висота за текстом
-    static RectTransform Tile(Transform parent, UnityAction onClick, bool usable, Color color)
-    {
-        var tile = UIFactory.Create("Tile", parent, typeof(Image), typeof(HorizontalLayoutGroup), typeof(CanvasGroup));
-        UIFactory.Round(tile.GetComponent<Image>(), color, RADIUS);
-        var layout = tile.GetComponent<HorizontalLayoutGroup>();
-        layout.padding = new RectOffset((int)UIFactory.ROW_PADDING, (int)UIFactory.ROW_PADDING, 18, 20);
-        layout.spacing = 20;
-        layout.childForceExpandWidth = false;
-        if (onClick == null) return tile;
-
-        var button = tile.gameObject.AddComponent<Button>();
-        button.onClick.AddListener(onClick);
-        button.interactable = usable;
-        tile.GetComponent<CanvasGroup>().alpha = usable ? 1 : 0.55f;
-        return tile;
-    }
-
-    static void Caption(Transform tile, string name, string text)
-    {
-        var caption = UIFactory.Caption(tile, name);
-        caption.fontSize = 29;
-        caption.text     = text;
-    }
-
-    static TMP_Text Price(Transform tile, string text)
-    {
-        var price = UIFactory.Title(tile, 34, PRICE_WIDTH);
-        price.alignment = TextAlignmentOptions.MidlineRight;
-        price.color     = Theme.Accent;
-        price.text      = text;
-        return price;
     }
 
     // Відповідь; після вибору вона лише показує колір
@@ -596,12 +496,5 @@ public class ElectionScreenUI : MonoBehaviour
         var tile = Tile(_list, open ? onClick : null, true, open ? Theme.Card : answered);
         tile.GetComponent<HorizontalLayoutGroup>().padding.top = tile.GetComponent<HorizontalLayoutGroup>().padding.bottom = 26;
         UIFactory.Text(tile, 35).text = text;
-    }
-
-    void MainButton(string text, UnityAction onClick)
-    {
-        var button = UIFactory.Button(_list, onClick);
-        button.SetFont(Theme.Bold, 40);
-        UIFactory.SetLabel(button, text);
     }
 }

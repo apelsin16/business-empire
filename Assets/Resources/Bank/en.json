@@ -1,0 +1,578 @@
+{
+ "cards": [
+  {
+   "picture": "bank",
+   "who": "",
+   "title": "Your first day at the National Bank",
+   "text": "Prices rose {0}% in a year. Your task: bring inflation down to 5% in {1} years without leaving people jobless.",
+   "fact": "The real target is 5% too. Parliament appoints the governor for 7 years on the President’s proposal, and party membership must be suspended.",
+   "source": "Law on the National Bank, Article 18"
+  },
+  {
+   "picture": "ask",
+   "who": "rival",
+   "title": "The government asks you to print money",
+   "text": "Just 100 billion. Roads, pensions, a bench. No one will notice!",
+   "fact": "The law bans the National Bank from lending to the state. The ban is suspended under martial law.",
+   "source": "National Bank, policy guidelines, 2024"
+  },
+  {
+   "picture": "ask",
+   "who": "rival",
+   "title": "The government is back",
+   "text": "This is definitely the last time. Elections are near, and even the mice have left the budget.",
+   "fact": "In 2022 the National Bank bought war bonds for 400 billion hryvnias. Prices rose 26.6% that year, though mainly because of the war, not only the printing.",
+   "source": "National Bank, annual report 2022"
+  },
+  {
+   "picture": "gas",
+   "who": "olga",
+   "title": "Gas got more expensive",
+   "text": "The bill came. I turned it over twice, I thought it was upside down.",
+   "fact": "A rate can’t make gas cheaper. So the National Bank lets inflation stray from 5% for a while when outside forces push prices.",
+   "source": "National Bank, policy guidelines, 2024"
+  },
+  {
+   "picture": "drought",
+   "who": "did",
+   "title": "A bad harvest",
+   "text": "The corn is knee-high this year. Knee-high to a sparrow.",
+   "fact": "A bad harvest hits twice: food gets dearer, and grain exports bring in fewer dollars.",
+   "source": ""
+  },
+  {
+   "picture": "harvest",
+   "who": "did",
+   "title": "A record harvest",
+   "text": "The pumpkins are so big, my neighbour rents his out as an office.",
+   "fact": "Plenty of food makes it cheaper, and exports bring dollars. That’s luck, not your rate, so don’t relax.",
+   "source": ""
+  },
+  {
+   "picture": "dark",
+   "who": "olga",
+   "title": "Power cuts",
+   "text": "The bakery runs on a generator, so the bread tastes of diesel. So does the price.",
+   "fact": "The worst case for a central banker: prices rise while jobs vanish. Raising the rate helps one and hurts the other.",
+   "source": ""
+  },
+  {
+   "picture": "wages",
+   "who": "did",
+   "title": "Not enough workers",
+   "text": "I’m 82 and I’ve been invited to three job interviews.",
+   "fact": "To find people, businesses raise wages, then prices. In December 2026 the National Bank named the labour shortage among the risks.",
+   "source": "National Bank decision, 17 December 2026"
+  },
+  {
+   "picture": "oil",
+   "who": "hanna",
+   "title": "Oil got cheaper",
+   "text": "The numbers at the petrol station went down! I took a photo, no one would believe me.",
+   "fact": "Fuel is part of the price of almost everything that gets delivered. Cheaper fuel eases inflation, but it can end any moment.",
+   "source": ""
+  },
+  {
+   "picture": "market",
+   "who": "hanna",
+   "title": "Everyone expects prices to rise",
+   "text": "I bought twelve packs of salt. It will cost more later!",
+   "fact": "Expectations move prices by themselves: people stock up, sellers rewrite price tags. That is why a central bank works so hard to be trusted.",
+   "source": "National Bank on its inflation target"
+  },
+  {
+   "picture": "bank",
+   "who": "press",
+   "title": "A quiet quarter",
+   "text": "No news. For three days the paper has been writing about your tie.",
+   "fact": "The rate reaches prices slowly. Before the full-scale war the National Bank planned 9–18 months ahead, now up to three years.",
+   "source": "National Bank, policy guidelines, 2024"
+  },
+  {
+   "picture": "panic",
+   "who": "hanna",
+   "title": "A queue at the currency exchange",
+   "text": "They say the dollar will cost a hundred tomorrow. Who says? Everyone says!",
+   "fact": "When the hryvnia loses 10%, prices rise by about 2% within a year. When it gains, they hardly come back down.",
+   "source": "National Bank study, 2020"
+  },
+  {
+   "picture": "aid",
+   "who": "press",
+   "title": "Partners sent aid",
+   "text": "The plane with the currency has landed. They’ve been counting suitcases for three hours.",
+   "fact": "Aid from partners fills the reserves. At the end of January 2026 they hit a record $57.7 billion.",
+   "source": "National Bank, March 2026"
+  },
+  {
+   "picture": "late",
+   "who": "press",
+   "title": "The aid is delayed",
+   "text": "The money is approved, but the stamp was the wrong colour.",
+   "fact": "In July 2022 the reserves fell to about $22.4 billion. The National Bank then moved the rate from 29.25 to 36.57 hryvnias per dollar at once.",
+   "source": "National Bank, annual report 2022"
+  }
+ ],
+ "lines": [
+  {
+   "key": "title",
+   "text": "National Bank"
+  },
+  {
+   "key": "offer",
+   "text": "The National Bank wants you"
+  },
+  {
+   "key": "offer_text",
+   "text": "A mini-game for a few minutes. Take it or pass it by"
+  },
+  {
+   "key": "look",
+   "text": "Take a look"
+  },
+  {
+   "key": "continue",
+   "text": "Continue"
+  },
+  {
+   "key": "going",
+   "text": "Quarter {0} of {1}"
+  },
+  {
+   "key": "done",
+   "text": "Prices are under control"
+  },
+  {
+   "key": "done_text",
+   "text": "A new offer will come with your next mandate in the Verkhovna Rada."
+  },
+  {
+   "key": "about",
+   "text": "Prices are rising too fast. Use the rate and the money supply to bring inflation back to 5%."
+  },
+  {
+   "key": "free",
+   "text": "If it doesn’t work out, you lose nothing and can try again."
+  },
+  {
+   "key": "post_1",
+   "text": "Trainee"
+  },
+  {
+   "key": "post_1_text",
+   "text": "{0} turns, only the rate and money printing"
+  },
+  {
+   "key": "post_2",
+   "text": "Governor"
+  },
+  {
+   "key": "post_2_text",
+   "text": "{0} turns, plus currency and reserves"
+  },
+  {
+   "key": "up_to",
+   "text": "up to +{0}%"
+  },
+  {
+   "key": "reward_text",
+   "text": "Reward: higher income for {1} days for {0}. People buy there on credit, so calm prices help them most."
+  },
+  {
+   "key": "reward",
+   "text": "+{0}% income: {1}"
+  },
+  {
+   "key": "for_days",
+   "text": "Lasts {0} days"
+  },
+  {
+   "key": "left",
+   "text": "{0} left"
+  },
+  {
+   "key": "adviser",
+   "text": "Adviser"
+  },
+  {
+   "key": "adviser_text",
+   "text": "Suggests where to move the rate"
+  },
+  {
+   "key": "on",
+   "text": "On"
+  },
+  {
+   "key": "off",
+   "text": "Off"
+  },
+  {
+   "key": "advice_raise",
+   "text": "Prices won’t calm down by themselves. Raise the rate."
+  },
+  {
+   "key": "advice_lower",
+   "text": "Too much braking: prices will fall too far. Lower the rate."
+  },
+  {
+   "key": "advice_jobs",
+   "text": "Prices obey, but people lack jobs. Lower the rate a little."
+  },
+  {
+   "key": "advice_hold",
+   "text": "Good. The dashed line is heading the right way."
+  },
+  {
+   "key": "advice_request",
+   "text": "Printed money reaches prices in half a year. Refusing is safer."
+  },
+  {
+   "key": "quarter",
+   "text": "Quarter {0} of {1}"
+  },
+  {
+   "key": "summary",
+   "text": "Summary"
+  },
+  {
+   "key": "rate",
+   "text": "rate"
+  },
+  {
+   "key": "decide",
+   "text": "To the decision"
+  },
+  {
+   "key": "fact",
+   "text": "In real life."
+  },
+  {
+   "key": "leave",
+   "text": "Leave the post"
+  },
+  {
+   "key": "leave_sure",
+   "text": "Really leave? Tap again"
+  },
+  {
+   "key": "leave_text",
+   "text": "No consequences, you can start again"
+  },
+  {
+   "key": "give",
+   "text": "Print 100 billion"
+  },
+  {
+   "key": "give_text",
+   "text": "More jobs now, higher prices later"
+  },
+  {
+   "key": "half",
+   "text": "Give half"
+  },
+  {
+   "key": "half_text",
+   "text": "A little joy, a little inflation"
+  },
+  {
+   "key": "refuse",
+   "text": "Refuse"
+  },
+  {
+   "key": "refuse_text",
+   "text": "The budget will be cut, slightly fewer jobs"
+  },
+  {
+   "key": "effect",
+   "text": "This quarter: {0}"
+  },
+  {
+   "key": "effect_prices",
+   "text": "prices {0}%"
+  },
+  {
+   "key": "effect_demand_up",
+   "text": "demand is up"
+  },
+  {
+   "key": "effect_demand_down",
+   "text": "demand is down"
+  },
+  {
+   "key": "effect_dollar",
+   "text": "dollar {0}%"
+  },
+  {
+   "key": "effect_reserves",
+   "text": "reserves {0} bn $"
+  },
+  {
+   "key": "guide_0",
+   "text": "Start with the rate. A higher one makes loans expensive, people buy less and prices calm down. The dashed line shows where things are heading."
+  },
+  {
+   "key": "guide_1",
+   "text": "A new lever: money. Printing adds jobs but later drives prices up. A minus takes money out."
+  },
+  {
+   "key": "guide_2",
+   "text": "The last lever: currency. Selling dollars holds the exchange rate, but reserves are limited. A minus buys dollars for later."
+  },
+  {
+   "key": "rate_name",
+   "text": "Policy rate"
+  },
+  {
+   "key": "money",
+   "text": "Print, billion hryvnias"
+  },
+  {
+   "key": "for_government",
+   "text": "For the government, billion"
+  },
+  {
+   "key": "sell",
+   "text": "Sell reserves, billion $"
+  },
+  {
+   "key": "approve",
+   "text": "Approve the decision"
+  },
+  {
+   "key": "will_be",
+   "text": "next {0}"
+  },
+  {
+   "key": "prices",
+   "text": "Inflation"
+  },
+  {
+   "key": "jobless",
+   "text": "Jobless"
+  },
+  {
+   "key": "dollar",
+   "text": "Dollar"
+  },
+  {
+   "key": "reserves",
+   "text": "Reserves"
+  },
+  {
+   "key": "forecast",
+   "text": "forecast"
+  },
+  {
+   "key": "start",
+   "text": "start"
+  },
+  {
+   "key": "year",
+   "text": "year {0}"
+  },
+  {
+   "key": "goal",
+   "text": "target 5%"
+  },
+  {
+   "key": "prices_same",
+   "text": "Inflation hasn’t changed"
+  },
+  {
+   "key": "prices_up",
+   "text": "Inflation rose to {0}%"
+  },
+  {
+   "key": "prices_down",
+   "text": "Inflation fell to {0}%"
+  },
+  {
+   "key": "next_quarter",
+   "text": "Quarter {0}"
+  },
+  {
+   "key": "to_summary",
+   "text": "To the summary"
+  },
+  {
+   "key": "why",
+   "text": "Why"
+  },
+  {
+   "key": "cause_0",
+   "text": "What people expect"
+  },
+  {
+   "key": "cause_1",
+   "text": "Your rate"
+  },
+  {
+   "key": "cause_2",
+   "text": "Printed money"
+  },
+  {
+   "key": "cause_3",
+   "text": "Dollar rate"
+  },
+  {
+   "key": "cause_4",
+   "text": "News and chance"
+  },
+  {
+   "key": "who_olga",
+   "text": "Ms Olha"
+  },
+  {
+   "key": "who_did",
+   "text": "Grandpa Stepan"
+  },
+  {
+   "key": "who_hanna",
+   "text": "Ms Hanna"
+  },
+  {
+   "key": "who_press",
+   "text": "Reporter"
+  },
+  {
+   "key": "who_rival",
+   "text": "Pykhatyi, for the government"
+  },
+  {
+   "key": "voice_0",
+   "text": "A loan at that rate? I’m closing the workshop, my grandson is looking for a job."
+  },
+  {
+   "key": "voice_1",
+   "text": "The price tags in the shop are on velcro now. Quicker to change."
+  },
+  {
+   "key": "voice_2",
+   "text": "People have more money now. Somehow there isn’t more sausage."
+  },
+  {
+   "key": "voice_3",
+   "text": "The dollar jumped, and my cousin already priced his goat in dollars."
+  },
+  {
+   "key": "voice_4",
+   "text": "Prices stand still and there are no buyers. Even the sparrows haggle."
+  },
+  {
+   "key": "voice_5",
+   "text": "Milk costs almost the same as last time. I had to wipe my glasses."
+  },
+  {
+   "key": "voice_6",
+   "text": "Prices still rise, but more calmly. I’ve stopped buying salt by the sack."
+  },
+  {
+   "key": "voice_7",
+   "text": "Eggs had one price yesterday and another today. Same hen!"
+  },
+  {
+   "key": "voice_8",
+   "text": "The bank has acted, now we wait. Experts advise patience and valerian."
+  },
+  {
+   "key": "won_full",
+   "text": "You tamed inflation!"
+  },
+  {
+   "key": "won",
+   "text": "Prices held, but at a high cost"
+  },
+  {
+   "key": "frozen",
+   "text": "Too much: prices have frozen"
+  },
+  {
+   "key": "lost",
+   "text": "Prices were quicker than you"
+  },
+  {
+   "key": "fired_1",
+   "text": "Prices broke loose, you’re fired"
+  },
+  {
+   "key": "fired_2",
+   "text": "The vault is empty, you’re fired"
+  },
+  {
+   "key": "fired_3",
+   "text": "No jobs left, you’re fired"
+  },
+  {
+   "key": "again",
+   "text": "No reward, but no loss either. Try again while your mandate lasts."
+  },
+  {
+   "key": "goal_prices",
+   "text": "Inflation {0}–{1}%"
+  },
+  {
+   "key": "goal_jobs",
+   "text": "Jobless up to {0}%"
+  },
+  {
+   "key": "goal_reserves",
+   "text": "Reserves from $ {0} bn"
+  },
+  {
+   "key": "billions",
+   "text": "$ {0}"
+  },
+  {
+   "key": "held",
+   "text": "Done"
+  },
+  {
+   "key": "missed",
+   "text": "Missed"
+  },
+  {
+   "key": "what_happened",
+   "text": "What happened"
+  },
+  {
+   "key": "lesson_money",
+   "text": "You printed {0} billion hryvnias. First it added jobs, then the money reached prices. Without it inflation would be {1}%."
+  },
+  {
+   "key": "lesson_frozen",
+   "text": "You braked for too long. The rate works with a delay, so lower it before inflation reaches 5%."
+  },
+  {
+   "key": "lesson_high",
+   "text": "Too little braking, or too late. Once people get used to rising prices, winning back trust is slow and costly."
+  },
+  {
+   "key": "lesson_jobs",
+   "text": "Prices were stopped, but the high rate cost jobs for a while. A smoother path would have been gentler."
+  },
+  {
+   "key": "lesson_good",
+   "text": "You acted in time and eased off without waiting for the last figure. That is how central banks work: they watch the forecast, not today."
+  },
+  {
+   "key": "your_effect",
+   "text": "How your decisions changed final inflation"
+  },
+  {
+   "key": "effect_rate",
+   "text": "Rate changes"
+  },
+  {
+   "key": "effect_money",
+   "text": "Printing money"
+  },
+  {
+   "key": "effect_sell",
+   "text": "Currency trading"
+  },
+  {
+   "key": "finish",
+   "text": "Done"
+  }
+ ]
+}
