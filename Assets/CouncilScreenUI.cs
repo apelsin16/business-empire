@@ -35,9 +35,10 @@ public class CouncilScreenUI : StoryScreenUI
         _open.Show();
     }
 
-    void OnDestroy()
+    protected override void Close()
     {
-        if (Game != null && ElectionScreenUI.IsOpen) _onClose?.Invoke();
+        base.Close();
+        if (ElectionScreenUI.IsOpen) _onClose?.Invoke();
     }
 
     void Show()
@@ -66,7 +67,7 @@ public class CouncilScreenUI : StoryScreenUI
     {
         Game.ContinueCouncil();
         if (S.hasSession) Show();
-        else Destroy(gameObject);
+        else Close();
     }
 
     // Крок, який вибрали без кнопки «Далі»
