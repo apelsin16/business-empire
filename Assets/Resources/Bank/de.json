@@ -1,0 +1,578 @@
+{
+ "cards": [
+  {
+   "picture": "bank",
+   "who": "",
+   "title": "Ihr erster Tag in der Nationalbank",
+   "text": "Die Preise sind in einem Jahr um {0}% gestiegen. Ihre Aufgabe: die Inflation in {1} Jahren auf 5% senken, ohne dass die Leute ihre Arbeit verlieren.",
+   "fact": "Auch das echte Ziel ist 5%. Das Parlament ernennt den Chef auf Vorschlag des Präsidenten für 7 Jahre, die Parteimitgliedschaft muss ruhen.",
+   "source": "Gesetz über die Nationalbank, Artikel 18"
+  },
+  {
+   "picture": "ask",
+   "who": "rival",
+   "title": "Die Regierung will Geld gedruckt haben",
+   "text": "Nur 100 Milliarden. Straßen, Renten, eine Parkbank. Das merkt doch keiner!",
+   "fact": "Das Gesetz verbietet der Nationalbank, dem Staat Geld zu leihen. Im Kriegsrecht ist das Verbot ausgesetzt.",
+   "source": "Nationalbank, Grundsätze der Geldpolitik, 2024"
+  },
+  {
+   "picture": "ask",
+   "who": "rival",
+   "title": "Die Regierung ist wieder da",
+   "text": "Diesmal wirklich zum letzten Mal. Bald sind Wahlen, und in der Staatskasse wohnen nur noch Mäuse.",
+   "fact": "2022 kaufte die Nationalbank Kriegsanleihen für 400 Milliarden Hrywnja. Die Preise stiegen um 26,6%, vor allem wegen des Krieges, nicht nur wegen des Druckens.",
+   "source": "Nationalbank, Jahresbericht 2022"
+  },
+  {
+   "picture": "gas",
+   "who": "olga",
+   "title": "Gas ist teurer geworden",
+   "text": "Die Rechnung ist da. Ich habe sie zweimal umgedreht, ich dachte, sie steht kopf.",
+   "fact": "Mit dem Zins wird Gas nicht billiger. Darum darf die Inflation zeitweise von 5% abweichen, wenn äußere Kräfte die Preise treiben.",
+   "source": "Nationalbank, Grundsätze der Geldpolitik, 2024"
+  },
+  {
+   "picture": "drought",
+   "who": "did",
+   "title": "Missernte",
+   "text": "Der Mais ist dieses Jahr kniehoch. Für einen Spatzen.",
+   "fact": "Eine Missernte trifft doppelt: Essen wird teurer, und der Getreideexport bringt weniger Dollar.",
+   "source": ""
+  },
+  {
+   "picture": "harvest",
+   "who": "did",
+   "title": "Rekordernte",
+   "text": "Die Kürbisse sind so groß, der Nachbar vermietet seinen als Büro.",
+   "fact": "Viel Essen wird billiger, und der Export bringt Dollar. Das ist Glück, nicht Ihr Zins, also bleiben Sie wachsam.",
+   "source": ""
+  },
+  {
+   "picture": "dark",
+   "who": "olga",
+   "title": "Stromausfälle",
+   "text": "Die Bäckerei läuft mit Generator, jetzt schmeckt das Brot nach Diesel. Der Preis auch.",
+   "fact": "Der schlimmste Fall: Die Preise steigen, und die Arbeit wird weniger. Ein höherer Zins hilft dem einen und schadet dem anderen.",
+   "source": ""
+  },
+  {
+   "picture": "wages",
+   "who": "did",
+   "title": "Es fehlen Arbeitskräfte",
+   "text": "Ich bin 82 und war schon zu drei Vorstellungsgesprächen eingeladen.",
+   "fact": "Um Leute zu finden, erhöhen Firmen die Löhne und dann die Preise. Im Dezember 2026 nannte die Nationalbank den Arbeitskräftemangel als Risiko.",
+   "source": "Beschluss der Nationalbank, 17. Dezember 2026"
+  },
+  {
+   "picture": "oil",
+   "who": "hanna",
+   "title": "Öl ist billiger geworden",
+   "text": "An der Tankstelle gingen die Zahlen nach unten! Ich habe es fotografiert, das glaubt mir sonst keiner.",
+   "fact": "Kraftstoff steckt im Preis von fast allem, was geliefert wird. Wird er billiger, hilft das, aber es kann jederzeit enden.",
+   "source": ""
+  },
+  {
+   "picture": "market",
+   "who": "hanna",
+   "title": "Alle erwarten höhere Preise",
+   "text": "Ich habe zwölf Packungen Salz gekauft. Später wird es teurer!",
+   "fact": "Erwartungen bewegen die Preise von selbst: Leute hamstern, Händler schreiben neue Preisschilder. Darum ist Vertrauen für eine Zentralbank so wichtig.",
+   "source": "Nationalbank über ihr Inflationsziel"
+  },
+  {
+   "picture": "bank",
+   "who": "press",
+   "title": "Ein ruhiges Quartal",
+   "text": "Keine Neuigkeiten. Die Redaktion schreibt den dritten Tag über Ihre Krawatte.",
+   "fact": "Der Zins wirkt langsam auf die Preise. Vor dem großen Krieg plante die Nationalbank 9–18 Monate voraus, jetzt bis zu drei Jahre.",
+   "source": "Nationalbank, Grundsätze der Geldpolitik, 2024"
+  },
+  {
+   "picture": "panic",
+   "who": "hanna",
+   "title": "Schlange vor der Wechselstube",
+   "text": "Man sagt, morgen kostet der Dollar hundert. Wer das sagt? Na, alle!",
+   "fact": "Verliert die Hrywnja 10%, steigen die Preise binnen eines Jahres um etwa 2%. Gewinnt sie, sinken sie kaum.",
+   "source": "Studie der Nationalbank, 2020"
+  },
+  {
+   "picture": "aid",
+   "who": "press",
+   "title": "Die Partner haben Hilfe geschickt",
+   "text": "Das Flugzeug mit den Devisen ist gelandet. Seit drei Stunden werden Koffer gezählt.",
+   "fact": "Die Hilfe der Partner füllt die Reserven. Ende Januar 2026 erreichten sie den Rekord von 57,7 Milliarden Dollar.",
+   "source": "Nationalbank, März 2026"
+  },
+  {
+   "picture": "late",
+   "who": "press",
+   "title": "Die Hilfe verspätet sich",
+   "text": "Das Geld ist bewilligt, aber der Stempel hatte die falsche Farbe.",
+   "fact": "Im Juli 2022 fielen die Reserven auf etwa 22,4 Milliarden Dollar. Die Nationalbank hob den Dollarkurs auf einmal von 29,25 auf 36,57 Hrywnja.",
+   "source": "Nationalbank, Jahresbericht 2022"
+  }
+ ],
+ "lines": [
+  {
+   "key": "title",
+   "text": "Nationalbank"
+  },
+  {
+   "key": "offer",
+   "text": "Die Nationalbank ruft Sie"
+  },
+  {
+   "key": "offer_text",
+   "text": "Ein Minispiel für ein paar Minuten. Annehmen oder einfach lassen"
+  },
+  {
+   "key": "look",
+   "text": "Ansehen"
+  },
+  {
+   "key": "continue",
+   "text": "Weiter"
+  },
+  {
+   "key": "going",
+   "text": "Quartal {0} von {1}"
+  },
+  {
+   "key": "done",
+   "text": "Die Preise sind unter Kontrolle"
+  },
+  {
+   "key": "done_text",
+   "text": "Ein neues Angebot kommt mit dem nächsten Mandat in der Werchowna Rada."
+  },
+  {
+   "key": "about",
+   "text": "Die Preise steigen zu schnell. Bringen Sie die Inflation mit Zins und Geldmenge zurück auf 5%."
+  },
+  {
+   "key": "free",
+   "text": "Klappt es nicht, verlieren Sie nichts und dürfen es wieder versuchen."
+  },
+  {
+   "key": "post_1",
+   "text": "Praktikant"
+  },
+  {
+   "key": "post_1_text",
+   "text": "{0} Züge, nur Zins und Gelddruck"
+  },
+  {
+   "key": "post_2",
+   "text": "Chef der Nationalbank"
+  },
+  {
+   "key": "post_2_text",
+   "text": "{0} Züge, dazu Devisen und Reserven"
+  },
+  {
+   "key": "up_to",
+   "text": "bis +{0}%"
+  },
+  {
+   "key": "reward_text",
+   "text": "Belohnung: {1} Tage höhere Einnahmen für {0}. Dort kauft man auf Kredit, darum helfen ruhige Preise am meisten."
+  },
+  {
+   "key": "reward",
+   "text": "+{0}% Einnahmen: {1}"
+  },
+  {
+   "key": "for_days",
+   "text": "Gilt {0} Tage"
+  },
+  {
+   "key": "left",
+   "text": "Noch {0}"
+  },
+  {
+   "key": "adviser",
+   "text": "Berater"
+  },
+  {
+   "key": "adviser_text",
+   "text": "Rät, wohin der Zins soll"
+  },
+  {
+   "key": "on",
+   "text": "An"
+  },
+  {
+   "key": "off",
+   "text": "Aus"
+  },
+  {
+   "key": "advice_raise",
+   "text": "Die Preise beruhigen sich nicht von selbst. Erhöhen Sie den Zins."
+  },
+  {
+   "key": "advice_lower",
+   "text": "Zu stark gebremst: Die Preise fallen zu tief. Senken Sie den Zins."
+  },
+  {
+   "key": "advice_jobs",
+   "text": "Die Preise gehorchen, aber es fehlt Arbeit. Senken Sie den Zins etwas."
+  },
+  {
+   "key": "advice_hold",
+   "text": "Gut. Die gestrichelte Linie läuft in die richtige Richtung."
+  },
+  {
+   "key": "advice_request",
+   "text": "Gedrucktes Geld erreicht die Preise in einem halben Jahr. Ablehnen ist sicherer."
+  },
+  {
+   "key": "quarter",
+   "text": "Quartal {0} von {1}"
+  },
+  {
+   "key": "summary",
+   "text": "Ergebnis"
+  },
+  {
+   "key": "rate",
+   "text": "Zins"
+  },
+  {
+   "key": "decide",
+   "text": "Zur Entscheidung"
+  },
+  {
+   "key": "fact",
+   "text": "In Wirklichkeit."
+  },
+  {
+   "key": "leave",
+   "text": "Amt niederlegen"
+  },
+  {
+   "key": "leave_sure",
+   "text": "Wirklich gehen? Nochmals tippen"
+  },
+  {
+   "key": "leave_text",
+   "text": "Ohne Folgen, Sie können neu anfangen"
+  },
+  {
+   "key": "give",
+   "text": "100 Milliarden drucken"
+  },
+  {
+   "key": "give_text",
+   "text": "Jetzt mehr Arbeit, später höhere Preise"
+  },
+  {
+   "key": "half",
+   "text": "Die Hälfte geben"
+  },
+  {
+   "key": "half_text",
+   "text": "Etwas Freude, etwas Inflation"
+  },
+  {
+   "key": "refuse",
+   "text": "Ablehnen"
+  },
+  {
+   "key": "refuse_text",
+   "text": "Der Haushalt wird gekürzt, etwas weniger Arbeit"
+  },
+  {
+   "key": "effect",
+   "text": "In diesem Quartal: {0}"
+  },
+  {
+   "key": "effect_prices",
+   "text": "Preise {0}%"
+  },
+  {
+   "key": "effect_demand_up",
+   "text": "Nachfrage steigt"
+  },
+  {
+   "key": "effect_demand_down",
+   "text": "Nachfrage sinkt"
+  },
+  {
+   "key": "effect_dollar",
+   "text": "Dollar {0}%"
+  },
+  {
+   "key": "effect_reserves",
+   "text": "Reserven {0} Mrd. $"
+  },
+  {
+   "key": "guide_0",
+   "text": "Beginnen wir mit dem Zins. Ein höherer macht Kredite teuer, die Leute kaufen weniger, und die Preise beruhigen sich. Die gestrichelte Linie zeigt, wohin es geht."
+  },
+  {
+   "key": "guide_1",
+   "text": "Ein neuer Hebel: Geld. Gedrucktes schafft Arbeit, treibt aber später die Preise. Minus zieht Geld ab."
+  },
+  {
+   "key": "guide_2",
+   "text": "Der letzte Hebel: Devisen. Dollarverkauf stützt den Kurs, aber die Reserven sind begrenzt. Minus kauft Dollar auf Vorrat."
+  },
+  {
+   "key": "rate_name",
+   "text": "Leitzins"
+  },
+  {
+   "key": "money",
+   "text": "Drucken, Milliarden Hrywnja"
+  },
+  {
+   "key": "for_government",
+   "text": "Für die Regierung, Milliarden"
+  },
+  {
+   "key": "sell",
+   "text": "Reserven verkaufen, Milliarden $"
+  },
+  {
+   "key": "approve",
+   "text": "Entscheidung treffen"
+  },
+  {
+   "key": "will_be",
+   "text": "bald {0}"
+  },
+  {
+   "key": "prices",
+   "text": "Inflation"
+  },
+  {
+   "key": "jobless",
+   "text": "Arbeitslose"
+  },
+  {
+   "key": "dollar",
+   "text": "Dollar"
+  },
+  {
+   "key": "reserves",
+   "text": "Reserven"
+  },
+  {
+   "key": "forecast",
+   "text": "Prognose"
+  },
+  {
+   "key": "start",
+   "text": "Start"
+  },
+  {
+   "key": "year",
+   "text": "Jahr {0}"
+  },
+  {
+   "key": "goal",
+   "text": "Ziel 5%"
+  },
+  {
+   "key": "prices_same",
+   "text": "Die Inflation ist gleich geblieben"
+  },
+  {
+   "key": "prices_up",
+   "text": "Die Inflation stieg auf {0}%"
+  },
+  {
+   "key": "prices_down",
+   "text": "Die Inflation sank auf {0}%"
+  },
+  {
+   "key": "next_quarter",
+   "text": "Quartal {0}"
+  },
+  {
+   "key": "to_summary",
+   "text": "Zum Ergebnis"
+  },
+  {
+   "key": "why",
+   "text": "Warum"
+  },
+  {
+   "key": "cause_0",
+   "text": "Erwartungen der Leute"
+  },
+  {
+   "key": "cause_1",
+   "text": "Ihr Zins"
+  },
+  {
+   "key": "cause_2",
+   "text": "Gedrucktes Geld"
+  },
+  {
+   "key": "cause_3",
+   "text": "Dollarkurs"
+  },
+  {
+   "key": "cause_4",
+   "text": "Nachrichten und Zufall"
+  },
+  {
+   "key": "who_olga",
+   "text": "Frau Olha"
+  },
+  {
+   "key": "who_did",
+   "text": "Opa Stepan"
+  },
+  {
+   "key": "who_hanna",
+   "text": "Frau Hanna"
+  },
+  {
+   "key": "who_press",
+   "text": "Journalistin"
+  },
+  {
+   "key": "who_rival",
+   "text": "Pychatyj, von der Regierung"
+  },
+  {
+   "key": "voice_0",
+   "text": "Ein Kredit zu diesem Zins? Ich schließe die Werkstatt, der Enkel sucht Arbeit."
+  },
+  {
+   "key": "voice_1",
+   "text": "Die Preisschilder im Laden sind jetzt mit Klettband. Geht schneller."
+  },
+  {
+   "key": "voice_2",
+   "text": "Die Leute haben mehr Geld. Nur mehr Wurst gibt es irgendwie nicht."
+  },
+  {
+   "key": "voice_3",
+   "text": "Der Dollar ist gesprungen, und der Vetter hat seine Ziege schon in Dollar umgerechnet."
+  },
+  {
+   "key": "voice_4",
+   "text": "Die Preise stehen, Kunden gibt es keine. Sogar die Spatzen feilschen."
+  },
+  {
+   "key": "voice_5",
+   "text": "Die Milch kostet fast so viel wie letztes Mal. Ich musste die Brille putzen."
+  },
+  {
+   "key": "voice_6",
+   "text": "Es wird teurer, aber irgendwie ruhiger. Ich kaufe Salz nicht mehr sackweise."
+  },
+  {
+   "key": "voice_7",
+   "text": "Gestern hatten die Eier einen Preis, heute einen anderen. Dabei ist es dasselbe Huhn!"
+  },
+  {
+   "key": "voice_8",
+   "text": "Die Nationalbank handelt, wir warten. Experten raten zu Geduld und Baldrian."
+  },
+  {
+   "key": "won_full",
+   "text": "Sie haben die Inflation gezähmt!"
+  },
+  {
+   "key": "won",
+   "text": "Preise gehalten, aber zu hohem Preis"
+  },
+  {
+   "key": "frozen",
+   "text": "Übertrieben: Die Preise sind eingefroren"
+  },
+  {
+   "key": "lost",
+   "text": "Die Preise waren schneller"
+  },
+  {
+   "key": "fired_1",
+   "text": "Die Preise sind entwischt, Sie sind entlassen"
+  },
+  {
+   "key": "fired_2",
+   "text": "Der Tresor ist leer, Sie sind entlassen"
+  },
+  {
+   "key": "fired_3",
+   "text": "Keine Arbeit mehr, Sie sind entlassen"
+  },
+  {
+   "key": "again",
+   "text": "Keine Belohnung, aber auch kein Verlust. Versuchen Sie es noch einmal, solange das Mandat läuft."
+  },
+  {
+   "key": "goal_prices",
+   "text": "Inflation {0}–{1}%"
+  },
+  {
+   "key": "goal_jobs",
+   "text": "Arbeitslose bis {0}%"
+  },
+  {
+   "key": "goal_reserves",
+   "text": "Reserven ab $ {0} Mrd."
+  },
+  {
+   "key": "billions",
+   "text": "$ {0}"
+  },
+  {
+   "key": "held",
+   "text": "Geschafft"
+  },
+  {
+   "key": "missed",
+   "text": "Verfehlt"
+  },
+  {
+   "key": "what_happened",
+   "text": "Was passiert ist"
+  },
+  {
+   "key": "lesson_money",
+   "text": "Sie haben {0} Milliarden Hrywnja gedruckt. Erst brachte das Arbeit, dann erreichte das Geld die Preise. Ohne Drucken wäre die Inflation {1}%."
+  },
+  {
+   "key": "lesson_frozen",
+   "text": "Sie haben zu lange gebremst. Der Zins wirkt verzögert, also senken Sie ihn, bevor die Inflation 5% erreicht."
+  },
+  {
+   "key": "lesson_high",
+   "text": "Zu wenig gebremst oder zu spät. Haben sich die Leute an steigende Preise gewöhnt, ist Vertrauen nur langsam und teuer zurückzugewinnen."
+  },
+  {
+   "key": "lesson_jobs",
+   "text": "Die Preise sind gestoppt, aber der hohe Zins kostete eine Zeit lang Arbeitsplätze. Sanfter wäre es auch gegangen."
+  },
+  {
+   "key": "lesson_good",
+   "text": "Sie haben rechtzeitig gehandelt und früh genug gelockert. So arbeiten Zentralbanken: Sie schauen auf die Prognose, nicht auf heute."
+  },
+  {
+   "key": "your_effect",
+   "text": "So haben Ihre Entscheidungen die Inflation am Ende verändert"
+  },
+  {
+   "key": "effect_rate",
+   "text": "Zinsänderungen"
+  },
+  {
+   "key": "effect_money",
+   "text": "Gelddruck"
+  },
+  {
+   "key": "effect_sell",
+   "text": "Devisenhandel"
+  },
+  {
+   "key": "finish",
+   "text": "Fertig"
+  }
+ ]
+}

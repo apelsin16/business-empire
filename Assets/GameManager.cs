@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
     public Luxury Luxury { get; } = new Luxury();
     public Finds Finds { get; } = new Finds();
     public Elections Elections { get; } = new Elections();
+    public NationalBank Bank { get; } = new NationalBank();
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
@@ -117,6 +118,7 @@ public class GameManager : MonoBehaviour
                 OnMandateChanged();
                 Toast.Show(ElectionTexts.T("ended"));
             }
+            if (Bank.Expire(Now)) OnEventsChanged();
         }
 
         foreach (var branch in branches)
@@ -186,7 +188,7 @@ public class GameManager : MonoBehaviour
         _offline = new OfflineIncome { seconds = seconds };
         while (from < to)
         {
-            long next = Elections.NextExpiry(from, Finds.NextExpiry(from, Events.NextExpiry(from, to)));
+            long next = Bank.NextExpiry(from, Elections.NextExpiry(from, Finds.NextExpiry(from, Events.NextExpiry(from, to))));
             RefreshBonuses(from);
             foreach (var branch in branches)
                 if (branch != null) _offline.Add(branch, branch.ApplyOffline(next - from));
@@ -258,7 +260,8 @@ public class GameManager : MonoBehaviour
         _boosted = Finds.IsBoosted(now);
         foreach (var branch in branches)
         {
-            double factor = Finds.IncomeFactor(now) * Elections.IncomeFactor(branch.data.branchNameKey, now);
+            string key = branch.data.branchNameKey;
+            double factor = Finds.IncomeFactor(now) * Elections.IncomeFactor(key, now) * Bank.IncomeFactor(key, now);
             foreach (var business in branch.Businesses)
             {
                 business.incomeFactor *= factor;
@@ -327,6 +330,24 @@ public class GameManager : MonoBehaviour
         if (!Elections.Boost(branch.data.branchNameKey)) return;
         NotifyBusinessesChanged();
         SaveSystem.Save();
+    }
+
+    // ---- Нацбанк ----
+
+    public void TakeBank(int post)
+    {
+        if (!Bank.CanTake(post, Elections)) return;
+        Bank.Start(post);
+        SaveSystem.Save();
+    }
+
+    // Наступний крок терміну; за втриману інфляцію деякі гілки на час заробляють більше
+    public void ContinueBank()
+    {
+        double bonus = Bank.State.bonus;
+        Bank.Next(Elections, Now);
+        if (Bank.State.bonus != bonus) OnEventsChanged();
+        else SaveSystem.Save();
     }
 
     // Мандат здобуто або він закінчився: інші перевірки, штрафи й дохід

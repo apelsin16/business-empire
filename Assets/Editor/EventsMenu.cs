@@ -81,6 +81,17 @@ public static class EventsMenu
         state.mandateUntil = state.retryAt = 0; // гра помітить за секунду
     }
 
+    [MenuItem("Бізнес по-українськи/Вибори/Стати депутатом Верховної Ради")]
+    static void JoinRada()
+    {
+        if (!IsPlaying()) return;
+        var state = GameManager.Instance.Elections.State;
+        state.level = Elections.LEVELS;
+        state.mandateUntil = GameManager.Now + Elections.MANDATE_DAYS * 24 * 3600;
+        GameManager.Instance.NotifyBusinessesChanged();
+        ElectionScreenUI.Open(); // картка вгорі з'являється лише від двох гілок
+    }
+
     [MenuItem("Бізнес по-українськи/Магазин/Забути покупки")]
     static void ForgetPurchases()
     {
