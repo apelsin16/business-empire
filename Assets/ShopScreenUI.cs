@@ -84,14 +84,7 @@ public class ShopScreenUI : MonoBehaviour
         _diamonds = UIFactory.Title(line, 42, UIFactory.AUTO);
         _diamonds.color = Color.white;
 
-        var close = UIFactory.Create("Close", line, typeof(Image), typeof(Button), typeof(LayoutElement));
-        UIFactory.Round(close.GetComponent<Image>(), Theme.Tab, 30);
-        close.GetComponent<LayoutElement>().minWidth = TITLE_HEIGHT - 28;
-        close.GetComponent<Button>().onClick.AddListener(() => Destroy(gameObject));
-        var cross = UIFactory.Create("Cross", close, typeof(Image));
-        cross.sizeDelta = new Vector2(42, 42);
-        cross.GetComponent<Image>().sprite = Theme.Icon("close");
-        cross.GetComponent<Image>().raycastTarget = false;
+        UIFactory.CloseButton(line, () => Destroy(gameObject), TITLE_HEIGHT - 28);
     }
 
     // Однакова частка рядка для кожного елемента

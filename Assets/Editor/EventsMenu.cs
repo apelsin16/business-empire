@@ -73,6 +73,14 @@ public static class EventsMenu
         if (IsPlaying()) GameManager.Instance.AddDollars(100e6);
     }
 
+    [MenuItem("Бізнес по-українськи/Вибори/Закінчити мандат і чекання")]
+    static void EndMandate()
+    {
+        if (!IsPlaying()) return;
+        var state = GameManager.Instance.Elections.State;
+        state.mandateUntil = state.retryAt = 0; // гра помітить за секунду
+    }
+
     [MenuItem("Бізнес по-українськи/Магазин/Забути покупки")]
     static void ForgetPurchases()
     {

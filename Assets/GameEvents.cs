@@ -72,6 +72,12 @@ public class GameEvents
     // У скільки разів рідше приходять перевірки: з кумом у прокуратурі — удвічі
     public double InspectionGap { get; set; } = 1;
 
+    // Частка від звичайного штрафу перевірки: у депутата від міської ради половина
+    public double FineFactor { get; set; } = 1;
+
+    // Поки триває виборча кампанія на екрані, нові події чекають
+    public bool Hold { get; set; }
+
     private readonly IReadOnlyList<Branch> _branches;
     private readonly Synergies _synergies;
     private readonly Random _random = new Random();
@@ -105,7 +111,7 @@ public class GameEvents
     public bool Tick(long now)
     {
         bool changed = State.effects.RemoveAll(e => IsExpired(e, now)) > 0;
-        if (State.hasPending || now - State.lastEventAt < MIN_GAP) return changed;
+        if (Hold || State.hasPending || now - State.lastEventAt < MIN_GAP) return changed;
 
         foreach (var timer in State.schedule)
         {
@@ -450,7 +456,7 @@ public class GameEvents
             if (business.isUnlocked) income += business.BaseIncomePerSecond;
         return definition.accident
             ? Math.Round(Math.Max(definition.baseFine, income * REPAIR_INCOME_SECONDS))
-            : Math.Round(Math.Max(definition.baseFine, income * FINE_INCOME_SECONDS) * (1 + schemes) * _synergies.FineFactor);
+            : Math.Round(Math.Max(definition.baseFine, income * FINE_INCOME_SECONDS) * (1 + schemes) * _synergies.FineFactor * FineFactor);
     }
 
     long RandomDays(double min, double max) => (long)((min + _random.NextDouble() * (max - min)) * DAY);
