@@ -158,7 +158,7 @@ public class CouncilScreenUI : StoryScreenUI
         Factions();
         Refresh();
         MainButton(T("vote"), Next);
-        var change = Tile(_list, () => Do(Council.Reconsider), true, Theme.Sky);
+        var change = Tile(_list, () => Do(Council.Reconsider), true, Theme.Card);
         Caption(change, T("change"), T("project_share", Project.name, S.share));
         Note(UIFactory.Card(_list), T("budget_text"), Theme.Muted);
     }
@@ -418,10 +418,13 @@ public class CouncilScreenUI : StoryScreenUI
         {
             int state = S.areas[i];
             var line = UIFactory.Line(card);
-            UIFactory.Text(line, 34, 230).text = T("area_" + i);
+            var name = UIFactory.Text(line, 34, 230);
+            name.text = T("area_" + i);
+            UIFactory.ShrinkToFit(name, 24); // німецькі «Krankenhäuser» довші
             Meter(line, state, state >= Council.GOOD ? Theme.Positive : state < Council.POOR ? Theme.Alert : Theme.Money);
             var number = UIFactory.Title(line, 32, 170);
             number.alignment = TextAlignmentOptions.MidlineRight;
+            UIFactory.ShrinkToFit(number, 24);
             int change = before == null ? 0 : state - before[i];
             number.text = before == null ? T("of_100", state)
                 : change == 0 ? state.ToString()
