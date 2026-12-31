@@ -52,7 +52,7 @@ public abstract class StoryScreenUI : MonoBehaviour
         UIFactory.ShrinkToFit(_title, 30);
         _money = UIFactory.Title(line, 42, UIFactory.AUTO);
         _money.color = Theme.Money;
-        UIFactory.CloseButton(line, () => Destroy(gameObject), HEADER_HEIGHT - 28);
+        UIFactory.CloseButton(line, Close, HEADER_HEIGHT - 28);
 
         var area = UIFactory.Create("List", _safe);
         UIFactory.Stretch(area);
@@ -61,6 +61,8 @@ public abstract class StoryScreenUI : MonoBehaviour
         var layout = _list.GetComponent<VerticalLayoutGroup>();
         layout.spacing = 16;
     }
+
+    protected virtual void Close() => Destroy(gameObject);
 
     // crop: яку частину висоти малюнка видно, зрізаємо верх
     protected void Scene(Sprite sprite, float crop = 1)

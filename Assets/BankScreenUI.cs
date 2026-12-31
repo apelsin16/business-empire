@@ -41,9 +41,10 @@ public class BankScreenUI : StoryScreenUI
         _open.Show();
     }
 
-    void OnDestroy()
+    protected override void Close()
     {
-        if (Game != null && ElectionScreenUI.IsOpen) _onClose?.Invoke();
+        base.Close();
+        if (ElectionScreenUI.IsOpen) _onClose?.Invoke();
     }
 
     void Show()
@@ -333,7 +334,7 @@ public class BankScreenUI : StoryScreenUI
         Goal(goals, T("goal_prices", Number(NationalBank.LOW), Number(NationalBank.HIGH)), Percent(Bank.Now.prices), Bank.PricesHeld);
         Goal(goals, T("goal_jobs", Number(NationalBank.JOBLESS, "0")), Percent(Bank.Now.jobless), Bank.JobsHeld);
         if (Term.post == NationalBank.HEAD)
-            Goal(goals, T("goal_reserves", Number(NationalBank.RESERVES, "0")), T("billions", Number(Bank.Now.reserves, "0")), Bank.ReservesHeld);
+            Goal(goals, T("goal_reserves", Number(NationalBank.RESERVES, "0")), T("billions", Number(Bank.Now.reserves, "0.0")), Bank.ReservesHeld);
 
         Chart(false);
         var why = UIFactory.Card(_list);
@@ -415,7 +416,7 @@ public class BankScreenUI : StoryScreenUI
         Indicator(line, T("jobless"), economy => economy.jobless, "0.0", "%", Bank.JobsHeld, now, was, forecast);
         Indicator(line, T("dollar"), economy => economy.dollar, "0.0", "", true, now, was, forecast);
         if (Term.post == NationalBank.HEAD)
-            Indicator(line, T("reserves"), economy => economy.reserves, "0", "", Bank.ReservesHeld, now, was, forecast);
+            Indicator(line, T("reserves"), economy => economy.reserves, "0.0", "", Bank.ReservesHeld, now, was, forecast);
     }
 
     void Indicator(Transform line, string name, Func<Economy, double> value, string format, string unit, bool good,
