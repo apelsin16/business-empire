@@ -2759,6 +2759,82 @@ MonoBehaviour:
     m_Key: buy_max
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000004099
+    m_Key: assets_fund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000008195
+    m_Key: sale_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000012291
+    m_Key: sale_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000016387
+    m_Key: sale_experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000020483
+    m_Key: sale_gain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000024579
+    m_Key: sale_more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000028675
+    m_Key: sale_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000032771
+    m_Key: sale_button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000036867
+    m_Key: sale_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000040963
+    m_Key: sale_get
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000045059
+    m_Key: sale_get_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000049155
+    m_Key: sale_keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000053251
+    m_Key: sale_keep_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000057347
+    m_Key: sale_lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000061443
+    m_Key: sale_lose_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000065539
+    m_Key: sale_stay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000069635
+    m_Key: sale_do
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000073731
+    m_Key: sale_story_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000077827
+    m_Key: sale_story
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

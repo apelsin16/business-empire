@@ -10,6 +10,11 @@ name: Android
 
 on:
   workflow_dispatch:
+    inputs:
+      test_tools:
+        description: Додати в налаштування гри кнопки для перевірки (не для магазину)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,6 +32,10 @@ jobs:
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
 
       - uses: actions/checkout@v7
+
+      - name: Add the test buttons
+        if: inputs.test_tools
+        run: echo on > Assets/Resources/TestTools.txt
 
       # Номер має зростати, інакше телефон не поставить нову збірку поверх старої
       - name: Prepare the key and the build number

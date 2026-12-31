@@ -2762,6 +2762,82 @@ MonoBehaviour:
     m_Localized: "MAX"
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000004099
+    m_Localized: "Familienfonds"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000008195
+    m_Localized: "Imperium verkaufen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000012291
+    m_Localized: "Verkaufe alle Betriebe und fang mit einer einzigen Branche neu an. Deine Erfahrung erh\u00f6ht die Einnahmen f\u00fcr immer, also geht es beim n\u00e4chsten Mal schneller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000016387
+    m_Localized: "Erfahrung jetzt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000020483
+    m_Localized: "Beim Verkauf heute"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000024579
+    m_Localized: "Mit der n\u00e4chsten Branche sind es {0}, mit allen Branchen {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000028675
+    m_Localized: "K\u00e4ufer melden sich, sobald du {0} Branchen hast. Jetzt offen: {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000032771
+    m_Localized: "K\u00e4ufer finden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000036867
+    m_Localized: "Imperium verkaufen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000040963
+    m_Localized: "Du bekommst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000045059
+    m_Localized: "{0} Einnahmen f\u00fcr immer. Das Geld von den Konten und der Kaufpreis gehen in den Familienfonds: Ausgeben kannst du es nicht, aber es bleibt in deinem Verm\u00f6gen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000049155
+    m_Localized: "Du beh\u00e4ltst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000053251
+    m_Localized: "Fundst\u00fccke, Luxus, Diamanten und K\u00e4ufe aus dem Shop."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000057347
+    m_Localized: "Beginnt bei null"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000061443
+    m_Localized: "Branchen, Kunden, Manager, Geld, Schutz und dein Mandat. Der Verkauf l\u00e4sst sich nicht r\u00fcckg\u00e4ngig machen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000065539
+    m_Localized: "Ich mache weiter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000069635
+    m_Localized: "Verkaufen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000073731
+    m_Localized: "Das Imperium ist verkauft!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000077827
+    m_Localized: "Nach einer Woche wurde dir das Ausruhen langweilig. Aus dem Familienfonds nimmst du nur {0}, so viel wie einst von Oma. Daf\u00fcr hast du jetzt Erfahrung: {1} Einnahmen."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

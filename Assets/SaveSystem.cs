@@ -32,6 +32,7 @@ public static class SaveSystem
         public ElectionsState elections;
         public BankState bank;
         public CouncilState council;
+        public SaleState sale;
         public List<BranchSave> branches = new List<BranchSave>();
     }
 
@@ -79,7 +80,8 @@ public static class SaveSystem
             finds         = gm.Finds.State,
             elections     = gm.Elections.State,
             bank          = gm.Bank.State,
-            council       = gm.Council.State
+            council       = gm.Council.State,
+            sale          = gm.Sale.State
         };
 
         foreach (var branch in gm.branches)
@@ -134,6 +136,7 @@ public static class SaveSystem
         gm.Elections.Init(save.elections);
         gm.Bank.Init(save.bank);
         gm.Council.Init(save.council);
+        gm.Sale.Init(save.sale);
 
         foreach (var branch in gm.branches)
         {
@@ -168,9 +171,15 @@ public static class SaveSystem
     public static bool HasBackup => PlayerPrefs.HasKey(KEY_BACKUP);
 
     // Копію робимо лише раз, щоб повторний початок не затер справжній прогрес
-    public static void StartOver()
+    public static void Backup()
     {
         if (!HasBackup) PlayerPrefs.SetString(KEY_BACKUP, PlayerPrefs.GetString(KEY_SAVE));
+        PlayerPrefs.Save();
+    }
+
+    public static void StartOver()
+    {
+        Backup();
         PlayerPrefs.SetString(KEY_SAVE, ""); // порожнє = нова гра
         PlayerPrefs.Save();
     }

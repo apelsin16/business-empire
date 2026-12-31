@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
     public Elections Elections { get; } = new Elections();
     public NationalBank Bank { get; } = new NationalBank();
     public Council Council { get; } = new Council();
+    public EmpireSale Sale { get; } = new EmpireSale();
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
@@ -229,8 +230,8 @@ public class GameManager : MonoBehaviour
     // Усі гроші, які ще можна витратити
     public double GetTotalMoney() => GetBranchMoney() + GetOwnMoney();
 
-    // Для рейтингу багатіїв: гроші й усе, що витрачено на розкіш
-    public double GetTotalAssets() => GetTotalMoney() + Luxury.State.spent * OwnAccount.DOLLAR_RATE;
+    // Для рейтингу багатіїв: гроші, усе, що витрачено на розкіш, і виручка від проданих імперій
+    public double GetTotalAssets() => GetTotalMoney() + (Luxury.State.spent + Sale.State.fund) * OwnAccount.DOLLAR_RATE;
 
     // Легендарні бізнеси в усіх гілках і скільки бізнесів у грі всього
     public (int count, int total) GetLegendary()
@@ -263,7 +264,7 @@ public class GameManager : MonoBehaviour
         foreach (var branch in branches)
         {
             string key = branch.data.branchNameKey;
-            double factor = Finds.IncomeFactor(now) * Elections.IncomeFactor(key, now) * Bank.IncomeFactor(key, now);
+            double factor = Sale.IncomeFactor * Finds.IncomeFactor(now) * Elections.IncomeFactor(key, now) * Bank.IncomeFactor(key, now);
             foreach (var business in branch.Businesses)
             {
                 business.incomeFactor *= factor;
@@ -484,6 +485,42 @@ public class GameManager : MonoBehaviour
         SetCurrentBranch(branch);
         NotifyBusinessesChanged();
         SaveSystem.Save();
+    }
+
+    // ---- Продаж імперії ----
+
+    // Покупець платить стільки, скільки коштувало відкрити всі гілки. Перша дісталася даром
+    public double SalePrice
+    {
+        get
+        {
+            double price = 0;
+            for (int i = 0; i < OpenBranchCount - 1; i++) price += BranchCosts[i];
+            return price;
+        }
+    }
+
+    // Лишаються досвід, знахідки, розкіш, діаманти й покупки, решта починається з нуля.
+    // Екрани ще показують старі гілки, тож після продажу їх треба побудувати заново: MainUI.Rebuild
+    public bool SellEmpire()
+    {
+        if (!EmpireSale.CanSell(OpenBranchCount)) return false;
+        Sale.Sell(OpenBranchCount, SalePrice + GetTotalMoney() / OwnAccount.DOLLAR_RATE);
+
+        foreach (var branch in branches) branch.Reset();
+        currentBranch = null;
+        personalMoney = dollars = 0;
+        HasFreeBonus  = false;
+        Finds.State.boostUntil = 0;
+
+        Elections.Init(null);
+        Bank.Init(null);
+        Council.Init(null);
+        Events.StartOver(Now, InspectionGap);
+        Events.FineFactor = Elections.FineFactor;
+        RefreshBonuses(Now);
+        SaveSystem.Save();
+        return true;
     }
 
     // ---- Менеджери ----

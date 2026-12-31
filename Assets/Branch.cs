@@ -39,6 +39,14 @@ public class Branch : MonoBehaviour
             _businesses[0].isUnlocked = true;
     }
 
+    // Гілку продано: закрита, порожня, з новими вивісками
+    public void Reset()
+    {
+        isUnlocked  = false;
+        branchMoney = 0;
+        _businesses = null;
+    }
+
     // Клієнти всіх відкритих бізнесів, від них залежать синергії
     public int Customers
     {

@@ -30,6 +30,12 @@ public static class SettingsPopup
         // Google Play вимагає посилання на політику в самій грі
         QuietButton(panel, "privacy_policy", () => Application.OpenURL(PRIVACY_URL));
 
+        TestTools.Build(panel, () =>
+        {
+            Object.Destroy(root);
+            main.Rebuild();
+        });
+
         var close = UIFactory.Button(panel, () => Object.Destroy(root));
         UIFactory.SetLabel(close, Loc.T("close"));
     }
