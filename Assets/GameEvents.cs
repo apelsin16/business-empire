@@ -107,6 +107,15 @@ public class GameEvents
         }
     }
 
+    // Імперію продано: захист, схеми, наслідки й журнал зникають, перший тиждень знову спокійний
+    public void StartOver(long now, double inspectionGap)
+    {
+        State = new EventsState();
+        InspectionGap = 1;
+        Init(null, now);
+        PostponeInspections(now, inspectionGap);
+    }
+
     // Раз на секунду. Повертає true, якщо змінилися наслідки
     public bool Tick(long now)
     {

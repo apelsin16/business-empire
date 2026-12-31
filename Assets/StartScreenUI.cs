@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Початок гри: історія про бабусин спадок і вибір першої гілки
+// Початок гри: історія про бабусин спадок або продану імперію і вибір першої гілки
 public class StartScreenUI : MonoBehaviour
 {
     private const float ROW_HEIGHT   = 170f;
@@ -27,9 +27,20 @@ public class StartScreenUI : MonoBehaviour
         LaunchScreenUI.Logo(logoCard).gameObject.AddComponent<LayoutElement>().preferredHeight = LOGO_HEIGHT;
         LanguageUI.Create(content, () => GetComponentInParent<MainUI>().Rebuild());
 
-        var story = UIFactory.Card(content);
-        UIFactory.Title(story, 50).text = Loc.T("start_title");
-        UIFactory.Text(story, 36).text  = Loc.T("start_story", FullMoney(GameManager.INHERITANCE));
+        if (SaveSystem.WasReset && GameManager.Instance.Sale.State.sales == 0)
+        {
+            var note = UIFactory.Card(content);
+            UIFactory.Title(note, 41).text = Loc.T("reset_title");
+            UIFactory.Text(note, 34).text  = Loc.T("reset_text");
+        }
+
+        if (GameManager.Instance.Sale.State.sales > 0) SaleUI.BuildStory(content);
+        else
+        {
+            var story = UIFactory.Card(content);
+            UIFactory.Title(story, 50).text = Loc.T("start_title");
+            UIFactory.Text(story, 36).text  = Loc.T("start_story", FullMoney(GameManager.INHERITANCE));
+        }
 
         UIFactory.Title(content, 41).text = Loc.T("start_question");
         UIFactory.Text(content, 32).text  = Loc.T("start_hint");
@@ -38,7 +49,7 @@ public class StartScreenUI : MonoBehaviour
     }
 
     // В історії сума повністю: "10 000 грн", а не "10.0K грн"
-    static string FullMoney(double amount) =>
+    public static string FullMoney(double amount) =>
         $"{amount.ToString("#,0", new NumberFormatInfo { NumberGroupSeparator = " " })} {Loc.T("currency")}";
 
     void BuildRow(Transform content, Branch branch, Action onChosen)

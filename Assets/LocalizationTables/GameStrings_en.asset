@@ -2762,6 +2762,90 @@ MonoBehaviour:
     m_Localized: "MAX"
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000004099
+    m_Localized: "Family fund"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000008195
+    m_Localized: "Sell the empire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000012291
+    m_Localized: "Sell all your businesses and start again with a single branch. Your experience raises your income forever, so things will go faster next time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000016387
+    m_Localized: "Experience now"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000020483
+    m_Localized: "For selling today"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000024579
+    m_Localized: "With the next branch it will be {0}, with all branches {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000028675
+    m_Localized: "Buyers will show up once you have {0} branches. Open now: {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000032771
+    m_Localized: "Find a buyer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000036867
+    m_Localized: "Sell the empire?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000040963
+    m_Localized: "You get"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000045059
+    m_Localized: "{0} income forever. The money from your accounts and the buyer\u2019s payment go to the family fund: you can\u2019t spend it, but it stays in your assets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000049155
+    m_Localized: "You keep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000053251
+    m_Localized: "Finds, luxury, diamonds and shop purchases."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000057347
+    m_Localized: "Starts from zero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000061443
+    m_Localized: "Branches, customers, managers, money, protection and your deputy\u2019s mandate. The sale can\u2019t be undone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000065539
+    m_Localized: "Keep working"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000069635
+    m_Localized: "Sell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000073731
+    m_Localized: "The empire is sold!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000077827
+    m_Localized: "You got bored of resting after a week. You took only {0} from the family fund, just like Grandma once gave you, but now you have experience: {1} income."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000081923
+    m_Localized: "The game has changed a lot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000086019
+    m_Localized: "Thank you for testing! Prices, customers and pace are different now, so everyone starts from the beginning."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
