@@ -1,0 +1,1195 @@
+{
+ "questions": [
+  {
+   "text": "Wie viele Abgeordnete soll die Werchowna Rada laut Verfassung haben?",
+   "answers": [
+    "450",
+    "300",
+    "225"
+   ],
+   "why": "Die Verfassung legt 450 Abgeordnete fest.",
+   "source": "Verfassung, Artikel 76"
+  },
+  {
+   "text": "Wer ist in der Ukraine die einzige Quelle der Macht?",
+   "answers": [
+    "Das Volk",
+    "Der Präsident",
+    "Die Werchowna Rada"
+   ],
+   "why": "Das Volk übt die Macht direkt aus, etwa bei Wahlen, und durch die Behörden.",
+   "source": "Verfassung, Artikel 5"
+  },
+  {
+   "text": "Ab welchem Alter dürfen Bürger wählen?",
+   "answers": [
+    "Ab 18",
+    "Ab 16",
+    "Ab 21"
+   ],
+   "why": "Wählen darf, wer am Wahltag 18 Jahre alt ist.",
+   "source": "Verfassung, Artikel 70"
+  },
+  {
+   "text": "Wem gehören Bodenschätze, Gewässer und Luft der Ukraine?",
+   "answers": [
+    "Dem ukrainischen Volk",
+    "Dem Ministerkabinett",
+    "Den Besitzern der Grundstücke darüber"
+   ],
+   "why": "Sie gehören dem ukrainischen Volk, die Behörden verwalten sie in seinem Namen.",
+   "source": "Verfassung, Artikel 13"
+  },
+  {
+   "text": "Leute wollen friedlich demonstrieren. Was brauchen sie?",
+   "answers": [
+    "Die Behörden rechtzeitig informieren",
+    "Erlaubnis des Ratsvorsitzenden",
+    "Erlaubnis der Polizei"
+   ],
+   "why": "Eine Erlaubnis ist nicht nötig, eine Mitteilung genügt. Nur ein Gericht darf einschränken.",
+   "source": "Verfassung, Artikel 39"
+  },
+  {
+   "text": "Für wie viele Jahre wird ein Dorfrat regulär gewählt?",
+   "answers": [
+    "Für 5 Jahre",
+    "Für 4 Jahre",
+    "Für 3 Jahre"
+   ],
+   "why": "Ein regulär gewählter örtlicher Rat amtiert 5 Jahre.",
+   "source": "Verfassung, Artikel 141"
+  },
+  {
+   "text": "Jemand sagt: „Ich kannte das Gesetz nicht.“ Schützt das vor Strafe?",
+   "answers": [
+    "Nein",
+    "Ja, beim ersten Mal",
+    "Ja, mit Entschuldigung"
+   ],
+   "why": "Unkenntnis der Gesetze befreit nicht von der Verantwortung.",
+   "source": "Verfassung, Artikel 68"
+  },
+  {
+   "text": "Wer beschließt den Haushalt einer Gemeinde?",
+   "answers": [
+    "Die Gemeinde oder ihr gewählter Rat",
+    "Das Finanzministerium",
+    "Der Steuerdienst"
+   ],
+   "why": "Das ist das Recht der Gemeinde selbst, direkt oder durch ihre Organe.",
+   "source": "Verfassung, Artikel 143"
+  },
+  {
+   "text": "Wie viele Amtszeiten in Folge darf jemand Präsident sein?",
+   "answers": [
+    "Höchstens zwei",
+    "Höchstens eine",
+    "So viele, wie gewählt wird"
+   ],
+   "why": "Mehr als zwei in Folge sind nicht erlaubt. Eine Amtszeit dauert 5 Jahre.",
+   "source": "Verfassung, Artikel 103"
+  },
+  {
+   "text": "Wer darf jemanden einer Straftat schuldig sprechen?",
+   "answers": [
+    "Nur ein Gericht",
+    "Ein Ermittler",
+    "Ein Staatsanwalt"
+   ],
+   "why": "Jeder gilt als unschuldig, bis ein Gerichtsurteil die Schuld feststellt.",
+   "source": "Verfassung, Artikel 62"
+  },
+  {
+   "text": "Muss man gegen sich selbst aussagen?",
+   "answers": [
+    "Nein, man darf ablehnen",
+    "Ja, immer",
+    "Ja, wenn die Polizei fragt"
+   ],
+   "why": "Wer nicht gegen sich oder nahe Verwandte aussagt, wird nicht bestraft.",
+   "source": "Verfassung, Artikel 63"
+  },
+  {
+   "text": "Darf man für dasselbe Vergehen zweimal bestraft werden?",
+   "answers": [
+    "Nein, nicht mit derselben Art von Strafe",
+    "Ja, wenn es schwer ist",
+    "Ja, nach einem Jahr"
+   ],
+   "why": "Dieselbe Art von Verantwortung darf nicht zweimal greifen.",
+   "source": "Verfassung, Artikel 61"
+  },
+  {
+   "text": "Ab welchem Alter kann man Parlamentsabgeordneter werden?",
+   "answers": [
+    "Ab 21",
+    "Ab 18",
+    "Ab 35"
+   ],
+   "why": "Abgeordnete müssen mindestens 21 sein.",
+   "source": "Verfassung, Artikel 76"
+  },
+  {
+   "text": "Kann ein Referendum Steuern abschaffen?",
+   "answers": [
+    "Nein, das ist verboten",
+    "Ja, mit einer Mehrheit",
+    "Ja, aber nur örtliche"
+   ],
+   "why": "Über Steuern, Haushalt und Amnestie gibt es kein Referendum.",
+   "source": "Verfassung, Artikel 74"
+  },
+  {
+   "text": "Welches Organ steht an der Spitze der Exekutive?",
+   "answers": [
+    "Das Ministerkabinett",
+    "Die Werchowna Rada",
+    "Das Verfassungsgericht"
+   ],
+   "why": "Die Werchowna Rada beschließt Gesetze, das Ministerkabinett führt die Exekutive.",
+   "source": "Verfassung, Artikel 113"
+  },
+  {
+   "text": "Was braucht man normalerweise für eine Hausdurchsuchung?",
+   "answers": [
+    "Einen Gerichtsbeschluss",
+    "Die Zustimmung der Nachbarn",
+    "Die Erlaubnis des Gemeinderats"
+   ],
+   "why": "Nötig ist ein begründeter Gerichtsbeschluss. Ausnahmen gibt es nur in dringenden Fällen.",
+   "source": "Verfassung, Artikel 30"
+  },
+  {
+   "text": "Ein Kandidat verteilt Buchweizen und bittet um Stimmen. Was ist das?",
+   "answers": [
+    "Wählerbestechung",
+    "Wohltätigkeit",
+    "Normaler Wahlkampf"
+   ],
+   "why": "Das ist eine Straftat. Bei Lebensmitteln zählt der Wert nicht, schon eine Packung reicht.",
+   "source": "Strafgesetzbuch, Artikel 160"
+  },
+  {
+   "text": "Wie lang ist der Mindesturlaub eines Erwachsenen pro Jahr?",
+   "answers": [
+    "24 Kalendertage",
+    "14 Kalendertage",
+    "30 Kalendertage"
+   ],
+   "why": "Für ein Arbeitsjahr gibt es mindestens 24 Kalendertage.",
+   "source": "Urlaubsgesetz, Artikel 6"
+  },
+  {
+   "text": "Wie schnell müssen Behörden eine Anfrage nach öffentlichen Informationen beantworten?",
+   "answers": [
+    "In 5 Arbeitstagen",
+    "In 30 Kalendertagen",
+    "In 15 Arbeitstagen"
+   ],
+   "why": "Normal sind 5 Arbeitstage. Bei vielen Daten können es bis zu 20 werden.",
+   "source": "Gesetz über den Zugang zu öffentlichen Informationen, Artikel 20"
+  },
+  {
+   "text": "Wie viele Tage hat der Präsident, um ein Gesetz zu unterzeichnen oder zurückzugeben?",
+   "answers": [
+    "15 Tage",
+    "5 Tage",
+    "60 Tage"
+   ],
+   "why": "Kommt das Gesetz in 15 Tagen nicht zurück, gilt es als gebilligt.",
+   "source": "Verfassung, Artikel 94"
+  },
+  {
+   "text": "Wie viele Stimmen braucht die Rada, um ein Veto des Präsidenten zu überstimmen?",
+   "answers": [
+    "Zwei Drittel der Mitglieder",
+    "Die einfache Mehrheit",
+    "Alle Mitglieder"
+   ],
+   "why": "Nötig sind mindestens zwei Drittel der verfassungsmäßigen Zahl, also 300 Stimmen.",
+   "source": "Verfassung, Artikel 94"
+  },
+  {
+   "text": "Wer ist Oberbefehlshaber der Streitkräfte?",
+   "answers": [
+    "Der Präsident",
+    "Der Verteidigungsminister",
+    "Der Parlamentspräsident"
+   ],
+   "why": "Oberbefehlshaber ist der Präsident der Ukraine.",
+   "source": "Verfassung, Artikel 106"
+  },
+  {
+   "text": "Wer übt in der Ukraine die Rechtsprechung aus?",
+   "answers": [
+    "Nur die Gerichte",
+    "Gerichte und Staatsanwälte",
+    "Das Justizministerium"
+   ],
+   "why": "Die Aufgaben der Gerichte dürfen nicht an andere übertragen werden.",
+   "source": "Verfassung, Artikel 124"
+  },
+  {
+   "text": "Ein Gesetz über Bürgerpflichten wurde nie veröffentlicht. Gilt es?",
+   "answers": [
+    "Nein, es ist ungültig",
+    "Ja, sofort",
+    "Ja, nach einem Monat"
+   ],
+   "why": "Gesetze über Rechte und Pflichten gelten nur, wenn sie veröffentlicht sind.",
+   "source": "Verfassung, Artikel 57"
+  },
+  {
+   "text": "Ein neues Gesetz bestraft härter. Gilt es für Taten vom letzten Jahr?",
+   "answers": [
+    "Nein, nicht rückwirkend",
+    "Ja, für alle",
+    "Ja, wenn die Polizei es will"
+   ],
+   "why": "Rückwirkend gilt ein Gesetz nur, wenn es die Strafe mildert oder aufhebt.",
+   "source": "Verfassung, Artikel 58"
+  },
+  {
+   "text": "Wie alt muss ein Präsidentschaftskandidat sein?",
+   "answers": [
+    "Mindestens 35",
+    "Mindestens 21",
+    "Mindestens 45"
+   ],
+   "why": "Außerdem muss er seit 10 Jahren in der Ukraine leben und die Staatssprache beherrschen.",
+   "source": "Verfassung, Artikel 103"
+  },
+  {
+   "text": "Wer kontrolliert für die Werchowna Rada das Geld des Staatshaushalts?",
+   "answers": [
+    "Der Rechnungshof",
+    "Die Nationalbank",
+    "Das Verfassungsgericht"
+   ],
+   "why": "Der Rechnungshof prüft, wie Geld in den Haushalt kommt und ausgegeben wird.",
+   "source": "Verfassung, Artikel 98"
+  },
+  {
+   "text": "Wer kann der Regierung das Misstrauen aussprechen?",
+   "answers": [
+    "Die Werchowna Rada",
+    "Die Gebietsräte",
+    "Das Oberste Gericht"
+   ],
+   "why": "Den Beschluss fasst die Mehrheit der verfassungsmäßigen Mitgliederzahl.",
+   "source": "Verfassung, Artikel 87"
+  }
+ ],
+ "debates": [
+  {
+   "text": "Sie sind doch erst gestern aufgetaucht! Was wissen Sie über unsere Leute?",
+   "answers": [
+    "Ich weiß, dass der Bus zweimal am Tag fährt und im Plan viermal steht",
+    "Leute sind Leute. Das kläre ich nach der Wahl",
+    "Ich kenne hier jede Pfütze beim Namen"
+   ],
+   "reactions": [
+    "Applaus. Unter dem Bus leiden alle.",
+    "Jemand im Saal seufzt laut.",
+    "Gelächter. Die größte Pfütze heißt Switlana."
+   ]
+  },
+  {
+   "text": "Woher kommt Ihr Geld für den Wahlkampf? Die Leute sollen es wissen!",
+   "answers": [
+    "Aus meinem Geschäft. Hier ist meine Erklärung, blättern Sie",
+    "Und woher kommt Ihres?",
+    "Das ist Geschäftsgeheimnis"
+   ],
+   "reactions": [
+    "Die erste Seite geht durch die Reihen. Der Saal nickt.",
+    "Gut gekontert, aber keine Antwort.",
+    "Im Saal wurde es sehr still."
+   ]
+  },
+  {
+   "text": "Ich baue hier ein Meer! Und was können Sie?",
+   "answers": [
+    "Ich baue zwei Meere",
+    "Ich fange mit der Wasserleitung an. Ohne Wasser kein Meer",
+    "Ein Meer gab es schon beim letzten Mal"
+   ],
+   "reactions": [
+    "Eine Frau überlegt, wohin dann mit den Gärten.",
+    "Gelächter und Applaus. Ihr Gegner zeichnet auf eine Serviette.",
+    "Manche haben noch den Schwimmring von damals."
+   ]
+  },
+  {
+   "text": "Ihre Leute laufen vor Ihnen weg wie Gänse vor dem Borschtsch!",
+   "answers": [
+    "Lüge! Verleumdung! Ich verlange eine Entschuldigung!",
+    "Drei von ihnen sitzen im Saal. Fragen Sie sie selbst",
+    "Unser Borschtsch ist übrigens fleischlos"
+   ],
+   "reactions": [
+    "Es war laut, aber Beweise hat keiner gehört.",
+    "Drei stehen auf. Einer trägt sogar die Firmenmütze.",
+    "Der Saal lacht, die Spannung ist weg."
+   ]
+  },
+  {
+   "text": "Sie wollen doch nur, dass die Kontrolleure Sie in Ruhe lassen!",
+   "answers": [
+    "Ich will, dass sie zu allen fair sind, auch zu mir",
+    "Wer will das nicht?",
+    "Kommen Sie morgen, ich setze Tee auf"
+   ],
+   "reactions": [
+    "Ein Opa in der ersten Reihe klatscht im Stehen.",
+    "Ehrlich. Etwas zu ehrlich.",
+    "Jemand vom Finanzamt notiert die Adresse."
+   ]
+  },
+  {
+   "text": "Ich gebe jedem Rentner einen Sack Zucker! Sind Sie zu geizig?",
+   "answers": [
+    "Ich gebe zwei Säcke",
+    "Der Zucker ist bis Dienstag weg. Medikamente braucht man täglich",
+    "Mein Arzt ist gegen Zucker"
+   ],
+   "reactions": [
+    "Die Reporterin ruft schon die Wahlkommission an.",
+    "Die Reihen mit den Kopftüchern raunen zustimmend.",
+    "Ein kurzes Schmunzeln. Weiter."
+   ]
+  },
+  {
+   "text": "Sie haben doch überhaupt keine politische Erfahrung!",
+   "answers": [
+    "Aber ich zahle jeden Monat Löhne und war nie zu spät",
+    "Ihre Erfahrung haben wir gesehen",
+    "Ist das denn schwer?"
+   ],
+   "reactions": [
+    "Eine Buchhalterin in der dritten Reihe wischt sich eine Träne ab.",
+    "Der Saal raunt. An die Bank erinnern sich alle.",
+    "Sogar das Mikrofon hat verlegen gepiept."
+   ]
+  },
+  {
+   "text": "Mein Porträt hängt an jedem Mast. Und wer kennt Sie?",
+   "answers": [
+    "An den Masten wären Laternen besser",
+    "Meine Mama kennt mich",
+    "Morgen reiße ich Ihre ab und hänge meine auf"
+   ],
+   "reactions": [
+    "Applaus. Die letzte Laterne sah man 2009.",
+    "Mama winkt aus der letzten Reihe.",
+    "Die Kommission macht sich eine Notiz."
+   ]
+  },
+  {
+   "text": "Warum schweigen Sie zu den Straßen? Angst?",
+   "answers": [
+    "Die Straßen sind super, man sieht sie nur nicht vor Löchern",
+    "Hier die Kosten für die drei schlimmsten Straßen. Da fangen wir an",
+    "Dafür bin ich nicht zuständig"
+   ],
+   "reactions": [
+    "Gelächter. Die Fahrer lachen am traurigsten.",
+    "Alle fotografieren die Aufstellung.",
+    "Noch nicht. Und vielleicht nie."
+   ]
+  },
+  {
+   "text": "Ihr Geschäft nimmt unseren Leuten die Kunden weg!",
+   "answers": [
+    "Das ist Wettbewerb. Sollen sie besser arbeiten",
+    "Ich kaufe Brot und Milch bei Leuten von hier. Hier die Namen",
+    "Die Kunden kommen von selbst, ich lasse nur die Tür offen"
+   ],
+   "reactions": [
+    "Die Besitzerin der Bäckerei nebenan verschränkt die Arme.",
+    "Bei jedem Namen gibt es Applaus.",
+    "Logisch. Zwei fragen schon nach der Adresse."
+   ]
+  },
+  {
+   "text": "Erzählen Sie doch von Ihren krummen Geschäften!",
+   "answers": [
+    "Ja, das gab es. Ich bringe es in Ordnung. Prüfen Sie es in einem Monat",
+    "Das höre ich zum ersten Mal!",
+    "Bei Ihnen ist auch nicht alles sauber"
+   ],
+   "reactions": [
+    "Unangenehm, aber ehrlich. Das kam an.",
+    "Ihr Gegner holt Fotos heraus. Der Saal tobt.",
+    "Jetzt glaubt der Saal keinem von beiden."
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "text": "Im Loch vor dem Laden wohnen schon Enten. Schütten Sie es zu?",
+   "promise": "Loch vor dem Laden zuschütten"
+  },
+  {
+   "text": "Abends ist es stockdunkel. Wann kommen Laternen?",
+   "promise": "Laternen aufstellen"
+  },
+  {
+   "text": "Im Winter ist es im Klub kälter als draußen. Tun Sie etwas?",
+   "promise": "Klub dämmen"
+  },
+  {
+   "text": "Der Bus kommt, wann er will. Geht das auch nach Plan?",
+   "promise": "Bus nach Fahrplan"
+  },
+  {
+   "text": "Der Brunnen ist seit dem letzten Rat trocken. Reinigen Sie ihn?",
+   "promise": "Brunnen reinigen"
+  },
+  {
+   "text": "Im Klub tropft es direkt aufs Klavier. Reparieren Sie das Dach?",
+   "promise": "Klubdach reparieren"
+  },
+  {
+   "text": "Hunde laufen im Rudel herum. Wir brauchen ein Tierheim.",
+   "promise": "Tierheim eröffnen"
+  },
+  {
+   "text": "Wir brauchen einen Sanitäter, wenigstens zweimal pro Woche.",
+   "promise": "Sanitäter zweimal pro Woche"
+  },
+  {
+   "text": "Mein Enkel ist schneller hier, als sein Foto lädt.",
+   "promise": "Schnelles Internet verlegen"
+  },
+  {
+   "text": "Der Aufzug steht seit dem Frühling, und ich wohne im neunten Stock. Reparieren Sie ihn?",
+   "promise": "Aufzüge reparieren"
+  },
+  {
+   "text": "Autos stehen auf dem Gehweg, und ich gehe auf der Straße. Ist das normal?",
+   "promise": "Parkhaus bauen"
+  },
+  {
+   "text": "Das warme Wasser wird im Sommer abgestellt und kommt im Winter wieder. Im übernächsten.",
+   "promise": "Rohre erneuern"
+  },
+  {
+   "text": "Die Schlange für den Kindergarten ist endlos. Bauen Sie einen neuen?",
+   "promise": "Kindergarten bauen"
+  },
+  {
+   "text": "Der O-Bus ist so alt, dass ich darin meine Braut traf. Gibt es neuere?",
+   "promise": "Neue O-Busse kaufen"
+  },
+  {
+   "text": "Der Park soll bebaut werden, die Bäume hat keiner gefragt. Retten Sie ihn?",
+   "promise": "Park erhalten"
+  },
+  {
+   "text": "Bis zum Krankenhaus werden wir drei Stunden durchgeschüttelt. Reparieren Sie die Straße?",
+   "promise": "Landstraße reparieren"
+  },
+  {
+   "text": "Die Brücke hält nur auf Ehrenwort. Wessen, weiß keiner mehr.",
+   "promise": "Brücke verstärken"
+  },
+  {
+   "text": "Der Zug fährt länger, als meine Serie dauert. Geht es schneller?",
+   "promise": "Neue Regionalzüge"
+  },
+  {
+   "text": "Der Fluss hat drei Farben, und die Fische bitten um Asyl. Reinigen Sie ihn?",
+   "promise": "Fluss reinigen"
+  },
+  {
+   "text": "Die Jungen gehen, nur wir und die Gänse bleiben. Gibt es hier bald Arbeit?",
+   "promise": "Technologiepark eröffnen"
+  },
+  {
+   "text": "Das Museumsdach ist älter als die Ausstellung. Reparieren Sie es bitte.",
+   "promise": "Museum erneuern"
+  },
+  {
+   "text": "Für eine Bescheinigung brauche ich eine Bescheinigung. Vereinfachen Sie das?",
+   "promise": "Weniger Papierkram"
+  },
+  {
+   "text": "Die Steuererklärung ist länger als mein Roman. Geht es kürzer?",
+   "promise": "Einfache Steuererklärung"
+  },
+  {
+   "text": "Meine Enkelin studiert Medizin, arbeiten will sie woanders. Halten Sie sie hier?",
+   "promise": "Faire Löhne für Ärzte"
+  },
+  {
+   "text": "Mein Prozess begann, als ich jung war. Geht es schneller?",
+   "promise": "Schnellere Gerichte"
+  },
+  {
+   "text": "Kleine Betriebe wachsen wie Rüben ohne Regen. Helfen Sie?",
+   "promise": "Günstige Kredite für kleine Betriebe"
+  },
+  {
+   "text": "Ein Schulbuch für drei Kinder, und das ist aus dem letzten Jahrhundert.",
+   "promise": "Neue Schulbücher"
+  }
+ ],
+ "rival": [
+  "Hat Magnete mit seinem Porträt verteilt",
+  "Hat das Band an einer Bank von 1987 durchgeschnitten",
+  "Hat eine U-Bahn ins Nachbardorf versprochen",
+  "Hat eine Blaskapelle auf den Platz gebracht",
+  "Hat sich mit einem Kalb fotografiert und es Agrarprogramm genannt",
+  "Hat der Schule einen Globus geschenkt. Einen kleinen",
+  "Hat drei Babys und eine Zucchini geküsst",
+  "Hat ein Meer versprochen. Wo, sagte er nicht",
+  "Hat dieselbe Bank noch einmal eröffnet",
+  "Hat Kalender vom letzten Jahr verteilt",
+  "Kam mit einem Kameramann in die Kirche",
+  "Hat ein Lied über sich aufgenommen"
+ ],
+ "lines": [
+  {
+   "key": "title",
+   "text": "Wahlen"
+  },
+  {
+   "key": "run_1",
+   "text": "Wahl zum Dorfrat"
+  },
+  {
+   "key": "run_2",
+   "text": "Wahl zum Stadtrat"
+  },
+  {
+   "key": "run_3",
+   "text": "Wahl zum Gebietsrat"
+  },
+  {
+   "key": "run_4",
+   "text": "Wahl zur Werchowna Rada"
+  },
+  {
+   "key": "council_1",
+   "text": "Dorfrat"
+  },
+  {
+   "key": "council_2",
+   "text": "Stadtrat"
+  },
+  {
+   "key": "council_3",
+   "text": "Gebietsrat"
+  },
+  {
+   "key": "council_4",
+   "text": "Werchowna Rada"
+  },
+  {
+   "key": "deputy_1",
+   "text": "Sie sitzen im Dorfrat"
+  },
+  {
+   "key": "deputy_2",
+   "text": "Sie sitzen im Stadtrat"
+  },
+  {
+   "key": "deputy_3",
+   "text": "Sie sitzen im Gebietsrat"
+  },
+  {
+   "key": "deputy_4",
+   "text": "Sie sitzen im Parlament"
+  },
+  {
+   "key": "reward_1",
+   "text": "Kontrollen halb so oft, Einnahmen aller Branchen +10%"
+  },
+  {
+   "key": "reward_2",
+   "text": "Kontrollen halb so oft, halbe Bußgelder, Einnahmen aller Branchen +20%"
+  },
+  {
+   "key": "reward_3",
+   "text": "Alles vom Stadtrat, dazu Einnahmen ×2 für eine Branche nach Wahl"
+  },
+  {
+   "key": "reward_4",
+   "text": "Alles vom Stadtrat, dazu Einnahmen ×2 für drei Branchen nach Wahl"
+  },
+  {
+   "key": "need",
+   "text": "Offene Branchen nötig: {0}"
+  },
+  {
+   "key": "ladder",
+   "text": "Vier Räte"
+  },
+  {
+   "key": "can_run",
+   "text": "Sie können antreten"
+  },
+  {
+   "key": "going",
+   "text": "Wahlkampf läuft, Tag {0} von {1}"
+  },
+  {
+   "key": "mandate",
+   "text": "Mandat läuft noch {0}"
+  },
+  {
+   "key": "wait",
+   "text": "Nächster Versuch in {0}"
+  },
+  {
+   "key": "ended",
+   "text": "Ihr Mandat ist abgelaufen. Sie können wieder antreten"
+  },
+  {
+   "key": "about",
+   "text": "Ihr Gegner ist der Gänserich Pychatyj von der Partei „Goldener Trog“. Holen Sie in {0} Tagen über 50%."
+  },
+  {
+   "key": "fund_title",
+   "text": "Wie viel kommt in die Wahlkampfkasse?"
+  },
+  {
+   "key": "fund_text",
+   "text": "Nachzahlen geht im Wahlkampf nicht. Was übrig bleibt, kommt auf Ihr Konto zurück."
+  },
+  {
+   "key": "fund_0",
+   "text": "Bescheiden"
+  },
+  {
+   "key": "fund_1",
+   "text": "Normal"
+  },
+  {
+   "key": "fund_2",
+   "text": "Großzügig"
+  },
+  {
+   "key": "fund_0_text",
+   "text": "Buchweizen oder Plakate, nicht alles"
+  },
+  {
+   "key": "fund_1_text",
+   "text": "Reicht für die Hälfte der Ideen"
+  },
+  {
+   "key": "fund_2_text",
+   "text": "Auch Ruhe lässt sich kaufen"
+  },
+  {
+   "key": "wallet",
+   "text": "Sie haben {0}. Dollar gibt es unter Finanzen"
+  },
+  {
+   "key": "schemes",
+   "text": "Bei Ihnen laufen krumme Geschäfte: Ihr Gegner spricht sie in Debatten und Schmutzkampagnen an"
+  },
+  {
+   "key": "broken",
+   "text": "Gebrochene Versprechen: {0}. Sie starten mit weniger Prozent"
+  },
+  {
+   "key": "fund",
+   "text": "Kasse"
+  },
+  {
+   "key": "day",
+   "text": "Tag {0} von {1}"
+  },
+  {
+   "key": "election_day",
+   "text": "Wahltag"
+  },
+  {
+   "key": "you",
+   "text": "Sie"
+  },
+  {
+   "key": "undecided",
+   "text": "Unentschieden"
+  },
+  {
+   "key": "rival",
+   "text": "Pychatyj"
+  },
+  {
+   "key": "today",
+   "text": "Heute: {0}"
+  },
+  {
+   "key": "tomorrow",
+   "text": "Morgen: {0}"
+  },
+  {
+   "key": "day_0",
+   "text": "ein normaler Tag"
+  },
+  {
+   "key": "day_1",
+   "text": "Markttag, Gespräche im Hof je +2%"
+  },
+  {
+   "key": "day_2",
+   "text": "Druckerei und TV zum halben Preis"
+  },
+  {
+   "key": "day_3",
+   "text": "die Kommission passt auf, Buchweizen doppelt riskant"
+  },
+  {
+   "key": "day_4",
+   "text": "alle hören Radio, Interview ±6% pro Frage"
+  },
+  {
+   "key": "day_5",
+   "text": "Regen, Plakate bringen nur +1%"
+  },
+  {
+   "key": "day_6",
+   "text": "Pychatyj gibt ein Konzert, nachts +3% für ihn"
+  },
+  {
+   "key": "act_wheat",
+   "text": "Buchweizen verteilen"
+  },
+  {
+   "key": "act_wheat_text",
+   "text": "{0}% Risiko für einen Skandal, dann −{1}%"
+  },
+  {
+   "key": "act_quiz",
+   "text": "Interview geben"
+  },
+  {
+   "key": "act_quiz_text",
+   "text": "3 Fragen zum Recht, je {0} Sekunden"
+  },
+  {
+   "key": "act_debate",
+   "text": "Zur Debatte gehen"
+  },
+  {
+   "key": "act_debate_text",
+   "text": "3 Angriffe Ihres Gegners"
+  },
+  {
+   "key": "act_yard",
+   "text": "Treffen im Hof"
+  },
+  {
+   "key": "act_yard_text",
+   "text": "Drei Leute und ihre Bitten"
+  },
+  {
+   "key": "act_project_1",
+   "text": "Spielplatz"
+  },
+  {
+   "key": "act_project_2",
+   "text": "Neuer O-Bus"
+  },
+  {
+   "key": "act_project_3",
+   "text": "Straße reparieren"
+  },
+  {
+   "key": "act_project_4",
+   "text": "Krankenhaus ausstatten"
+  },
+  {
+   "key": "act_project_text",
+   "text": "Teuer, aber ehrlich und sicher"
+  },
+  {
+   "key": "act_tv",
+   "text": "TV-Spot"
+  },
+  {
+   "key": "act_tv_text",
+   "text": "Sehen alle, die nicht umschalten"
+  },
+  {
+   "key": "act_poster",
+   "text": "Plakate kleben"
+  },
+  {
+   "key": "act_poster_text",
+   "text": "Jeden Tag möglich"
+  },
+  {
+   "key": "act_walk",
+   "text": "Von Tür zu Tür gehen"
+  },
+  {
+   "key": "act_walk_text",
+   "text": "Kostenlos, jeden Tag möglich"
+  },
+  {
+   "key": "up_to",
+   "text": "bis +{0}%"
+  },
+  {
+   "key": "left",
+   "text": "noch {0}"
+  },
+  {
+   "key": "used",
+   "text": "Schon genutzt"
+  },
+  {
+   "key": "poor",
+   "text": "Zu wenig in der Kasse"
+  },
+  {
+   "key": "no_change",
+   "text": "Keine Änderung"
+  },
+  {
+   "key": "meanwhile",
+   "text": "Unterdessen Pychatyj, +{0}%"
+  },
+  {
+   "key": "next_day",
+   "text": "Tag {0}"
+  },
+  {
+   "key": "count",
+   "text": "Zur Auszählung"
+  },
+  {
+   "key": "next",
+   "text": "Weiter"
+  },
+  {
+   "key": "quiz_intro",
+   "text": "Drei Fragen zu Verfassung und Gesetzen, je {0} Sekunden. Bereit?"
+  },
+  {
+   "key": "quiz_start",
+   "text": "Auf Sendung gehen"
+  },
+  {
+   "key": "reporter",
+   "text": "Reporterin"
+  },
+  {
+   "key": "question",
+   "text": "Frage {0} von 3"
+  },
+  {
+   "key": "attack",
+   "text": "Angriff {0} von 3"
+  },
+  {
+   "key": "person",
+   "text": "Gespräch {0} von 3"
+  },
+  {
+   "key": "right",
+   "text": "Richtig"
+  },
+  {
+   "key": "wrong",
+   "text": "Falsch"
+  },
+  {
+   "key": "timeout",
+   "text": "Zeit abgelaufen"
+  },
+  {
+   "key": "olga",
+   "text": "Frau Olha"
+  },
+  {
+   "key": "stepan",
+   "text": "Opa Stepan"
+  },
+  {
+   "key": "hanna",
+   "text": "Frau Hanna"
+  },
+  {
+   "key": "pykhatyi",
+   "text": "Gänserich Pychatyj"
+  },
+  {
+   "key": "promise",
+   "text": "Versprechen"
+  },
+  {
+   "key": "promise_text",
+   "text": "+{0}%, nach dem Sieg einzulösen"
+  },
+  {
+   "key": "now",
+   "text": "Sofort erledigen"
+  },
+  {
+   "key": "now_text",
+   "text": "+{0}%, kostet {1}"
+  },
+  {
+   "key": "honest",
+   "text": "Ehrlich sagen, dass es nicht geht"
+  },
+  {
+   "key": "promise_done",
+   "text": "Im Heft notiert. Nach der Wahl wird gefragt."
+  },
+  {
+   "key": "now_done",
+   "text": "Noch vor dem Abend erledigt. Alle reden davon."
+  },
+  {
+   "key": "honest_done",
+   "text": "Nicht, was man hören wollte, aber man dankt für die Ehrlichkeit."
+  },
+  {
+   "key": "dirt",
+   "text": "Man bewirft Sie mit Schmutz"
+  },
+  {
+   "key": "dirt_0",
+   "text": "„Kandidat hält zu Hause eine Gans ohne Pass!“"
+  },
+  {
+   "key": "dirt_1",
+   "text": "„Kandidat kann keinen Borschtsch kochen!“ Mit Foto vom Topf."
+  },
+  {
+   "key": "dirt_s_0",
+   "text": "„Kandidat beschäftigt jemanden ohne Vertrag!“ Mit Foto."
+  },
+  {
+   "key": "dirt_s_1",
+   "text": "„Kandidat macht Steuern mit Raubkopie!“ Mit Screenshot."
+  },
+  {
+   "key": "dirt_pay",
+   "text": "Zahlen, damit es verschwindet"
+  },
+  {
+   "key": "dirt_pay_text",
+   "text": "{0}, keine Änderung"
+  },
+  {
+   "key": "dirt_deny",
+   "text": "Widersprechen"
+  },
+  {
+   "key": "dirt_deny_good",
+   "text": "Man wird Ihnen wohl glauben"
+  },
+  {
+   "key": "dirt_deny_bad",
+   "text": "Es stimmt, also glaubt man Ihnen eher nicht"
+  },
+  {
+   "key": "dirt_quiet",
+   "text": "Schweigen"
+  },
+  {
+   "key": "back_to_work",
+   "text": "Weiter geht’s"
+  },
+  {
+   "key": "out_pay",
+   "text": "Die Meldung ist weg"
+  },
+  {
+   "key": "out_pay_text",
+   "text": "Die Redaktion entschuldigt sich für einen technischen Fehler. Die Kasse ist leichter."
+  },
+  {
+   "key": "out_quiet",
+   "text": "Sie haben geschwiegen"
+  },
+  {
+   "key": "out_quiet_text",
+   "text": "Nach zwei Tagen war es vergessen. Fast."
+  },
+  {
+   "key": "out_believed",
+   "text": "Man glaubt Ihnen"
+  },
+  {
+   "key": "out_believed_text",
+   "text": "Sie zeigten Beweise, und die Leute sind auf Ihrer Seite."
+  },
+  {
+   "key": "out_doubted",
+   "text": "Man glaubt Ihnen nicht"
+  },
+  {
+   "key": "out_doubted_text",
+   "text": "Je länger Sie erklärten, desto mehr Leute lasen den Artikel noch einmal."
+  },
+  {
+   "key": "out_wheat",
+   "text": "Der Buchweizen war in einer Stunde weg"
+  },
+  {
+   "key": "out_wheat_text",
+   "text": "Keiner hat etwas gesehen, aber alle kochen Brei."
+  },
+  {
+   "key": "out_scandal",
+   "text": "Der Buchweizen kam in die Nachrichten"
+  },
+  {
+   "key": "out_scandal_text",
+   "text": "Reporter zählten die Packungen und fotografierten die Schlange."
+  },
+  {
+   "key": "out_quiz",
+   "text": "Sendung vorbei"
+  },
+  {
+   "key": "out_quiz_good",
+   "text": "Drei von drei. Die Reporterin fragte, ob Sie Jurist sind."
+  },
+  {
+   "key": "out_quiz_ok",
+   "text": "Die Hörer sind zufrieden, nur eine Antwort bleibt in Erinnerung."
+  },
+  {
+   "key": "out_quiz_bad",
+   "text": "Die Verfassung wäre eine gute Bettlektüre."
+  },
+  {
+   "key": "out_debate",
+   "text": "Die Debatte ist vorbei"
+  },
+  {
+   "key": "out_debate_good",
+   "text": "Pychatyj ging durch die Hintertür."
+  },
+  {
+   "key": "out_debate_ok",
+   "text": "Beide sehen sich als Sieger. Der Saal neigt zu Ihnen."
+  },
+  {
+   "key": "out_debate_bad",
+   "text": "Pychatyj gibt Autogramme. So was kommt vor."
+  },
+  {
+   "key": "out_yard",
+   "text": "Man wird sich an Sie erinnern"
+  },
+  {
+   "key": "out_yard_promises",
+   "text": "Versprechen im Heft: {0}. Das Heft hat Frau Olha."
+  },
+  {
+   "key": "out_yard_clean",
+   "text": "Kein einziges leeres Versprechen. Frau Olha suchte ihre Brille."
+  },
+  {
+   "key": "out_project",
+   "text": "Das Band ist durchgeschnitten"
+  },
+  {
+   "key": "out_project_1",
+   "text": "Die Kinder rutschen, die Eltern sitzen auf der Bank. Nicht auf der von Pychatyj."
+  },
+  {
+   "key": "out_project_2",
+   "text": "Die erste Fahrt war voll, sogar mit Leuten ohne Ziel."
+  },
+  {
+   "key": "out_project_3",
+   "text": "Autofahrer halten an und fotografieren den Asphalt."
+  },
+  {
+   "key": "out_project_4",
+   "text": "Die Chefärztin lässt ausrichten: Das Gerät ist echt."
+  },
+  {
+   "key": "out_tv",
+   "text": "Der Spot lief im Fernsehen"
+  },
+  {
+   "key": "out_tv_text",
+   "text": "Zwischen Wetter und Serie. Besser geht es nicht."
+  },
+  {
+   "key": "out_poster",
+   "text": "Die Plakate hängen gerade"
+  },
+  {
+   "key": "out_poster_text",
+   "text": "Fast alle. Auf einem haben Sie jetzt einen Schnurrbart, und er steht Ihnen."
+  },
+  {
+   "key": "out_walk",
+   "text": "Sie haben den halben Bezirk abgelaufen"
+  },
+  {
+   "key": "out_walk_text",
+   "text": "Dreimal gab es Tee, einmal hielt man Sie für den Briefträger."
+  },
+  {
+   "key": "won",
+   "text": "Sie sind gewählt!"
+  },
+  {
+   "key": "won_text",
+   "text": "Sie haben {0}%. Das Mandat gilt {1} Tage."
+  },
+  {
+   "key": "lost",
+   "text": "Diesmal nicht"
+  },
+  {
+   "key": "lost_text",
+   "text": "Sie haben {0}%, nötig sind über 50%. Versuchen Sie es in einem Tag wieder."
+  },
+  {
+   "key": "refund",
+   "text": "{0} kamen aus der Kasse zurück"
+  },
+  {
+   "key": "to_mandate",
+   "text": "Zum Mandat"
+  },
+  {
+   "key": "boost_title",
+   "text": "Wessen Einnahmen verdoppeln?"
+  },
+  {
+   "key": "boost_left",
+   "text": "Noch wählbar: {0}. Später nicht änderbar"
+  },
+  {
+   "key": "boost_all",
+   "text": "Gilt, solange das Mandat läuft"
+  },
+  {
+   "key": "promises_title",
+   "text": "Sie haben versprochen"
+  },
+  {
+   "key": "promises_text",
+   "text": "Bei der nächsten Wahl bringt ein gehaltenes Versprechen {0}%, ein vergessenes kostet {1}%."
+  },
+  {
+   "key": "done",
+   "text": "Erledigt"
+  },
+  {
+   "key": "per_hour",
+   "text": "{0} pro Stunde"
+  },
+  {
+   "key": "branch_x2",
+   "text": "×2"
+  }
+ ]
+}

@@ -41,6 +41,7 @@ public class GameManager : MonoBehaviour
     public Shop Shop { get; } = new Shop();
     public Luxury Luxury { get; } = new Luxury();
     public Finds Finds { get; } = new Finds();
+    public Elections Elections { get; } = new Elections();
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
@@ -79,6 +80,7 @@ public class GameManager : MonoBehaviour
         Events    = new GameEvents(branches, Synergies);
         double away = SaveSystem.Load();
         Events.InspectionGap = InspectionGap;
+        Events.FineFactor    = Elections.FineFactor;
         currentBranch = Array.Find(branches, b => b != null && b.IsOpen); // null у новій грі
         ReturnAfter(away);
         RefreshBonuses(Now);
@@ -110,6 +112,11 @@ public class GameManager : MonoBehaviour
             _eventTimer = 0f;
             if (Events.Tick(Now)) OnEventsChanged();
             if (_boosted && !Finds.IsBoosted(Now)) NotifyBusinessesChanged();
+            if (Elections.Expire(Now))
+            {
+                OnMandateChanged();
+                Toast.Show(ElectionTexts.T("ended"));
+            }
         }
 
         foreach (var branch in branches)
@@ -179,7 +186,7 @@ public class GameManager : MonoBehaviour
         _offline = new OfflineIncome { seconds = seconds };
         while (from < to)
         {
-            long next = Finds.NextExpiry(from, Events.NextExpiry(from, to));
+            long next = Elections.NextExpiry(from, Finds.NextExpiry(from, Events.NextExpiry(from, to)));
             RefreshBonuses(from);
             foreach (var branch in branches)
                 if (branch != null) _offline.Add(branch, branch.ApplyOffline(next - from));
@@ -249,13 +256,15 @@ public class GameManager : MonoBehaviour
         Events.ApplyEffects(now);
 
         _boosted = Finds.IsBoosted(now);
-        double factor = Finds.IncomeFactor(now);
         foreach (var branch in branches)
+        {
+            double factor = Finds.IncomeFactor(now) * Elections.IncomeFactor(branch.data.branchNameKey, now);
             foreach (var business in branch.Businesses)
             {
                 business.incomeFactor *= factor;
                 business.cashFactor    = factor;
             }
+        }
     }
 
     // ---- Знахідки ----
@@ -276,6 +285,56 @@ public class GameManager : MonoBehaviour
     {
         Finds.State.unseen = 0;
         OnFindsChanged?.Invoke();
+    }
+
+    // ---- Вибори ----
+
+    // Фонд платять доларами з власного рахунку
+    public bool StartCampaign(int fund)
+    {
+        int level = Elections.LevelFor(OpenBranchCount);
+        if (!Elections.CanRun(OpenBranchCount, Now) || dollars < Elections.Dollars(level, fund)) return false;
+        dollars -= Elections.Dollars(level, fund);
+        Elections.Start(level, fund, Events.State.schemes.Count > 0);
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+        return true;
+    }
+
+    // Наступний крок кампанії; після підрахунку голосів повертаються невитрачені гроші
+    public void ContinueCampaign()
+    {
+        int level = Elections.State.level;
+        long until = Elections.State.mandateUntil;
+        dollars += Elections.Next(Now);
+        if (Elections.State.level != level || Elections.State.mandateUntil != until) OnMandateChanged();
+        else NotifyMoneyChanged();
+        SaveSystem.Save();
+    }
+
+    public bool KeepPromise(int request)
+    {
+        double cost = Elections.PromiseCost;
+        if (dollars < cost || !Elections.KeepPromise(request)) return false;
+        dollars -= cost;
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+        return true;
+    }
+
+    public void BoostBranch(Branch branch)
+    {
+        if (!Elections.Boost(branch.data.branchNameKey)) return;
+        NotifyBusinessesChanged();
+        SaveSystem.Save();
+    }
+
+    // Мандат здобуто або він закінчився: інші перевірки, штрафи й дохід
+    void OnMandateChanged()
+    {
+        Events.PostponeInspections(Now, InspectionGap);
+        Events.FineFactor = Elections.FineFactor;
+        OnEventsChanged();
     }
 
     // ---- Випадкові події ----
@@ -385,8 +444,8 @@ public class GameManager : MonoBehaviour
     // Для меню перевірки: усі покупки зникають, діаманти лишаються
     public void ForgetPurchases()
     {
-        if (Shop.State.kum) Events.PostponeInspections(Now, 1);
         Shop.Init(null);
+        Events.PostponeInspections(Now, InspectionGap);
         NotifyMoneyChanged();
         SaveSystem.Save();
     }
@@ -470,7 +529,7 @@ public class GameManager : MonoBehaviour
 
     // ---- Магазин ----
 
-    double InspectionGap => Shop.State.kum ? Shop.KUM_INSPECTION_GAP : 1;
+    double InspectionGap => (Shop.State.kum ? Shop.KUM_INSPECTION_GAP : 1) * Elections.InspectionGap;
 
     // Товар оплачено
     public void Deliver(ShopItem item)

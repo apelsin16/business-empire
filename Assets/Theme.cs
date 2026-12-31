@@ -47,7 +47,7 @@ public static class Theme
     private const string LETTERS =
         "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя" +
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüßé" +
-        "0123456789 .,:;!?+-×/%#()«»„“–—’'\"₴$№²";
+        "0123456789 .,:;!?+-×/%#()«»„“”–—−±’'\"₴$№²";
 
     private static TMP_FontAsset _regular;
     private static TMP_FontAsset _bold;

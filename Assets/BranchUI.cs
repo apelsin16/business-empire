@@ -27,6 +27,7 @@ public class BranchUI : MonoBehaviour
     private RectTransform _list;
     private GameObject _buyModes;
     private Transform _synergies;
+    private ElectionBanner _elections;
 
     void Awake()
     {
@@ -37,6 +38,7 @@ public class BranchUI : MonoBehaviour
         UIFactory.Stretch(_listArea);
         _list = UIFactory.ScrollList(_listArea);
         _buyModes = BuyModeBar.Create(transform, TABS_HEIGHT);
+        _elections = ElectionBanner.Create(_list);
         _synergies = SynergiesUI.Create(_list);
         Courier.Create(_listArea, _cards);
 
@@ -180,6 +182,7 @@ public class BranchUI : MonoBehaviour
         bool open = !all && branch.IsOpen; // лише тоді на екрані є кому залучати клієнтів
         _buyModes.SetActive(open);
         _listArea.offsetMax = new Vector2(0, -TABS_HEIGHT - (open ? BuyModeBar.HEIGHT : 0));
+        _elections.SetVisible(!all);
         _synergies.gameObject.SetActive(!all);
         _synergies.SetAsLastSibling();
         _list.anchoredPosition = Vector2.zero;

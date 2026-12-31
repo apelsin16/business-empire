@@ -165,6 +165,19 @@ public static class UIFactory
         return button;
     }
 
+    // Хрестик у шапці екрана, який закриває всю гру
+    public static void CloseButton(Transform line, UnityAction onClick, float width)
+    {
+        var close = Create("Close", line, typeof(Image), typeof(Button), typeof(LayoutElement));
+        Round(close.GetComponent<Image>(), Theme.Tab, 30);
+        close.GetComponent<LayoutElement>().minWidth = width;
+        close.GetComponent<Button>().onClick.AddListener(onClick);
+        var cross = Create("Cross", close, typeof(Image));
+        cross.sizeDelta = new Vector2(42, 42);
+        cross.GetComponent<Image>().sprite = Theme.Icon("close");
+        cross.GetComponent<Image>().raycastTarget = false;
+    }
+
     // Заокруглений прямокутник; topOnly — заокруглені лише верхні кути
     public static void Round(Image image, Color color, float radius, bool topOnly = false)
     {

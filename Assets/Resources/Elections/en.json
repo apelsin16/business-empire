@@ -1,0 +1,1195 @@
+{
+ "questions": [
+  {
+   "text": "How many members should the Verkhovna Rada have under the Constitution?",
+   "answers": [
+    "450",
+    "300",
+    "225"
+   ],
+   "why": "The Constitution sets the Rada at 450 members.",
+   "source": "Constitution, Article 76"
+  },
+  {
+   "text": "Who is the only source of power in Ukraine?",
+   "answers": [
+    "The people",
+    "The President",
+    "The Verkhovna Rada"
+   ],
+   "why": "The people use their power directly, for example in elections, and through the authorities.",
+   "source": "Constitution, Article 5"
+  },
+  {
+   "text": "From what age can citizens vote?",
+   "answers": [
+    "18",
+    "16",
+    "21"
+   ],
+   "why": "Citizens who are 18 by election day can vote.",
+   "source": "Constitution, Article 70"
+  },
+  {
+   "text": "Who owns the minerals, waters and air of Ukraine?",
+   "answers": [
+    "The Ukrainian people",
+    "The Cabinet of Ministers",
+    "Owners of the land above them"
+   ],
+   "why": "They belong to the Ukrainian people, and the authorities manage them on its behalf.",
+   "source": "Constitution, Article 13"
+  },
+  {
+   "text": "People want to hold a peaceful rally. What do they need?",
+   "answers": [
+    "To notify the authorities in advance",
+    "Permission from the head of the council",
+    "Permission from the police"
+   ],
+   "why": "No permission is needed, notice is enough. Only a court can restrict a peaceful assembly.",
+   "source": "Constitution, Article 39"
+  },
+  {
+   "text": "For how many years is a village council elected at regular elections?",
+   "answers": [
+    "5 years",
+    "4 years",
+    "3 years"
+   ],
+   "why": "A local council elected at regular elections serves for 5 years.",
+   "source": "Constitution, Article 141"
+  },
+  {
+   "text": "An offender says: “I didn’t know about that law.” Does it free them from liability?",
+   "answers": [
+    "No, it does not",
+    "Yes, the first time",
+    "Yes, after an apology"
+   ],
+   "why": "Not knowing the law does not free anyone from legal liability.",
+   "source": "Constitution, Article 68"
+  },
+  {
+   "text": "Who approves the budget of a community?",
+   "answers": [
+    "The community or its elected council",
+    "The Ministry of Finance",
+    "The tax service"
+   ],
+   "why": "It is the community’s own right, used directly or through self-government bodies.",
+   "source": "Constitution, Article 143"
+  },
+  {
+   "text": "How many terms in a row can one person be President?",
+   "answers": [
+    "Two at most",
+    "One at most",
+    "As many as they win"
+   ],
+   "why": "More than two terms in a row are not allowed. Each term lasts 5 years.",
+   "source": "Constitution, Article 103"
+  },
+  {
+   "text": "Who can find a person guilty of a crime?",
+   "answers": [
+    "Only a court",
+    "An investigator",
+    "A prosecutor"
+   ],
+   "why": "A person is presumed innocent until guilt is proven and set by a court verdict.",
+   "source": "Constitution, Article 62"
+  },
+  {
+   "text": "Does a person have to testify against themselves?",
+   "answers": [
+    "No, they can refuse",
+    "Yes, always",
+    "Yes, if the police ask"
+   ],
+   "why": "Nobody is punished for refusing to testify against themselves, family or close relatives.",
+   "source": "Constitution, Article 63"
+  },
+  {
+   "text": "Can someone be punished twice for the same offence?",
+   "answers": [
+    "No, not with the same kind of liability",
+    "Yes, if it is serious",
+    "Yes, a year later"
+   ],
+   "why": "The same kind of liability cannot be applied twice for one offence.",
+   "source": "Constitution, Article 61"
+  },
+  {
+   "text": "From what age can one become a member of parliament?",
+   "answers": [
+    "21",
+    "18",
+    "35"
+   ],
+   "why": "A member of parliament must be at least 21.",
+   "source": "Constitution, Article 76"
+  },
+  {
+   "text": "Can taxes be abolished by referendum?",
+   "answers": [
+    "No, it is forbidden",
+    "Yes, with a majority",
+    "Yes, but only local ones"
+   ],
+   "why": "No referendum is held on bills about taxes, the budget or amnesty.",
+   "source": "Constitution, Article 74"
+  },
+  {
+   "text": "Which body is the highest in the executive branch?",
+   "answers": [
+    "The Cabinet of Ministers",
+    "The Verkhovna Rada",
+    "The Constitutional Court"
+   ],
+   "why": "The Verkhovna Rada passes laws, while the Cabinet of Ministers heads the executive.",
+   "source": "Constitution, Article 113"
+  },
+  {
+   "text": "What is normally required to search a home?",
+   "answers": [
+    "A court decision",
+    "Consent of the neighbours",
+    "Permission of the local council"
+   ],
+   "why": "A reasoned court decision is needed. Exceptions are only for urgent cases.",
+   "source": "Constitution, Article 30"
+  },
+  {
+   "text": "A candidate hands out buckwheat and asks for votes. What is it?",
+   "answers": [
+    "Vote buying",
+    "Charity",
+    "Ordinary campaigning"
+   ],
+   "why": "It is a crime. For food the value does not matter, so even one packet counts.",
+   "source": "Criminal Code, Article 160"
+  },
+  {
+   "text": "What is the shortest annual leave of an adult employee?",
+   "answers": [
+    "24 calendar days",
+    "14 calendar days",
+    "30 calendar days"
+   ],
+   "why": "A year of work gives at least 24 calendar days.",
+   "source": "Law on Leave, Article 6"
+  },
+  {
+   "text": "How soon must the authorities normally answer a request for public information?",
+   "answers": [
+    "Within 5 working days",
+    "Within 30 calendar days",
+    "Within 15 working days"
+   ],
+   "why": "The normal term is 5 working days. For a lot of data it can be extended to 20.",
+   "source": "Law on Access to Public Information, Article 20"
+  },
+  {
+   "text": "How many days does the President have to sign a law or send it back?",
+   "answers": [
+    "15 days",
+    "5 days",
+    "60 days"
+   ],
+   "why": "If the law is not sent back within 15 days, it counts as approved.",
+   "source": "Constitution, Article 94"
+  },
+  {
+   "text": "How many votes does the Rada need to override the President’s veto?",
+   "answers": [
+    "Two thirds of its members",
+    "A simple majority",
+    "All members"
+   ],
+   "why": "At least two thirds of the constitutional number are needed, which is 300 votes.",
+   "source": "Constitution, Article 94"
+  },
+  {
+   "text": "Who is the Supreme Commander of the Armed Forces?",
+   "answers": [
+    "The President",
+    "The Minister of Defence",
+    "The Speaker of the Rada"
+   ],
+   "why": "The President of Ukraine is the Supreme Commander.",
+   "source": "Constitution, Article 106"
+  },
+  {
+   "text": "Who administers justice in Ukraine?",
+   "answers": [
+    "Only the courts",
+    "Courts and prosecutors",
+    "The Ministry of Justice"
+   ],
+   "why": "The functions of courts cannot be handed to other bodies.",
+   "source": "Constitution, Article 124"
+  },
+  {
+   "text": "A law on citizens’ duties was never made public. Is it in force?",
+   "answers": [
+    "No, it is not valid",
+    "Yes, at once",
+    "Yes, after a month"
+   ],
+   "why": "Laws on people’s rights and duties are not valid until made public.",
+   "source": "Constitution, Article 57"
+  },
+  {
+   "text": "A new law sets a harsher penalty. Does it apply to last year’s acts?",
+   "answers": [
+    "No, it does not reach back",
+    "Yes, to all of them",
+    "Yes, if the police decide"
+   ],
+   "why": "A law reaches back only if it softens or removes liability.",
+   "source": "Constitution, Article 58"
+  },
+  {
+   "text": "How old must a candidate for President be?",
+   "answers": [
+    "At least 35",
+    "At least 21",
+    "At least 45"
+   ],
+   "why": "They must also have lived in Ukraine for the last 10 years and speak the state language.",
+   "source": "Constitution, Article 103"
+  },
+  {
+   "text": "Who watches the State Budget money on behalf of the Verkhovna Rada?",
+   "answers": [
+    "The Accounting Chamber",
+    "The National Bank",
+    "The Constitutional Court"
+   ],
+   "why": "The Accounting Chamber controls how money comes into the budget and how it is spent.",
+   "source": "Constitution, Article 98"
+  },
+  {
+   "text": "Who can pass a vote of no confidence in the government?",
+   "answers": [
+    "The Verkhovna Rada",
+    "Oblast councils",
+    "The Supreme Court"
+   ],
+   "why": "The resolution is passed by a majority of the Rada’s constitutional number.",
+   "source": "Constitution, Article 87"
+  }
+ ],
+ "debates": [
+  {
+   "text": "You have only just turned up! What do you know about our people?",
+   "answers": [
+    "I know the bus runs twice a day while the timetable says four",
+    "People are people. I’ll sort it out after the election",
+    "I know every puddle here by name"
+   ],
+   "reactions": [
+    "The hall claps. Everyone has suffered from that bus.",
+    "Someone in the hall sighs loudly.",
+    "Laughter. The biggest puddle is called Svitlana."
+   ]
+  },
+  {
+   "text": "Where does your campaign money come from? Let people know!",
+   "answers": [
+    "From my business. Here is my declaration, leaf through it",
+    "And where does yours come from?",
+    "That is a trade secret"
+   ],
+   "reactions": [
+    "The first page goes round the rows. The hall nods.",
+    "A nice jab, but you did not answer.",
+    "The hall went very quiet."
+   ]
+  },
+  {
+   "text": "I will build a sea here! What can you do?",
+   "answers": [
+    "I will build two seas",
+    "I’ll start with the water pipes. A sea doesn’t work without water",
+    "They promised a sea last time too"
+   ],
+   "reactions": [
+    "One lady is working out where the gardens will go.",
+    "Laughter and applause. Your rival is drawing on a napkin.",
+    "Some still have a swim ring from back then."
+   ]
+  },
+  {
+   "text": "Your workers run from you like geese from borscht!",
+   "answers": [
+    "Lies! Slander! I demand an apology!",
+    "Three of them are here. Ask them yourself",
+    "Our borscht is meatless, by the way"
+   ],
+   "reactions": [
+    "It was loud, but nobody heard any proof.",
+    "Three stand up. One is even wearing the company cap.",
+    "The hall laughs, the tension is gone."
+   ]
+  },
+  {
+   "text": "You just want inspectors to leave you alone!",
+   "answers": [
+    "I want them to be fair to everyone, me included",
+    "And who doesn’t want that?",
+    "Come and check tomorrow, I’ll put the kettle on"
+   ],
+   "reactions": [
+    "A grandpa in the front row gives a standing ovation.",
+    "Honest. A bit too honest.",
+    "A tax officer in the hall writes down the address."
+   ]
+  },
+  {
+   "text": "I’ll give every pensioner a sack of sugar! Too stingy, are you?",
+   "answers": [
+    "I’ll give two sacks",
+    "Sugar runs out by Tuesday. Medicine is needed every day",
+    "My doctor is against sugar"
+   ],
+   "reactions": [
+    "The reporter is already calling the election commission.",
+    "The rows of headscarves hum with approval.",
+    "A light chuckle. Next."
+   ]
+  },
+  {
+   "text": "You have no experience in politics at all!",
+   "answers": [
+    "But I pay wages every month and have never been late",
+    "We have seen your experience",
+    "Why, is it hard?"
+   ],
+   "reactions": [
+    "An accountant in the third row wipes away a tear.",
+    "The hall buzzes. Everyone remembers the bench.",
+    "Even the microphone squeaked awkwardly."
+   ]
+  },
+  {
+   "text": "My portrait is on every post. Who knows you?",
+   "answers": [
+    "Street lamps would look better on those posts",
+    "My mum knows me",
+    "Tomorrow I’ll take yours down and hang mine"
+   ],
+   "reactions": [
+    "Applause. The last lamp was seen in 2009.",
+    "Mum waves from the back row.",
+    "The commission makes a note."
+   ]
+  },
+  {
+   "text": "Why are you silent about the roads? Scared?",
+   "answers": [
+    "The roads are great, you just can’t see them for the holes",
+    "Here is the estimate for the three worst streets. We start there",
+    "That is not my responsibility"
+   ],
+   "reactions": [
+    "Laughter. The drivers laugh the saddest.",
+    "Everyone photographs the estimate.",
+    "Not yet. And maybe not ever."
+   ]
+  },
+  {
+   "text": "Your business steals customers from our people!",
+   "answers": [
+    "That’s competition. Let them work harder",
+    "I buy bread and milk from locals. Here are their names",
+    "Customers come by themselves, I just keep the door open"
+   ],
+   "reactions": [
+    "The owner of the bakery next door folds her arms.",
+    "Every name gets applause.",
+    "Fair enough. Two are asking for the address."
+   ]
+  },
+  {
+   "text": "Now tell people about your shady schemes!",
+   "answers": [
+    "It happened. I’m fixing it. Check in a month",
+    "First I’ve heard of it!",
+    "You are not so clean either"
+   ],
+   "reactions": [
+    "Unpleasant, but the honesty was noticed.",
+    "Your rival pulls out photos. The hall roars.",
+    "Now the hall trusts neither of you."
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "text": "The hole by the shop is so big that ducks live in it. Will you fill it?",
+   "promise": "Fill the hole by the shop"
+  },
+  {
+   "text": "It is pitch dark in the evening. When do we get lamps?",
+   "promise": "Put up street lamps"
+  },
+  {
+   "text": "In winter the club is colder than the street. Can you help?",
+   "promise": "Insulate the club"
+  },
+  {
+   "text": "The bus comes when it feels like it. Could it follow the timetable?",
+   "promise": "A bus that runs on time"
+  },
+  {
+   "text": "The well dried up under the last council. Will you clean it?",
+   "promise": "Clean the well"
+  },
+  {
+   "text": "The club roof leaks right onto the piano. Will you fix it?",
+   "promise": "Fix the club roof"
+  },
+  {
+   "text": "Dogs run around in packs. We need a shelter for them.",
+   "promise": "Open a dog shelter"
+  },
+  {
+   "text": "We need a paramedic, at least twice a week.",
+   "promise": "A paramedic twice a week"
+  },
+  {
+   "text": "My grandson arrives faster than his photos load.",
+   "promise": "Bring fast internet"
+  },
+  {
+   "text": "The lift has been dead since spring, and I live on the ninth floor. Will you fix it?",
+   "promise": "Repair the lifts"
+  },
+  {
+   "text": "Cars stand on the pavement and I walk on the road. Is that normal?",
+   "promise": "Build a car park"
+  },
+  {
+   "text": "They turn hot water off for the summer and on for winter. The winter after next.",
+   "promise": "Replace the pipes"
+  },
+  {
+   "text": "The queue for the kindergarten is endless. Will you build a new one?",
+   "promise": "Build a kindergarten"
+  },
+  {
+   "text": "The trolleybus is so old that I met my bride on it. Any newer ones?",
+   "promise": "Buy new trolleybuses"
+  },
+  {
+   "text": "They gave the park to developers without asking the trees. Will you save it?",
+   "promise": "Save the park"
+  },
+  {
+   "text": "We shake for three hours to reach the regional hospital. Will you fix the road?",
+   "promise": "Repair the highway"
+  },
+  {
+   "text": "The bridge rests on someone’s word of honour. Nobody remembers whose.",
+   "promise": "Strengthen the bridge"
+  },
+  {
+   "text": "The train takes longer than my TV series. Could it be faster?",
+   "promise": "New commuter trains"
+  },
+  {
+   "text": "The river has three colours and the fish are asking for asylum. Will you clean it?",
+   "promise": "Clean the river"
+  },
+  {
+   "text": "The young leave, only we and the geese stay. Will there be jobs here?",
+   "promise": "Open a technology park"
+  },
+  {
+   "text": "The museum roof is older than the exhibits. Please fix it.",
+   "promise": "Restore the museum"
+  },
+  {
+   "text": "To get a certificate I need a certificate about the certificate. Will you simplify it?",
+   "promise": "Less paperwork for people"
+  },
+  {
+   "text": "The tax return is longer than my novel. Could it be shorter?",
+   "promise": "A simple tax return"
+  },
+  {
+   "text": "My granddaughter studies medicine but will work elsewhere. Can you keep her here?",
+   "promise": "Decent pay for doctors"
+  },
+  {
+   "text": "My court case began when I was young. Can you speed it up?",
+   "promise": "Faster courts"
+  },
+  {
+   "text": "Small business grows like beets without rain. Will you help?",
+   "promise": "Cheap loans for small business"
+  },
+  {
+   "text": "One textbook for three pupils, and it is from the last century.",
+   "promise": "New textbooks for schools"
+  }
+ ],
+ "rival": [
+  "Handed out magnets with his portrait",
+  "Cut the ribbon on a bench that has stood here since 1987",
+  "Promised a metro line to the next village",
+  "Brought a brass band to the square",
+  "Posed with a calf and called it a farming programme",
+  "Gave the school a globe. A small one",
+  "Kissed three babies and one marrow",
+  "Promised a sea. Did not say where",
+  "Opened the same bench a second time",
+  "Handed out calendars for last year",
+  "Came to church with a cameraman",
+  "Recorded a song about himself"
+ ],
+ "lines": [
+  {
+   "key": "title",
+   "text": "Elections"
+  },
+  {
+   "key": "run_1",
+   "text": "Village council election"
+  },
+  {
+   "key": "run_2",
+   "text": "City council election"
+  },
+  {
+   "key": "run_3",
+   "text": "Oblast council election"
+  },
+  {
+   "key": "run_4",
+   "text": "Verkhovna Rada election"
+  },
+  {
+   "key": "council_1",
+   "text": "Village council"
+  },
+  {
+   "key": "council_2",
+   "text": "City council"
+  },
+  {
+   "key": "council_3",
+   "text": "Oblast council"
+  },
+  {
+   "key": "council_4",
+   "text": "Verkhovna Rada"
+  },
+  {
+   "key": "deputy_1",
+   "text": "You are on the village council"
+  },
+  {
+   "key": "deputy_2",
+   "text": "You are on the city council"
+  },
+  {
+   "key": "deputy_3",
+   "text": "You are on the oblast council"
+  },
+  {
+   "key": "deputy_4",
+   "text": "You are a member of parliament"
+  },
+  {
+   "key": "reward_1",
+   "text": "Inspections half as often, income of all branches +10%"
+  },
+  {
+   "key": "reward_2",
+   "text": "Inspections half as often, fines halved, income of all branches +20%"
+  },
+  {
+   "key": "reward_3",
+   "text": "Everything the city council gives, plus income ×2 for a branch you choose"
+  },
+  {
+   "key": "reward_4",
+   "text": "Everything the city council gives, plus income ×2 for three branches you choose"
+  },
+  {
+   "key": "need",
+   "text": "Open branches needed: {0}"
+  },
+  {
+   "key": "ladder",
+   "text": "Four councils"
+  },
+  {
+   "key": "can_run",
+   "text": "You can run now"
+  },
+  {
+   "key": "going",
+   "text": "Campaign under way, day {0} of {1}"
+  },
+  {
+   "key": "mandate",
+   "text": "Mandate lasts another {0}"
+  },
+  {
+   "key": "wait",
+   "text": "Next attempt in {0}"
+  },
+  {
+   "key": "ended",
+   "text": "Your mandate is over. You can run again"
+  },
+  {
+   "key": "about",
+   "text": "Your rival is Pykhatyi the goose of the Golden Trough party. Get over 50% in {0} days."
+  },
+  {
+   "key": "fund_title",
+   "text": "How much to put into the campaign fund?"
+  },
+  {
+   "key": "fund_text",
+   "text": "You cannot add more during the campaign. What you don’t spend comes back to your account."
+  },
+  {
+   "key": "fund_0",
+   "text": "Modest"
+  },
+  {
+   "key": "fund_1",
+   "text": "Standard"
+  },
+  {
+   "key": "fund_2",
+   "text": "Generous"
+  },
+  {
+   "key": "fund_0_text",
+   "text": "Buckwheat or posters, not everything"
+  },
+  {
+   "key": "fund_1_text",
+   "text": "Enough for half of your ideas"
+  },
+  {
+   "key": "fund_2_text",
+   "text": "You can even pay for peace"
+  },
+  {
+   "key": "wallet",
+   "text": "You have {0}. Buy dollars in Finances"
+  },
+  {
+   "key": "schemes",
+   "text": "You have shady schemes running: your rival will bring them up in debates and in smears"
+  },
+  {
+   "key": "broken",
+   "text": "Broken promises: {0}. You start with a lower rating"
+  },
+  {
+   "key": "fund",
+   "text": "Fund"
+  },
+  {
+   "key": "day",
+   "text": "Day {0} of {1}"
+  },
+  {
+   "key": "election_day",
+   "text": "Election day"
+  },
+  {
+   "key": "you",
+   "text": "You"
+  },
+  {
+   "key": "undecided",
+   "text": "Undecided"
+  },
+  {
+   "key": "rival",
+   "text": "Pykhatyi"
+  },
+  {
+   "key": "today",
+   "text": "Today: {0}"
+  },
+  {
+   "key": "tomorrow",
+   "text": "Tomorrow: {0}"
+  },
+  {
+   "key": "day_0",
+   "text": "an ordinary day"
+  },
+  {
+   "key": "day_1",
+   "text": "market day, yard talks give +2% each"
+  },
+  {
+   "key": "day_2",
+   "text": "printers and TV at half price"
+  },
+  {
+   "key": "day_3",
+   "text": "the commission is watching, buckwheat is twice as risky"
+  },
+  {
+   "key": "day_4",
+   "text": "everyone listens to the radio, ±6% per interview question"
+  },
+  {
+   "key": "day_5",
+   "text": "rain washes posters off: only +1%"
+  },
+  {
+   "key": "day_6",
+   "text": "Pykhatyi has a concert, +3% for him tonight"
+  },
+  {
+   "key": "act_wheat",
+   "text": "Hand out buckwheat"
+  },
+  {
+   "key": "act_wheat_text",
+   "text": "{0}% risk of a scandal, then −{1}%"
+  },
+  {
+   "key": "act_quiz",
+   "text": "Give an interview"
+  },
+  {
+   "key": "act_quiz_text",
+   "text": "3 questions on law, {0} seconds each"
+  },
+  {
+   "key": "act_debate",
+   "text": "Join a debate"
+  },
+  {
+   "key": "act_debate_text",
+   "text": "3 attacks from your rival"
+  },
+  {
+   "key": "act_yard",
+   "text": "Meet people in the yard"
+  },
+  {
+   "key": "act_yard_text",
+   "text": "Three people and their requests"
+  },
+  {
+   "key": "act_project_1",
+   "text": "A playground"
+  },
+  {
+   "key": "act_project_2",
+   "text": "A new trolleybus"
+  },
+  {
+   "key": "act_project_3",
+   "text": "Repair a road"
+  },
+  {
+   "key": "act_project_4",
+   "text": "Equip a hospital"
+  },
+  {
+   "key": "act_project_text",
+   "text": "Expensive, but honest and safe"
+  },
+  {
+   "key": "act_tv",
+   "text": "TV advert"
+  },
+  {
+   "key": "act_tv_text",
+   "text": "Seen by all who didn’t change the channel"
+  },
+  {
+   "key": "act_poster",
+   "text": "Put up posters"
+  },
+  {
+   "key": "act_poster_text",
+   "text": "Every day if you like"
+  },
+  {
+   "key": "act_walk",
+   "text": "Go door to door"
+  },
+  {
+   "key": "act_walk_text",
+   "text": "Free, every day if you like"
+  },
+  {
+   "key": "up_to",
+   "text": "up to +{0}%"
+  },
+  {
+   "key": "left",
+   "text": "{0} left"
+  },
+  {
+   "key": "used",
+   "text": "Already used"
+  },
+  {
+   "key": "poor",
+   "text": "Not enough in the fund"
+  },
+  {
+   "key": "no_change",
+   "text": "No change"
+  },
+  {
+   "key": "meanwhile",
+   "text": "Meanwhile Pykhatyi, +{0}%"
+  },
+  {
+   "key": "next_day",
+   "text": "Day {0}"
+  },
+  {
+   "key": "count",
+   "text": "To the vote count"
+  },
+  {
+   "key": "next",
+   "text": "Next"
+  },
+  {
+   "key": "quiz_intro",
+   "text": "Three questions on the Constitution and laws, {0} seconds each. Ready?"
+  },
+  {
+   "key": "quiz_start",
+   "text": "Go on air"
+  },
+  {
+   "key": "reporter",
+   "text": "Reporter"
+  },
+  {
+   "key": "question",
+   "text": "Question {0} of 3"
+  },
+  {
+   "key": "attack",
+   "text": "Attack {0} of 3"
+  },
+  {
+   "key": "person",
+   "text": "Talk {0} of 3"
+  },
+  {
+   "key": "right",
+   "text": "Right"
+  },
+  {
+   "key": "wrong",
+   "text": "Wrong"
+  },
+  {
+   "key": "timeout",
+   "text": "Time is up"
+  },
+  {
+   "key": "olga",
+   "text": "Mrs Olha"
+  },
+  {
+   "key": "stepan",
+   "text": "Grandpa Stepan"
+  },
+  {
+   "key": "hanna",
+   "text": "Mrs Hanna"
+  },
+  {
+   "key": "pykhatyi",
+   "text": "Pykhatyi the goose"
+  },
+  {
+   "key": "promise",
+   "text": "Promise it"
+  },
+  {
+   "key": "promise_text",
+   "text": "+{0}%, to be kept after you win"
+  },
+  {
+   "key": "now",
+   "text": "Do it right away"
+  },
+  {
+   "key": "now_text",
+   "text": "+{0}%, costs {1}"
+  },
+  {
+   "key": "honest",
+   "text": "Admit you can’t do it"
+  },
+  {
+   "key": "promise_done",
+   "text": "Written down in a notebook. They will ask after the election."
+  },
+  {
+   "key": "now_done",
+   "text": "Done before the evening. Everyone is talking about it."
+  },
+  {
+   "key": "honest_done",
+   "text": "Not what they wanted to hear, but they thanked you for honesty."
+  },
+  {
+   "key": "dirt",
+   "text": "You have been smeared"
+  },
+  {
+   "key": "dirt_0",
+   "text": "“Candidate keeps a goose without a passport!”"
+  },
+  {
+   "key": "dirt_1",
+   "text": "“Candidate can’t cook borscht!” With a photo of the pot."
+  },
+  {
+   "key": "dirt_s_0",
+   "text": "“Candidate has a worker without a contract!” With a photo."
+  },
+  {
+   "key": "dirt_s_1",
+   "text": "“Candidate does taxes in pirated software!” With a screenshot."
+  },
+  {
+   "key": "dirt_pay",
+   "text": "Pay to make it vanish"
+  },
+  {
+   "key": "dirt_pay_text",
+   "text": "{0}, your rating stays the same"
+  },
+  {
+   "key": "dirt_deny",
+   "text": "Deny it"
+  },
+  {
+   "key": "dirt_deny_good",
+   "text": "They will probably believe you"
+  },
+  {
+   "key": "dirt_deny_bad",
+   "text": "It is true, so they probably won’t believe you"
+  },
+  {
+   "key": "dirt_quiet",
+   "text": "Say nothing"
+  },
+  {
+   "key": "back_to_work",
+   "text": "Back to work"
+  },
+  {
+   "key": "out_pay",
+   "text": "The story is gone"
+  },
+  {
+   "key": "out_pay_text",
+   "text": "The editors apologised for a technical error. The fund got lighter."
+  },
+  {
+   "key": "out_quiet",
+   "text": "You said nothing"
+  },
+  {
+   "key": "out_quiet_text",
+   "text": "Two days later everyone had forgotten. Almost everyone."
+  },
+  {
+   "key": "out_believed",
+   "text": "They believed you"
+  },
+  {
+   "key": "out_believed_text",
+   "text": "You showed proof, and people took your side."
+  },
+  {
+   "key": "out_doubted",
+   "text": "They didn’t believe you"
+  },
+  {
+   "key": "out_doubted_text",
+   "text": "The longer you explained, the more people reread the article."
+  },
+  {
+   "key": "out_wheat",
+   "text": "The buckwheat was gone in an hour"
+  },
+  {
+   "key": "out_wheat_text",
+   "text": "Nobody saw anything, but everyone is cooking porridge."
+  },
+  {
+   "key": "out_scandal",
+   "text": "The buckwheat made the news"
+  },
+  {
+   "key": "out_scandal_text",
+   "text": "Reporters counted the packets and photographed the queue."
+  },
+  {
+   "key": "out_quiz",
+   "text": "Off the air"
+  },
+  {
+   "key": "out_quiz_good",
+   "text": "Three out of three. The reporter asked if you are a lawyer."
+  },
+  {
+   "key": "out_quiz_ok",
+   "text": "Listeners are happy, though one answer will be remembered."
+  },
+  {
+   "key": "out_quiz_bad",
+   "text": "The Constitution would make good bedtime reading."
+  },
+  {
+   "key": "out_debate",
+   "text": "The debate is over"
+  },
+  {
+   "key": "out_debate_good",
+   "text": "Pykhatyi left by the back door."
+  },
+  {
+   "key": "out_debate_ok",
+   "text": "Both claim victory. The hall leans towards you."
+  },
+  {
+   "key": "out_debate_bad",
+   "text": "Pykhatyi is signing autographs. It happens."
+  },
+  {
+   "key": "out_yard",
+   "text": "They will remember you"
+  },
+  {
+   "key": "out_yard_promises",
+   "text": "Promises in the notebook: {0}. Mrs Olha has the notebook."
+  },
+  {
+   "key": "out_yard_clean",
+   "text": "Not one empty promise. Mrs Olha had to look for her glasses."
+  },
+  {
+   "key": "out_project",
+   "text": "The ribbon is cut"
+  },
+  {
+   "key": "out_project_1",
+   "text": "Kids are on the slide, parents on the bench. Not Pykhatyi’s bench."
+  },
+  {
+   "key": "out_project_2",
+   "text": "The first ride was full, even with those going nowhere."
+  },
+  {
+   "key": "out_project_3",
+   "text": "Drivers stop to photograph the asphalt."
+  },
+  {
+   "key": "out_project_4",
+   "text": "The head doctor wants everyone to know the machine is real."
+  },
+  {
+   "key": "out_tv",
+   "text": "The advert was aired"
+  },
+  {
+   "key": "out_tv_text",
+   "text": "Between the weather and the soap opera. There is no better slot."
+  },
+  {
+   "key": "out_poster",
+   "text": "The posters hang straight"
+  },
+  {
+   "key": "out_poster_text",
+   "text": "Almost all. Someone drew a moustache on one, and it suits you."
+  },
+  {
+   "key": "out_walk",
+   "text": "You walked half the district"
+  },
+  {
+   "key": "out_walk_text",
+   "text": "You got tea three times and were once taken for the postman."
+  },
+  {
+   "key": "won",
+   "text": "You are elected!"
+  },
+  {
+   "key": "won_text",
+   "text": "You got {0}%. The mandate lasts {1} days."
+  },
+  {
+   "key": "lost",
+   "text": "Not this time"
+  },
+  {
+   "key": "lost_text",
+   "text": "You got {0}% and needed over 50%. Try again in a day."
+  },
+  {
+   "key": "refund",
+   "text": "{0} came back from the fund"
+  },
+  {
+   "key": "to_mandate",
+   "text": "To your mandate"
+  },
+  {
+   "key": "boost_title",
+   "text": "Whose income to double?"
+  },
+  {
+   "key": "boost_left",
+   "text": "Choices left: {0}. You can’t change them later"
+  },
+  {
+   "key": "boost_all",
+   "text": "Active while the mandate lasts"
+  },
+  {
+   "key": "promises_title",
+   "text": "You promised"
+  },
+  {
+   "key": "promises_text",
+   "text": "At the next election a kept promise adds {0}%, a forgotten one takes {1}%."
+  },
+  {
+   "key": "done",
+   "text": "Done"
+  },
+  {
+   "key": "per_hour",
+   "text": "{0} per hour"
+  },
+  {
+   "key": "branch_x2",
+   "text": "×2"
+  }
+ ]
+}

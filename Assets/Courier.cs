@@ -61,7 +61,7 @@ public class Courier : MonoBehaviour
             _wait    = MISSED_SECONDS;
         }
 
-        if (!GameManager.Instance.TutorialDone) return;
+        if (!GameManager.Instance.TutorialDone || ElectionScreenUI.IsOpen) return; // під виборами гусака не видно
         _wait -= Time.deltaTime;
         if (_wait > 0) return;
 
