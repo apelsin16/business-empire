@@ -1,0 +1,919 @@
+{
+ "projects": [
+  {
+   "name": "Pave Central Street",
+   "text": "You could walk it in dress shoes",
+   "results": [
+    {
+     "title": "The asphalt holds",
+     "text": "The snow melted and the road stayed. People come to look."
+    },
+    {
+     "title": "Potholes by spring",
+     "text": "Not many. But one is right under your window."
+    },
+    {
+     "title": "The asphalt melted with the snow",
+     "text": "The sweeper swept up the road and took it away in a bucket."
+    }
+   ]
+  },
+  {
+   "name": "Repair the bridge",
+   "text": "So the bus goes over it, not around it",
+   "results": [
+    {
+     "title": "The bridge holds",
+     "text": "The bus crossed. The driver did not even close his eyes."
+    },
+    {
+     "title": "The bridge sings a little",
+     "text": "In the wind it is almost an anthem. Cars cross one at a time."
+    },
+    {
+     "title": "The bridge floated away",
+     "text": "It is a boat now. The fishermen approve, the bus does not."
+    }
+   ]
+  },
+  {
+   "name": "Put up street lights",
+   "text": "So you can see where you fell",
+   "results": [
+    {
+     "title": "Light everywhere",
+     "text": "Grandpa Stepan now reads his paper outside."
+    },
+    {
+     "title": "Every third one works",
+     "text": "Romantic, though. Couples say thanks, the rest stumble."
+    },
+    {
+     "title": "Lamps yes, light no",
+     "text": "The bulbs turned out to be painted on. Painted well."
+    }
+   ]
+  },
+  {
+   "name": "Replace the school roof",
+   "text": "The buckets can leave the classroom",
+   "results": [
+    {
+     "title": "The roof is dry",
+     "text": "The buckets went to craft class. A proper use at last."
+    },
+    {
+     "title": "It drips only on the principal",
+     "text": "Meetings are now held under an umbrella."
+    },
+    {
+     "title": "The roof flew off",
+     "text": "It was seen in the next district. The kids are happy, it was Monday."
+    }
+   ]
+  },
+  {
+   "name": "Buy a school bus",
+   "text": "So the first lesson happens during the first lesson",
+   "results": [
+    {
+     "title": "The bus runs",
+     "text": "No more being late. No more excuses either."
+    },
+    {
+     "title": "A bus with character",
+     "text": "Uphill the kids push. It counts as gym class."
+    },
+    {
+     "title": "The bus came without an engine",
+     "text": "On paper it is “nearly new”. Kids ride it in their imagination."
+    }
+   ]
+  },
+  {
+   "name": "Renovate the school canteen",
+   "text": "The cutlet must win",
+   "results": [
+    {
+     "title": "The canteen smells of borscht",
+     "text": "Parents have started coming at lunch break too."
+    },
+    {
+     "title": "The stove heats on one side",
+     "text": "Cutlets are flipped on command."
+    },
+    {
+     "title": "The canteen looks good only in photos",
+     "text": "In real life there is a table. One. Missing a leg."
+    }
+   ]
+  },
+  {
+   "name": "Buy a new ambulance",
+   "text": "The old one is a patient itself",
+   "results": [
+    {
+     "title": "The ambulance is truly fast",
+     "text": "It arrives before you can change your mind."
+    },
+    {
+     "title": "The ambulance drives carefully",
+     "text": "The siren works, the brakes are thinking."
+    },
+    {
+     "title": "A cart came instead",
+     "text": "With a red cross and a very calm horse."
+    }
+   ]
+  },
+  {
+   "name": "Insulate the clinic",
+   "text": "So the thermometer measures the patient, not the room",
+   "results": [
+    {
+     "title": "The clinic is warm",
+     "text": "The line grew: people come to warm up and get treated too."
+    },
+    {
+     "title": "Warm on the south side",
+     "text": "Patients are moved to follow the sun."
+    },
+    {
+     "title": "Sparrows ate the insulation",
+     "text": "It was foam from a TV box."
+    }
+   ]
+  },
+  {
+   "name": "Buy an ultrasound scanner",
+   "text": "The doctor can stop guessing",
+   "results": [
+    {
+     "title": "The scanner works",
+     "text": "Grandpa Stepan was shown his own heart. He was moved."
+    },
+    {
+     "title": "It works every other time",
+     "text": "The doctor looks twice as closely."
+    },
+    {
+     "title": "It was a television",
+     "text": "At least patients are up to date on every series."
+    }
+   ]
+  },
+  {
+   "name": "Build a bypass road",
+   "text": "Trucks will finally avoid the gardens",
+   "results": [
+    {
+     "title": "The bypass is busy",
+     "text": "Trucks are gone from the centre. The gardens can breathe."
+    },
+    {
+     "title": "A bypass with adventures",
+     "text": "Drivers use the old road to avoid the potholes."
+    },
+    {
+     "title": "The bypass needs a bypass",
+     "text": "The asphalt melted with the snow. The navigator just sighs."
+    }
+   ]
+  },
+  {
+   "name": "Renew the train stations",
+   "text": "So waiting for a train is not scary",
+   "results": [
+    {
+     "title": "The stations shine",
+     "text": "People come an hour early just to sit there."
+    },
+    {
+     "title": "The clock runs slow",
+     "text": "So do the trains, so nobody noticed."
+    },
+    {
+     "title": "Only the sign is new",
+     "text": "“STATIO”. There was no money left for the “N”."
+    }
+   ]
+  },
+  {
+   "name": "Repair the bridges",
+   "text": "The list is long, the rivers are deep",
+   "results": [
+    {
+     "title": "The bridges hold",
+     "text": "Engineers sleep at night for the first time in years."
+    },
+    {
+     "title": "The bridges sing a little",
+     "text": "The limit is 5 km an hour. Walking is faster."
+    },
+    {
+     "title": "The bridges floated away",
+     "text": "A new ferry has opened. It was not planned."
+    }
+   ]
+  },
+  {
+   "name": "Build shelters in schools",
+   "text": "So lessons never stop",
+   "results": [
+    {
+     "title": "The shelters are ready",
+     "text": "Dry, bright, with internet. Lessons go on."
+    },
+    {
+     "title": "The shelters are a bit damp",
+     "text": "At least the frogs help in biology class."
+    },
+    {
+     "title": "The shelters exist only on paper",
+     "text": "The paper is strong, but the kids do not fit in it."
+    }
+   ]
+  },
+  {
+   "name": "Buy computers for schools",
+   "text": "Computer science will stop being history",
+   "results": [
+    {
+     "title": "The computers work",
+     "text": "The pupils have already taught the teachers."
+    },
+    {
+     "title": "The computers are thinking",
+     "text": "Switched on Monday, ready by Wednesday."
+    },
+    {
+     "title": "Boxes arrived",
+     "text": "There are abacuses inside. Technically that is computing too."
+    }
+   ]
+  },
+  {
+   "name": "Raise student grants",
+   "text": "A student could buy both a notebook and lunch",
+   "results": [
+    {
+     "title": "The grants arrived",
+     "text": "For the first time canteens hear requests for seconds."
+    },
+    {
+     "title": "The grants partly arrived",
+     "text": "Lunch is paid. The notebook is on instalments."
+    },
+    {
+     "title": "The grants got lost",
+     "text": "On the way they dropped in on someone for lunch and stayed."
+    }
+   ]
+  },
+  {
+   "name": "Equip hospitals with CT scanners",
+   "text": "The wait will shrink from spring to Tuesday",
+   "results": [
+    {
+     "title": "The scanners work",
+     "text": "Lines are melting. Doctors smile, and it shows on the scans."
+    },
+    {
+     "title": "The scanners are in boxes",
+     "text": "They stand in the hallway. Handy to sit on while you wait."
+    },
+    {
+     "title": "The scanner was a washing machine",
+     "text": "No scans, but the coats are white."
+    }
+   ]
+  },
+  {
+   "name": "Renew the ambulance fleet",
+   "text": "So the siren scares traffic, not the driver",
+   "results": [
+    {
+     "title": "The ambulances make it in time",
+     "text": "The dispatcher drank her tea hot for the first time."
+    },
+    {
+     "title": "The ambulances stall a bit",
+     "text": "At traffic lights the engine is asked to cheer up."
+    },
+    {
+     "title": "Carts came instead",
+     "text": "The horses are calm and ask for oats daily."
+    }
+   ]
+  },
+  {
+   "name": "Lower the price of medicine",
+   "text": "The budget pays part for the most needed ones",
+   "results": [
+    {
+     "title": "Medicine got cheaper",
+     "text": "Pensioners’ blood pressure fell before the pills did."
+    },
+    {
+     "title": "Not all got cheaper",
+     "text": "There is a discount on vitamins and a magnifier for the leaflet."
+    },
+    {
+     "title": "Only the plaster got cheaper",
+     "text": "One. With a dolphin."
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "forecast": "Forecasters promise a harsh winter",
+   "title": "Snow up to the shop signs",
+   "text": "Tractors work day and night, the fuel melts faster than the snow.",
+   "missTitle": "Winter changed its mind",
+   "missText": "A drizzle instead of snow. The sledges are sad."
+  },
+  {
+   "forecast": "The school boiler has been sneezing for a week",
+   "title": "The boiler has stopped",
+   "text": "Kids study polar explorers first-hand. A new one is needed.",
+   "missTitle": "The boiler sneezed it out",
+   "missText": "The stoker had a word with it, and it lasted till spring."
+  },
+  {
+   "forecast": "The river is rising",
+   "title": "The river went for a walk",
+   "text": "Pump the water, fill the road, ask the ducks to leave.",
+   "missTitle": "The river thought it over and went back",
+   "missText": "The ducks are disappointed."
+  },
+  {
+   "forecast": "Everyone around is coughing",
+   "title": "The big flu has come",
+   "text": "We need medicine, masks and a bucket of raspberry jam.",
+   "missTitle": "The flu passed by",
+   "missText": "Garlic helped. Or the fact that it kept everyone apart."
+  },
+  {
+   "forecast": "A storm is coming",
+   "title": "The storm tore off the hospital roof",
+   "text": "The roof was found. It is at the stadium now.",
+   "missTitle": "The storm passed by",
+   "missText": "It only tore down Pykhatyi’s poster."
+  },
+  {
+   "forecast": "The water main is grumbling",
+   "title": "The water main burst",
+   "text": "There is a fountain in the street. Pretty, but expensive.",
+   "missTitle": "The water main calmed down",
+   "missText": "The plumber says it was just dreaming."
+  }
+ ],
+ "facts": [
+  {
+   "key": "local_0",
+   "text": "A council decides by a majority of all its members, not of those who showed up. Votes are open and by name.",
+   "source": "Law on Local Self-Government, Article 59"
+  },
+  {
+   "key": "local_1",
+   "text": "A local budget for next year must be adopted by 25 December. Wages, water, power and heating come first.",
+   "source": "Budget Code, Article 77"
+  },
+  {
+   "key": "local_2",
+   "text": "A reserve is for the unforeseen. In real life it cannot exceed 1% of general fund spending, the game makes it bigger.",
+   "source": "Budget Code, Article 24"
+  },
+  {
+   "key": "state_2",
+   "text": "A reserve is for the unforeseen. In real life it cannot exceed 1% of general fund spending, the game makes it bigger.",
+   "source": "Budget Code, Article 24"
+  },
+  {
+   "key": "state_0",
+   "text": "The Verkhovna Rada passes laws by a majority of its constitutional membership: 226 votes, however many members are in the hall.",
+   "source": "Constitution, Articles 76 and 91"
+  },
+  {
+   "key": "state_1",
+   "text": "The state budget is adopted every year. The government must submit the draft by 15 September.",
+   "source": "Constitution, Article 96"
+  },
+  {
+   "key": "local_no",
+   "text": "If the budget is late, the community lives on last year’s: up to 1/12 of it a month.",
+   "source": "Budget Code, Article 79"
+  },
+  {
+   "key": "state_no",
+   "text": "If the budget law is not in force by New Year, up to 1/12 of last year’s allocations can be spent a month.",
+   "source": "Budget Code, Article 41"
+  },
+  {
+   "key": "asphalt",
+   "text": "Hot asphalt is laid in dry weather: from +5 °C in spring and summer, from +10 °C in autumn.",
+   "source": "Building code V.2.3-4:2007, clause 21.8.10"
+  },
+  {
+   "key": "bribe",
+   "text": "A kickback is an unlawful benefit. An official faces a fine or up to 12 years in prison, depending on the sum and the post.",
+   "source": "Criminal Code, Article 368"
+  },
+  {
+   "key": "nabu",
+   "text": "In such cases members of parliament and of oblast councils are investigated by NABU, the anti-corruption bureau.",
+   "source": "Code of Criminal Procedure, Article 216"
+  }
+ ],
+ "lines": [
+  {
+   "key": "title",
+   "text": "Council session"
+  },
+  {
+   "key": "number",
+   "text": "Session {0} of {1}"
+  },
+  {
+   "key": "invite",
+   "text": "Once a day of your mandate you propose a project and split the budget. Your rating carries into the next election."
+  },
+  {
+   "key": "open",
+   "text": "Open the session"
+  },
+  {
+   "key": "continue",
+   "text": "Continue the session"
+  },
+  {
+   "key": "next_at",
+   "text": "Next session in {0}"
+  },
+  {
+   "key": "all_held",
+   "text": "All sessions of this mandate are over"
+  },
+  {
+   "key": "rating_now",
+   "text": "Rating {0}%"
+  },
+  {
+   "key": "rating",
+   "text": "Rating"
+  },
+  {
+   "key": "start_up",
+   "text": "Your council work adds {0}% at the start"
+  },
+  {
+   "key": "start_down",
+   "text": "Your council work costs {0}% at the start"
+  },
+  {
+   "key": "start_lost",
+   "text": "You lost your mandate, so you start at the very bottom"
+  },
+  {
+   "key": "waiting",
+   "text": "You can open a council session"
+  },
+  {
+   "key": "area_0",
+   "text": "Roads"
+  },
+  {
+   "key": "area_1",
+   "text": "Schools"
+  },
+  {
+   "key": "area_2",
+   "text": "Hospitals"
+  },
+  {
+   "key": "agenda",
+   "text": "What is going on"
+  },
+  {
+   "key": "of_100",
+   "text": "{0} of 100"
+  },
+  {
+   "key": "talk_0_0",
+   "text": "The road is so bad the bus uses the field. The field is smoother."
+  },
+  {
+   "key": "talk_0_1",
+   "text": "A road like any road. One pothole each."
+  },
+  {
+   "key": "talk_0_2",
+   "text": "The road is good. Suspiciously good."
+  },
+  {
+   "key": "talk_1_0",
+   "text": "They teach swimming at school. On the second floor."
+  },
+  {
+   "key": "talk_1_1",
+   "text": "The school is fine, but nobody takes off their coat."
+  },
+  {
+   "key": "talk_1_2",
+   "text": "My grandson wants to go to school even on Saturday!"
+  },
+  {
+   "key": "talk_2_0",
+   "text": "At the hospital they treat you with advice. There is nothing else."
+  },
+  {
+   "key": "talk_2_1",
+   "text": "There is a doctor, there is medicine. Rarely at the same time."
+  },
+  {
+   "key": "talk_2_2",
+   "text": "They were so kind at the hospital that I fell ill again."
+  },
+  {
+   "key": "forecast",
+   "text": "Forecast"
+  },
+  {
+   "key": "forecast_text",
+   "text": "{0}. The chance is {1}%, it would take {2}% of the budget."
+  },
+  {
+   "key": "carry",
+   "text": "{0}% is left in the reserve from last session."
+  },
+  {
+   "key": "propose",
+   "text": "Propose a project"
+  },
+  {
+   "key": "projects",
+   "text": "What do you propose?"
+  },
+  {
+   "key": "share",
+   "text": "How much goes “to the deputies”?"
+  },
+  {
+   "key": "share_text",
+   "text": "{0}: {1}. Pykhatyi slides over an envelope and politely looks out of the window."
+  },
+  {
+   "key": "share_0",
+   "text": "Nothing"
+  },
+  {
+   "key": "share_0_text",
+   "text": "Everything goes to work. The Golden Trough will vote against"
+  },
+  {
+   "key": "share_10_text",
+   "text": "{0} for you, the same for the deputies. The Golden Trough votes for"
+  },
+  {
+   "key": "share_30_text",
+   "text": "{0} for you, the same for the deputies. Everyone votes for"
+  },
+  {
+   "key": "risk",
+   "text": "Risk of being caught: {0}%"
+  },
+  {
+   "key": "budget",
+   "text": "Split the budget"
+  },
+  {
+   "key": "budget_text",
+   "text": "30% keeps an area as it is. The rest goes to the reserve."
+  },
+  {
+   "key": "state",
+   "text": "State {0} → {1}"
+  },
+  {
+   "key": "state_project",
+   "text": "State {0} → {1}, with your project"
+  },
+  {
+   "key": "mood",
+   "text": "rating {0}"
+  },
+  {
+   "key": "mood_0",
+   "text": "bearable"
+  },
+  {
+   "key": "reserve",
+   "text": "Reserve"
+  },
+  {
+   "key": "enough",
+   "text": "enough"
+  },
+  {
+   "key": "short",
+   "text": "not enough"
+  },
+  {
+   "key": "faction_0",
+   "text": "Geese at Work"
+  },
+  {
+   "key": "faction_1",
+   "text": "Golden Trough"
+  },
+  {
+   "key": "faction_2",
+   "text": "Not My Business"
+  },
+  {
+   "key": "faction_3",
+   "text": "Independents"
+  },
+  {
+   "key": "why_own",
+   "text": "We stand by our own"
+  },
+  {
+   "key": "why_nothing",
+   "text": "And what is in it for us?"
+  },
+  {
+   "key": "why_paid",
+   "text": "They know about their percent"
+  },
+  {
+   "key": "why_envelope",
+   "text": "Got their envelopes"
+  },
+  {
+   "key": "why_wish",
+   "text": "{0} from {1}%"
+  },
+  {
+   "key": "why_popular",
+   "text": "The people back you, so do we"
+  },
+  {
+   "key": "yes",
+   "text": "for"
+  },
+  {
+   "key": "no",
+   "text": "against"
+  },
+  {
+   "key": "votes",
+   "text": "For {0}, needed {1}"
+  },
+  {
+   "key": "votes_enough",
+   "text": "Enough"
+  },
+  {
+   "key": "votes_short",
+   "text": "{0} short"
+  },
+  {
+   "key": "vote",
+   "text": "Put it to the vote"
+  },
+  {
+   "key": "change",
+   "text": "Change the project or the share"
+  },
+  {
+   "key": "passed",
+   "text": "Adopted: {0} for, {1} against"
+  },
+  {
+   "key": "rejected",
+   "text": "Rejected: {0} for, {1} needed"
+  },
+  {
+   "key": "passed_text",
+   "text": "The project “{0}” starts tomorrow, the ribbon is already cut."
+  },
+  {
+   "key": "rejected_text",
+   "text": "The project is put off. The money is split as last year: {0}% for each."
+  },
+  {
+   "key": "gained",
+   "text": "{0} dropped into your account"
+  },
+  {
+   "key": "rival_0",
+   "text": "An honest budget? I don’t even know where to sign."
+  },
+  {
+   "key": "rival_10",
+   "text": "Modest. But we are patient."
+  },
+  {
+   "key": "rival_30",
+   "text": "Now that is what I call a budget!"
+  },
+  {
+   "key": "rival_no",
+   "text": "I told you nothing works without us. The envelope is still on the table."
+  },
+  {
+   "key": "what_next",
+   "text": "What happened next"
+  },
+  {
+   "key": "reserve_enough",
+   "text": "{0}% of the budget was needed, the reserve had {1}%. The money was there the same day."
+  },
+  {
+   "key": "reserve_short",
+   "text": "{0}% of the budget was needed, the reserve had {1}%. What suffered: {2}."
+  },
+  {
+   "key": "reserve_unused",
+   "text": "The {0}% reserve was not needed this time."
+  },
+  {
+   "key": "carry_next",
+   "text": "{0}% carries over to the next session."
+  },
+  {
+   "key": "winter",
+   "text": "Winter has passed"
+  },
+  {
+   "key": "project_share",
+   "text": "{0}, deputies got {1}%"
+  },
+  {
+   "key": "knock",
+   "text": "Someone is at the door"
+  },
+  {
+   "key": "close",
+   "text": "Close the session"
+  },
+  {
+   "key": "to_summary",
+   "text": "Mandate summary"
+  },
+  {
+   "key": "case_press",
+   "text": "The kickback made the news"
+  },
+  {
+   "key": "case_press_text",
+   "text": "A reporter found the estimate and compared it with what was built."
+  },
+  {
+   "key": "case_nabu",
+   "text": "NABU is here"
+  },
+  {
+   "key": "case_nabu_text",
+   "text": "They want no tea and count the envelopes aloud. Pykhatyi suddenly does not know you."
+  },
+  {
+   "key": "case_sum",
+   "text": "You took {0}. If you are caught again, you lose your mandate."
+  },
+  {
+   "key": "return",
+   "text": "Return the money and admit it"
+  },
+  {
+   "key": "return_text",
+   "text": "You pay {0}, rating −{1}%, the case is closed"
+  },
+  {
+   "key": "return_poor",
+   "text": "It takes {0}, your account has less"
+  },
+  {
+   "key": "deny",
+   "text": "Deny everything"
+  },
+  {
+   "key": "deny_text",
+   "text": "A {0}% chance they believe you. If not, rating −{1}%"
+  },
+  {
+   "key": "blame",
+   "text": "Blame the contractor"
+  },
+  {
+   "key": "blame_text",
+   "text": "You keep the money, rating −{0}%"
+  },
+  {
+   "key": "end_return",
+   "text": "You returned everything"
+  },
+  {
+   "key": "end_return_text",
+   "text": "People were stunned. It had never happened here, so they did not even know how to complain."
+  },
+  {
+   "key": "end_believed",
+   "text": "They believed you"
+  },
+  {
+   "key": "end_believed_text",
+   "text": "Almost. But the traces are still there."
+  },
+  {
+   "key": "end_doubted",
+   "text": "They did not believe you"
+  },
+  {
+   "key": "end_doubted_text",
+   "text": "A photo with the envelope turned up. You are smiling broadly in it."
+  },
+  {
+   "key": "end_blame",
+   "text": "The contractor did it"
+  },
+  {
+   "key": "end_blame_text",
+   "text": "The contractor blames the subcontractor, who blames the asphalt."
+  },
+  {
+   "key": "sum_lost",
+   "text": "Your mandate was taken away"
+  },
+  {
+   "key": "sum_lost_text",
+   "text": "Nobody believed you twice, not even Pykhatyi. The money is seized and inspections are back in full."
+  },
+  {
+   "key": "sum_plus",
+   "text": "The mandate is nearly over and you are ahead"
+  },
+  {
+   "key": "sum_plus_text",
+   "text": "A bit for the people, a bit for yourself. Everyone sees it but stays quiet for now."
+  },
+  {
+   "key": "sum_rich",
+   "text": "Full wallet, empty street"
+  },
+  {
+   "key": "sum_rich_text",
+   "text": "When you walk by, people suddenly remember urgent business."
+  },
+  {
+   "key": "sum_returned",
+   "text": "No money, but wiser"
+  },
+  {
+   "key": "sum_returned_text",
+   "text": "What you took had to be returned. A costly lesson, but with a receipt."
+  },
+  {
+   "key": "sum_good",
+   "text": "People shake your hand in the street"
+  },
+  {
+   "key": "sum_good_text",
+   "text": "You earned nothing from the mandate. But voters will remember you kindly."
+  },
+  {
+   "key": "sum_weak",
+   "text": "Honest but unlucky"
+  },
+  {
+   "key": "sum_weak_text",
+   "text": "You took no money, but the budgets did not work out. Next time win the votes earlier."
+  },
+  {
+   "key": "sum_rating",
+   "text": "Rating over the mandate"
+  },
+  {
+   "key": "sum_earned",
+   "text": "Earned for yourself"
+  },
+  {
+   "key": "sum_start",
+   "text": "Start of the next election"
+  },
+  {
+   "key": "left_behind",
+   "text": "What you leave behind"
+  },
+  {
+   "key": "fact",
+   "text": "In real life."
+  },
+  {
+   "key": "done",
+   "text": "Done"
+  }
+ ]
+}

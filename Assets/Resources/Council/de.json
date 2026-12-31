@@ -1,0 +1,919 @@
+{
+ "projects": [
+  {
+   "name": "Die Hauptstraße asphaltieren",
+   "text": "Dann geht es auch in Halbschuhen",
+   "results": [
+    {
+     "title": "Der Asphalt hält",
+     "text": "Der Schnee ist weg, die Straße ist noch da. Die Leute kommen zum Schauen."
+    },
+    {
+     "title": "Schlaglöcher im Frühling",
+     "text": "Nicht viele. Aber eins ist genau vor Ihrem Fenster."
+    },
+    {
+     "title": "Der Asphalt schmolz mit dem Schnee",
+     "text": "Der Straßenkehrer fegte die Straße zusammen und trug sie im Eimer weg."
+    }
+   ]
+  },
+  {
+   "name": "Die Brücke reparieren",
+   "text": "Damit der Bus darüber fährt und nicht daran vorbei",
+   "results": [
+    {
+     "title": "Die Brücke hält",
+     "text": "Der Bus fuhr hinüber. Der Fahrer machte nicht einmal die Augen zu."
+    },
+    {
+     "title": "Die Brücke singt ein wenig",
+     "text": "Bei Wind klingt es fast wie eine Hymne. Man fährt einzeln."
+    },
+    {
+     "title": "Die Brücke schwamm davon",
+     "text": "Jetzt ist sie ein Boot. Die Angler sind dafür, der Bus ist dagegen."
+    }
+   ]
+  },
+  {
+   "name": "Laternen aufstellen",
+   "text": "Damit man abends sieht, wohin man gefallen ist",
+   "results": [
+    {
+     "title": "Überall Licht",
+     "text": "Opa Stepan liest seine Zeitung jetzt draußen."
+    },
+    {
+     "title": "Jede dritte leuchtet",
+     "text": "Dafür romantisch. Verliebte danken, die anderen stolpern."
+    },
+    {
+     "title": "Laternen ja, Licht nein",
+     "text": "Die Glühbirnen waren aufgemalt. Schön aufgemalt."
+    }
+   ]
+  },
+  {
+   "name": "Das Schuldach erneuern",
+   "text": "Die Eimer können aus dem Unterricht verschwinden",
+   "results": [
+    {
+     "title": "Das Dach ist dicht",
+     "text": "Die Eimer gingen an den Werkunterricht. Endlich richtig eingesetzt."
+    },
+    {
+     "title": "Es tropft nur beim Direktor",
+     "text": "Besprechungen finden jetzt unter dem Regenschirm statt."
+    },
+    {
+     "title": "Das Dach flog davon",
+     "text": "Man sah es im Nachbarkreis. Die Kinder freuen sich, es war Montag."
+    }
+   ]
+  },
+  {
+   "name": "Einen Schulbus kaufen",
+   "text": "Damit man zur ersten Stunde zur ersten Stunde kommt",
+   "results": [
+    {
+     "title": "Der Bus fährt",
+     "text": "Keine Verspätungen mehr. Keine Ausreden mehr."
+    },
+    {
+     "title": "Ein Bus mit Charakter",
+     "text": "Bergauf schieben die Kinder. Zählt als Sportunterricht."
+    },
+    {
+     "title": "Der Bus kam ohne Motor",
+     "text": "Laut Papieren ist er „fast neu“. Die Kinder fahren damit in der Fantasie."
+    }
+   ]
+  },
+  {
+   "name": "Die Schulkantine renovieren",
+   "text": "Die Frikadelle muss siegen",
+   "results": [
+    {
+     "title": "Die Kantine duftet nach Borschtsch",
+     "text": "Jetzt kommen auch die Eltern zur großen Pause."
+    },
+    {
+     "title": "Der Herd heizt nur auf einer Seite",
+     "text": "Frikadellen werden auf Kommando gewendet."
+    },
+    {
+     "title": "Die Kantine ist nur auf Fotos schön",
+     "text": "In Wirklichkeit steht dort ein Tisch. Einer. Mit drei Beinen."
+    }
+   ]
+  },
+  {
+   "name": "Einen neuen Krankenwagen kaufen",
+   "text": "Der alte ist selbst schon Patient",
+   "results": [
+    {
+     "title": "Der Krankenwagen ist wirklich schnell",
+     "text": "Er kommt, bevor man es sich anders überlegt."
+    },
+    {
+     "title": "Der Krankenwagen fährt vorsichtig",
+     "text": "Die Sirene funktioniert, die Bremsen überlegen noch."
+    },
+    {
+     "title": "Statt des Wagens kam ein Karren",
+     "text": "Mit rotem Kreuz und einem sehr ruhigen Pferd."
+    }
+   ]
+  },
+  {
+   "name": "Die Ambulanz dämmen",
+   "text": "Damit das Thermometer den Menschen misst, nicht das Zimmer",
+   "results": [
+    {
+     "title": "In der Ambulanz ist es warm",
+     "text": "Die Schlange wächst: Man kommt zum Aufwärmen und wird nebenbei gesund."
+    },
+    {
+     "title": "Warm auf der Südseite",
+     "text": "Die Patienten werden der Sonne nach umgesetzt."
+    },
+    {
+     "title": "Die Spatzen fraßen die Dämmung",
+     "text": "Es war Styropor aus einem Fernsehkarton."
+    }
+   ]
+  },
+  {
+   "name": "Ein Ultraschallgerät kaufen",
+   "text": "Dann muss der Arzt nicht mehr raten",
+   "results": [
+    {
+     "title": "Das Gerät funktioniert",
+     "text": "Man zeigte Opa Stepan sein Herz. Er war gerührt."
+    },
+    {
+     "title": "Es zeigt nur jedes zweite Mal etwas",
+     "text": "Der Arzt schaut doppelt so genau hin."
+    },
+    {
+     "title": "Es war ein Fernseher",
+     "text": "Dafür kennen die Patienten jede Serie."
+    }
+   ]
+  },
+  {
+   "name": "Eine Umgehungsstraße bauen",
+   "text": "Lkw fahren endlich nicht mehr durch die Gärten",
+   "results": [
+    {
+     "title": "Die Umgehung wird genutzt",
+     "text": "Die Lkw sind aus dem Zentrum weg. Die Gärten atmen auf."
+    },
+    {
+     "title": "Eine Umgehung mit Abenteuern",
+     "text": "Um die Schlaglöcher zu meiden, nimmt man die alte Straße."
+    },
+    {
+     "title": "Die Umgehung muss man umgehen",
+     "text": "Der Asphalt schmolz mit dem Schnee. Das Navi schweigt und seufzt."
+    }
+   ]
+  },
+  {
+   "name": "Die Bahnhöfe erneuern",
+   "text": "Damit das Warten auf den Zug keine Angst macht",
+   "results": [
+    {
+     "title": "Die Bahnhöfe strahlen",
+     "text": "Die Leute kommen eine Stunde früher, nur um dort zu sitzen."
+    },
+    {
+     "title": "Die Uhr geht nach",
+     "text": "Die Züge auch, darum fiel es niemandem auf."
+    },
+    {
+     "title": "Neu ist nur das Schild",
+     "text": "„BAHNHO“. Für das „F“ hat es nicht gereicht."
+    }
+   ]
+  },
+  {
+   "name": "Die Brücken sanieren",
+   "text": "Die Liste ist lang, die Flüsse sind tief",
+   "results": [
+    {
+     "title": "Die Brücken halten",
+     "text": "Die Ingenieure schlafen zum ersten Mal seit Jahren durch."
+    },
+    {
+     "title": "Die Brücken singen ein wenig",
+     "text": "Erlaubt sind 5 km pro Stunde. Zu Fuß geht es schneller."
+    },
+    {
+     "title": "Die Brücken schwammen davon",
+     "text": "Eine neue Fähre ist eröffnet. Sie war nicht geplant."
+    }
+   ]
+  },
+  {
+   "name": "Schutzräume in Schulen bauen",
+   "text": "Damit der Unterricht weitergeht",
+   "results": [
+    {
+     "title": "Die Schutzräume sind fertig",
+     "text": "Trocken, hell, mit Internet. Der Unterricht geht weiter."
+    },
+    {
+     "title": "Die Schutzräume sind etwas feucht",
+     "text": "Dafür helfen die Frösche im Biologieunterricht."
+    },
+    {
+     "title": "Schutzräume gibt es nur auf dem Papier",
+     "text": "Das Papier ist stark, aber die Kinder passen nicht hinein."
+    }
+   ]
+  },
+  {
+   "name": "Computer für Schulen kaufen",
+   "text": "Informatik ist dann kein Geschichtsunterricht mehr",
+   "results": [
+    {
+     "title": "Die Computer laufen",
+     "text": "Die Schüler haben es den Lehrern schon beigebracht."
+    },
+    {
+     "title": "Die Computer denken nach",
+     "text": "Montags eingeschaltet, mittwochs bereit."
+    },
+    {
+     "title": "Es kamen Kartons",
+     "text": "Darin sind Rechenschieber. Technisch gesehen rechnet das auch."
+    }
+   ]
+  },
+  {
+   "name": "Die Stipendien erhöhen",
+   "text": "Dann reicht es für ein Heft und ein Mittagessen",
+   "results": [
+    {
+     "title": "Die Stipendien sind angekommen",
+     "text": "In den Mensen bittet man zum ersten Mal um Nachschlag."
+    },
+    {
+     "title": "Die Stipendien kamen teilweise an",
+     "text": "Das Essen ist bezahlt. Das Heft läuft auf Raten."
+    },
+    {
+     "title": "Die Stipendien gingen verloren",
+     "text": "Unterwegs waren sie bei jemandem zum Essen und blieben dort."
+    }
+   ]
+  },
+  {
+   "name": "Krankenhäuser mit CT-Geräten ausstatten",
+   "text": "Statt im Frühling ist man dann am Dienstag dran",
+   "results": [
+    {
+     "title": "Die CT-Geräte laufen",
+     "text": "Die Schlangen schmelzen. Die Ärzte lächeln, das sieht man auf den Bildern."
+    },
+    {
+     "title": "Die CT-Geräte sind noch verpackt",
+     "text": "Sie stehen im Flur. Man kann gut darauf sitzen und warten."
+    },
+    {
+     "title": "Das CT-Gerät war eine Waschmaschine",
+     "text": "Bilder macht sie keine, aber die Kittel sind weiß."
+    }
+   ]
+  },
+  {
+   "name": "Die Krankenwagen erneuern",
+   "text": "Damit die Sirene den Stau erschreckt, nicht den Fahrer",
+   "results": [
+    {
+     "title": "Die Krankenwagen kommen rechtzeitig",
+     "text": "In der Leitstelle trank man zum ersten Mal heißen Tee."
+    },
+    {
+     "title": "Die Krankenwagen gehen manchmal aus",
+     "text": "An Ampeln wird der Motor gebeten, nicht traurig zu sein."
+    },
+    {
+     "title": "Statt der Wagen kamen Karren",
+     "text": "Die Pferde sind ruhig und wollen täglich Hafer."
+    }
+   ]
+  },
+  {
+   "name": "Medikamente billiger machen",
+   "text": "Das Budget zahlt bei den wichtigsten dazu",
+   "results": [
+    {
+     "title": "Medikamente sind billiger",
+     "text": "Der Blutdruck der Rentner sank noch vor der Tablette."
+    },
+    {
+     "title": "Nicht alle wurden billiger",
+     "text": "Rabatt gibt es auf Vitamine und die Lupe für den Beipackzettel."
+    },
+    {
+     "title": "Nur das Pflaster wurde billiger",
+     "text": "Eines. Mit Delfin."
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "forecast": "Der Wetterdienst verspricht einen strengen Winter",
+   "title": "Schnee bis zu den Schildern",
+   "text": "Die Traktoren fahren Tag und Nacht, der Sprit schmilzt schneller als der Schnee.",
+   "missTitle": "Der Winter hat es sich anders überlegt",
+   "missText": "Nieselregen statt Schnee. Die Schlitten sind traurig."
+  },
+  {
+   "forecast": "Der Schulkessel niest seit einer Woche",
+   "title": "Der Kessel ist ausgefallen",
+   "text": "Die Kinder lernen Polarforscher aus eigener Erfahrung kennen. Ein neuer muss her.",
+   "missTitle": "Der Kessel hat sich ausgeniest",
+   "missText": "Der Heizer sprach mit ihm, und er hielt bis zum Frühling durch."
+  },
+  {
+   "forecast": "Der Fluss steigt",
+   "title": "Der Fluss ging spazieren",
+   "text": "Wasser abpumpen, Straße aufschütten, Enten hinausbitten.",
+   "missTitle": "Der Fluss überlegte und kehrte um",
+   "missText": "Die Enten sind enttäuscht."
+  },
+  {
+   "forecast": "Ringsum husten alle",
+   "title": "Die große Grippe ist da",
+   "text": "Gebraucht werden Medikamente, Masken und ein Eimer Himbeermarmelade.",
+   "missTitle": "Die Grippe zog vorbei",
+   "missText": "Knoblauch half. Oder dass deswegen alle Abstand hielten."
+  },
+  {
+   "forecast": "Ein Sturm zieht auf",
+   "title": "Der Sturm riss das Dach vom Krankenhaus",
+   "text": "Das Dach wurde gefunden. Es liegt jetzt im Stadion.",
+   "missTitle": "Der Sturm zog vorbei",
+   "missText": "Er riss nur das Plakat von Pychatyj ab."
+  },
+  {
+   "forecast": "Die Wasserleitung brummt",
+   "title": "Die Wasserleitung ist geplatzt",
+   "text": "Mitten auf der Straße steht eine Fontäne. Schön, aber teuer.",
+   "missTitle": "Die Wasserleitung hat sich beruhigt",
+   "missText": "Der Klempner sagt, sie habe nur geträumt."
+  }
+ ],
+ "facts": [
+  {
+   "key": "local_0",
+   "text": "Der Rat entscheidet mit der Mehrheit aller Mitglieder, nicht nur der Anwesenden. Abgestimmt wird offen und namentlich.",
+   "source": "Gesetz über die kommunale Selbstverwaltung, Artikel 59"
+  },
+  {
+   "key": "local_1",
+   "text": "Der Kommunalhaushalt fürs nächste Jahr muss bis 25. Dezember beschlossen sein. Zuerst kommen Löhne, Wasser, Strom und Wärme.",
+   "source": "Haushaltsgesetzbuch, Artikel 77"
+  },
+  {
+   "key": "local_2",
+   "text": "Die Reserve ist für Unvorhergesehenes. In Wirklichkeit darf sie 1% der Ausgaben des allgemeinen Fonds nicht übersteigen, im Spiel ist sie größer.",
+   "source": "Haushaltsgesetzbuch, Artikel 24"
+  },
+  {
+   "key": "state_2",
+   "text": "Die Reserve ist für Unvorhergesehenes. In Wirklichkeit darf sie 1% der Ausgaben des allgemeinen Fonds nicht übersteigen, im Spiel ist sie größer.",
+   "source": "Haushaltsgesetzbuch, Artikel 24"
+  },
+  {
+   "key": "state_0",
+   "text": "Die Werchowna Rada beschließt Gesetze mit der Mehrheit ihrer verfassungsmäßigen Mitglieder: 226 Stimmen, egal wie viele im Saal sind.",
+   "source": "Verfassung, Artikel 76 und 91"
+  },
+  {
+   "key": "state_1",
+   "text": "Der Staatshaushalt wird jährlich beschlossen. Die Regierung muss den Entwurf bis 15. September vorlegen.",
+   "source": "Verfassung, Artikel 96"
+  },
+  {
+   "key": "local_no",
+   "text": "Kommt der Haushalt zu spät, gilt der alte: im Monat höchstens 1/12 der Vorjahresmittel.",
+   "source": "Haushaltsgesetzbuch, Artikel 79"
+  },
+  {
+   "key": "state_no",
+   "text": "Ist das Haushaltsgesetz zu Jahresbeginn nicht in Kraft, darf man im Monat höchstens 1/12 der Vorjahresmittel ausgeben.",
+   "source": "Haushaltsgesetzbuch, Artikel 41"
+  },
+  {
+   "key": "asphalt",
+   "text": "Heißer Asphalt wird bei trockenem Wetter verlegt: im Frühling und Sommer ab +5 °C, im Herbst ab +10 °C.",
+   "source": "Baunorm W.2.3-4:2007, Punkt 21.8.10"
+  },
+  {
+   "key": "bribe",
+   "text": "Schmiergeld ist ein rechtswidriger Vorteil. Amtsträgern drohen eine Geldstrafe oder bis zu 12 Jahre Haft, je nach Summe und Posten.",
+   "source": "Strafgesetzbuch, Artikel 368"
+  },
+  {
+   "key": "nabu",
+   "text": "In solchen Fällen ermittelt gegen Parlaments- und Gebietsratsabgeordnete das NABU, das Antikorruptionsbüro.",
+   "source": "Strafprozessordnung, Artikel 216"
+  }
+ ],
+ "lines": [
+  {
+   "key": "title",
+   "text": "Ratssitzung"
+  },
+  {
+   "key": "number",
+   "text": "Sitzung {0} von {1}"
+  },
+  {
+   "key": "invite",
+   "text": "An jedem Tag Ihres Mandats bringen Sie ein Projekt ein und verteilen das Budget. Ihr Rating zählt bei der nächsten Wahl."
+  },
+  {
+   "key": "open",
+   "text": "Sitzung eröffnen"
+  },
+  {
+   "key": "continue",
+   "text": "Sitzung fortsetzen"
+  },
+  {
+   "key": "next_at",
+   "text": "Nächste Sitzung in {0}"
+  },
+  {
+   "key": "all_held",
+   "text": "Alle Sitzungen dieses Mandats sind vorbei"
+  },
+  {
+   "key": "rating_now",
+   "text": "Rating {0}%"
+  },
+  {
+   "key": "rating",
+   "text": "Rating"
+  },
+  {
+   "key": "start_up",
+   "text": "Ihre Ratsarbeit bringt {0}% zum Start"
+  },
+  {
+   "key": "start_down",
+   "text": "Ihre Ratsarbeit kostet {0}% zum Start"
+  },
+  {
+   "key": "start_lost",
+   "text": "Ihnen wurde das Mandat entzogen, Sie starten ganz unten"
+  },
+  {
+   "key": "waiting",
+   "text": "Sie können eine Ratssitzung eröffnen"
+  },
+  {
+   "key": "area_0",
+   "text": "Straßen"
+  },
+  {
+   "key": "area_1",
+   "text": "Schulen"
+  },
+  {
+   "key": "area_2",
+   "text": "Krankenhäuser"
+  },
+  {
+   "key": "agenda",
+   "text": "Die Lage"
+  },
+  {
+   "key": "of_100",
+   "text": "{0} von 100"
+  },
+  {
+   "key": "talk_0_0",
+   "text": "Die Straße ist so schlecht, dass der Bus übers Feld fährt. Das Feld ist ebener."
+  },
+  {
+   "key": "talk_0_1",
+   "text": "Eine Straße wie jede. Für jeden ein Schlagloch."
+  },
+  {
+   "key": "talk_0_2",
+   "text": "Die Straße ist gut. Verdächtig gut."
+  },
+  {
+   "key": "talk_1_0",
+   "text": "In der Schule lernt man schwimmen. Im ersten Stock."
+  },
+  {
+   "key": "talk_1_1",
+   "text": "In der Schule geht es, aber die Jacken bleiben an."
+  },
+  {
+   "key": "talk_1_2",
+   "text": "Mein Enkel will sogar samstags in die Schule!"
+  },
+  {
+   "key": "talk_2_0",
+   "text": "Im Krankenhaus heilt man mit Ratschlägen. Sonst ist nichts da."
+  },
+  {
+   "key": "talk_2_1",
+   "text": "Es gibt einen Arzt und Medikamente. Selten gleichzeitig."
+  },
+  {
+   "key": "talk_2_2",
+   "text": "Im Krankenhaus war man so nett, dass ich gleich wieder krank wurde."
+  },
+  {
+   "key": "forecast",
+   "text": "Prognose"
+  },
+  {
+   "key": "forecast_text",
+   "text": "{0}. Wahrscheinlichkeit {1}%, kostet {2}% des Budgets."
+  },
+  {
+   "key": "carry",
+   "text": "Von der letzten Sitzung sind {0}% Reserve übrig."
+  },
+  {
+   "key": "propose",
+   "text": "Projekt einbringen"
+  },
+  {
+   "key": "projects",
+   "text": "Was schlagen Sie vor?"
+  },
+  {
+   "key": "share",
+   "text": "Wie viel geht „an die Abgeordneten“?"
+  },
+  {
+   "key": "share_text",
+   "text": "{0}: {1}. Pychatyj schiebt einen Umschlag herüber und schaut höflich aus dem Fenster."
+  },
+  {
+   "key": "share_0",
+   "text": "Nichts"
+  },
+  {
+   "key": "share_0_text",
+   "text": "Alles fließt ins Projekt. „Goldener Trog“ stimmt dagegen"
+  },
+  {
+   "key": "share_10_text",
+   "text": "{0} für Sie, ebenso viel für die Abgeordneten. „Goldener Trog“ ist dafür"
+  },
+  {
+   "key": "share_30_text",
+   "text": "{0} für Sie, ebenso viel für die Abgeordneten. Alle sind dafür"
+  },
+  {
+   "key": "risk",
+   "text": "Risiko, erwischt zu werden: {0}%"
+  },
+  {
+   "key": "budget",
+   "text": "Verteilen Sie das Budget"
+  },
+  {
+   "key": "budget_text",
+   "text": "30% halten einen Bereich im jetzigen Zustand. Der Rest geht in die Reserve."
+  },
+  {
+   "key": "state",
+   "text": "Zustand {0} → {1}"
+  },
+  {
+   "key": "state_project",
+   "text": "Zustand {0} → {1}, mit Ihrem Projekt"
+  },
+  {
+   "key": "mood",
+   "text": "Rating {0}"
+  },
+  {
+   "key": "mood_0",
+   "text": "erträglich"
+  },
+  {
+   "key": "reserve",
+   "text": "Reserve"
+  },
+  {
+   "key": "enough",
+   "text": "reicht"
+  },
+  {
+   "key": "short",
+   "text": "reicht nicht"
+  },
+  {
+   "key": "faction_0",
+   "text": "Gänse packen an"
+  },
+  {
+   "key": "faction_1",
+   "text": "Goldener Trog"
+  },
+  {
+   "key": "faction_2",
+   "text": "Geht uns nichts an"
+  },
+  {
+   "key": "faction_3",
+   "text": "Unabhängige"
+  },
+  {
+   "key": "why_own",
+   "text": "Wir halten zusammen"
+  },
+  {
+   "key": "why_nothing",
+   "text": "Und was haben wir davon?"
+  },
+  {
+   "key": "why_paid",
+   "text": "Sie wissen von ihren Prozenten"
+  },
+  {
+   "key": "why_envelope",
+   "text": "Haben ihre Umschläge"
+  },
+  {
+   "key": "why_wish",
+   "text": "{0} ab {1}%"
+  },
+  {
+   "key": "why_popular",
+   "text": "Das Volk ist für Sie, also wir auch"
+  },
+  {
+   "key": "yes",
+   "text": "dafür"
+  },
+  {
+   "key": "no",
+   "text": "dagegen"
+  },
+  {
+   "key": "votes",
+   "text": "Dafür {0}, nötig {1}"
+  },
+  {
+   "key": "votes_enough",
+   "text": "Reicht"
+  },
+  {
+   "key": "votes_short",
+   "text": "Es fehlen {0}"
+  },
+  {
+   "key": "vote",
+   "text": "Zur Abstimmung stellen"
+  },
+  {
+   "key": "change",
+   "text": "Projekt oder Anteil ändern"
+  },
+  {
+   "key": "passed",
+   "text": "Angenommen: {0} dafür, {1} dagegen"
+  },
+  {
+   "key": "rejected",
+   "text": "Abgelehnt: {0} dafür, {1} nötig"
+  },
+  {
+   "key": "passed_text",
+   "text": "Das Projekt „{0}“ startet morgen, das Band ist schon durchgeschnitten."
+  },
+  {
+   "key": "rejected_text",
+   "text": "Das Projekt ist vertagt. Das Geld wird wie im Vorjahr verteilt: je {0}%."
+  },
+  {
+   "key": "gained",
+   "text": "{0} sind auf Ihrem Konto gelandet"
+  },
+  {
+   "key": "rival_0",
+   "text": "Ein ehrliches Budget? Ich weiß gar nicht, wo man da unterschreibt."
+  },
+  {
+   "key": "rival_10",
+   "text": "Bescheiden. Aber wir sind geduldig."
+  },
+  {
+   "key": "rival_30",
+   "text": "Das nenne ich ein Budget!"
+  },
+  {
+   "key": "rival_no",
+   "text": "Ich sagte doch, ohne uns geht nichts. Der Umschlag liegt noch auf dem Tisch."
+  },
+  {
+   "key": "what_next",
+   "text": "Wie es weiterging"
+  },
+  {
+   "key": "reserve_enough",
+   "text": "Nötig waren {0}% des Budgets, in der Reserve lagen {1}%. Das Geld war am selben Tag da."
+  },
+  {
+   "key": "reserve_short",
+   "text": "Nötig waren {0}% des Budgets, in der Reserve lagen {1}%. Gelitten hat: {2}."
+  },
+  {
+   "key": "reserve_unused",
+   "text": "Die Reserve von {0}% wurde diesmal nicht gebraucht."
+  },
+  {
+   "key": "carry_next",
+   "text": "{0}% gehen in die nächste Sitzung über."
+  },
+  {
+   "key": "winter",
+   "text": "Der Winter ist vorbei"
+  },
+  {
+   "key": "project_share",
+   "text": "{0}, Abgeordnete bekamen {1}%"
+  },
+  {
+   "key": "knock",
+   "text": "Es klopft an der Tür"
+  },
+  {
+   "key": "close",
+   "text": "Sitzung schließen"
+  },
+  {
+   "key": "to_summary",
+   "text": "Bilanz des Mandats"
+  },
+  {
+   "key": "case_press",
+   "text": "Das Schmiergeld kam in die Nachrichten"
+  },
+  {
+   "key": "case_press_text",
+   "text": "Eine Reporterin fand den Kostenplan und verglich ihn mit dem, was wirklich steht."
+  },
+  {
+   "key": "case_nabu",
+   "text": "Das NABU ist da"
+  },
+  {
+   "key": "case_nabu_text",
+   "text": "Sie wollen keinen Tee und zählen die Umschläge laut. Pychatyj kennt Sie plötzlich nicht."
+  },
+  {
+   "key": "case_sum",
+   "text": "Sie haben {0} genommen. Beim nächsten Mal ist das Mandat weg."
+  },
+  {
+   "key": "return",
+   "text": "Geld zurückgeben und gestehen"
+  },
+  {
+   "key": "return_text",
+   "text": "Sie zahlen {0}, Rating −{1}%, der Fall ist erledigt"
+  },
+  {
+   "key": "return_poor",
+   "text": "Nötig sind {0}, so viel ist nicht auf dem Konto"
+  },
+  {
+   "key": "deny",
+   "text": "Alles abstreiten"
+  },
+  {
+   "key": "deny_text",
+   "text": "Zu {0}% glaubt man Ihnen. Wenn nicht, Rating −{1}%"
+  },
+  {
+   "key": "blame",
+   "text": "Die Baufirma beschuldigen"
+  },
+  {
+   "key": "blame_text",
+   "text": "Das Geld bleibt, Rating −{0}%"
+  },
+  {
+   "key": "end_return",
+   "text": "Sie haben alles zurückgegeben"
+  },
+  {
+   "key": "end_return_text",
+   "text": "Die Leute staunten. So etwas gab es hier noch nie, sie wussten gar nicht, wie man da schimpft."
+  },
+  {
+   "key": "end_believed",
+   "text": "Man glaubt Ihnen"
+  },
+  {
+   "key": "end_believed_text",
+   "text": "Fast. Aber die Spuren sind noch da."
+  },
+  {
+   "key": "end_doubted",
+   "text": "Man glaubt Ihnen nicht"
+  },
+  {
+   "key": "end_doubted_text",
+   "text": "Es gibt ein Foto mit dem Umschlag. Sie lächeln darauf sehr breit."
+  },
+  {
+   "key": "end_blame",
+   "text": "Die Baufirma ist schuld"
+  },
+  {
+   "key": "end_blame_text",
+   "text": "Die Baufirma beschuldigt den Subunternehmer, der beschuldigt den Asphalt."
+  },
+  {
+   "key": "sum_lost",
+   "text": "Ihr Mandat ist weg"
+  },
+  {
+   "key": "sum_lost_text",
+   "text": "Beim zweiten Mal glaubte Ihnen niemand, nicht einmal Pychatyj. Das Geld wurde eingezogen, die Kontrollen kommen wieder wie früher."
+  },
+  {
+   "key": "sum_plus",
+   "text": "Das Mandat ist fast vorbei, Sie sind im Plus"
+  },
+  {
+   "key": "sum_plus_text",
+   "text": "Ein bisschen für die Leute, ein bisschen für sich. Alle sehen es, aber noch schweigen sie."
+  },
+  {
+   "key": "sum_rich",
+   "text": "Volle Brieftasche, leere Straße"
+  },
+  {
+   "key": "sum_rich_text",
+   "text": "Wenn Sie vorbeigehen, fällt den Leuten plötzlich etwas Dringendes ein."
+  },
+  {
+   "key": "sum_returned",
+   "text": "Kein Geld, aber eine Erfahrung"
+  },
+  {
+   "key": "sum_returned_text",
+   "text": "Was Sie nahmen, mussten Sie zurückgeben. Eine teure Lektion, aber mit Quittung."
+  },
+  {
+   "key": "sum_good",
+   "text": "Man schüttelt Ihnen auf der Straße die Hand"
+  },
+  {
+   "key": "sum_good_text",
+   "text": "Sie haben am Mandat nichts verdient. Dafür erinnern sich die Wähler gern an Sie."
+  },
+  {
+   "key": "sum_weak",
+   "text": "Ehrlich, aber glücklos"
+  },
+  {
+   "key": "sum_weak_text",
+   "text": "Sie nahmen kein Geld, aber die Budgets gingen nicht auf. Sichern Sie sich nächstes Mal früher die Stimmen."
+  },
+  {
+   "key": "sum_rating",
+   "text": "Rating im Mandat"
+  },
+  {
+   "key": "sum_earned",
+   "text": "Für sich verdient"
+  },
+  {
+   "key": "sum_start",
+   "text": "Start bei der nächsten Wahl"
+  },
+  {
+   "key": "left_behind",
+   "text": "Was von Ihnen bleibt"
+  },
+  {
+   "key": "fact",
+   "text": "In Wirklichkeit."
+  },
+  {
+   "key": "done",
+   "text": "Fertig"
+  }
+ ]
+}

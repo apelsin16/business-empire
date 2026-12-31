@@ -144,9 +144,10 @@ public class Elections
 
     public int BrokenPromises => State.promises.Count - State.kept.Count;
 
-    public void Start(int level, int fund, bool schemes)
+    // work: що додала чи забрала робота на сесіях минулого мандата
+    public void Start(int level, int fund, bool schemes, int work = 0)
     {
-        int rating = State.promisesLevel > 0 ? DEPUTY_RATING : START_RATING;
+        int rating = State.promisesLevel > 0 ? DEPUTY_RATING + work : START_RATING;
         rating += State.kept.Count * KEPT_BONUS - BrokenPromises * BROKEN_FINE;
         var campaign = new Campaign
         {
@@ -449,6 +450,14 @@ public class Elections
         State.level = 0;
         State.boosted.Clear();
         return true;
+    }
+
+    // Мандат забрали достроково
+    public void Dismiss()
+    {
+        State.level = 0;
+        State.mandateUntil = 0;
+        State.boosted.Clear();
     }
 
     // Депутата перевіряють удвічі рідше

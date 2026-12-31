@@ -10,8 +10,6 @@ public class BankScreenUI : StoryScreenUI
 {
     private const float CHART_HEIGHT  = 300f;
     private const float ADVICE_HEIGHT = 96f; // два рядки, щоб повзунок не стрибав під пальцем
-    private const float CONTROL       = 88f;
-    private const float KNOB          = 56f;
 
     private static readonly Color Good = Theme.Positive;
     private static readonly Color Bad  = Theme.Alert;
@@ -209,7 +207,11 @@ public class BankScreenUI : StoryScreenUI
         var rate = UIFactory.Card(_list);
         _rate = UIFactory.Pair(rate, 38, T("rate_name"), true);
         _rate.color = Theme.Accent;
-        RateSlider(rate);
+        Stepper(rate, NationalBank.MIN_RATE, NationalBank.MAX_RATE, () => (int)Term.choice.rate, value =>
+        {
+            Bank.SetRate(value);
+            Refresh();
+        });
 
         if (Bank.HasMoney)
         {
@@ -236,60 +238,6 @@ public class BankScreenUI : StoryScreenUI
         if (_advice != null) _advice.text = T("advice_" + Bank.Advice().ToString().ToLowerInvariant());
     }
 
-    void RateSlider(Transform card)
-    {
-        var line = UIFactory.Line(card);
-        Slider slider = null;
-        void Shift(int change)
-        {
-            Bank.SetRate(Term.choice.rate + change);
-            slider.SetValueWithoutNotify((float)Term.choice.rate);
-            Refresh();
-        }
-        Small(line, "−", () => Shift(-1), CONTROL);
-
-        var root = UIFactory.Create("Slider", line, typeof(Image), typeof(Slider), typeof(LayoutElement));
-        root.GetComponent<Image>().color = new Color(0, 0, 0, 0); // уся висота ловить палець
-        var size = root.GetComponent<LayoutElement>();
-        size.minHeight = CONTROL;
-        size.flexibleWidth = 1;
-        var fill = UIFactory.Bar(root, Theme.Accent, 9);
-        var track = (RectTransform)fill.parent;
-        track.anchorMin = new Vector2(0, 0.5f);
-        track.anchorMax = new Vector2(1, 0.5f);
-        track.sizeDelta = new Vector2(0, 18);
-        track.GetComponent<Image>().raycastTarget = fill.GetComponent<Image>().raycastTarget = false;
-        var area = UIFactory.Create("Area", root);
-        UIFactory.Stretch(area);
-        area.offsetMin = new Vector2(KNOB / 2, 0);
-        area.offsetMax = new Vector2(-KNOB / 2, 0);
-        var knob = UIFactory.Create("Knob", area, typeof(Image));
-        knob.sizeDelta = new Vector2(KNOB, KNOB - CONTROL); // висоту рукоятки Slider розтягує
-        UIFactory.Round(knob.GetComponent<Image>(), Theme.Accent, KNOB / 2);
-
-        slider = root.GetComponent<Slider>();
-        slider.transition   = Selectable.Transition.None;
-        slider.fillRect     = fill;
-        slider.handleRect   = knob;
-        slider.wholeNumbers = true;
-        slider.minValue     = NationalBank.MIN_RATE;
-        slider.maxValue     = NationalBank.MAX_RATE;
-        slider.SetValueWithoutNotify((float)Term.choice.rate);
-        slider.onValueChanged.AddListener(value => { Bank.SetRate(value); Refresh(); });
-
-        Small(line, "+", () => Shift(1), CONTROL);
-    }
-
-    static GameButton Small(Transform line, string text, UnityAction onClick, float width = 0)
-    {
-        var button = UIFactory.Button(line, onClick, width);
-        button.GetComponent<LayoutElement>().preferredHeight = CONTROL;
-        button.SetStyle(Theme.Quiet);
-        button.SetFont(Theme.Bold, 34);
-        UIFactory.SetLabel(button, text);
-        return button;
-    }
-
     void Choices(Transform card, string name, double[] values, double scale, Func<double> chosen, Action<double> choose)
     {
         UIFactory.Text(card, 34).text = name;
@@ -304,7 +252,7 @@ public class BankScreenUI : StoryScreenUI
         foreach (double value in values)
         {
             double picked = value;
-            buttons.Add(Small(line, Signed(value * scale, "0"), () => { choose(picked); Paint(); Refresh(); }));
+            buttons.Add(SmallButton(line, Signed(value * scale, "0"), () => { choose(picked); Paint(); Refresh(); }));
         }
         Paint();
     }

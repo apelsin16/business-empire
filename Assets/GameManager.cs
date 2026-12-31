@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
     public Finds Finds { get; } = new Finds();
     public Elections Elections { get; } = new Elections();
     public NationalBank Bank { get; } = new NationalBank();
+    public Council Council { get; } = new Council();
 
     // Перша премія після довгої відсутності безкоштовна (GDD 10.5)
     public bool HasFreeBonus { get; set; }
@@ -119,6 +120,7 @@ public class GameManager : MonoBehaviour
                 Toast.Show(ElectionTexts.T("ended"));
             }
             if (Bank.Expire(Now)) OnEventsChanged();
+            SyncCouncil();
         }
 
         foreach (var branch in branches)
@@ -298,7 +300,8 @@ public class GameManager : MonoBehaviour
         int level = Elections.LevelFor(OpenBranchCount);
         if (!Elections.CanRun(OpenBranchCount, Now) || dollars < Elections.Dollars(level, fund)) return false;
         dollars -= Elections.Dollars(level, fund);
-        Elections.Start(level, fund, Events.State.schemes.Count > 0);
+        Elections.Start(level, fund, Events.State.schemes.Count > 0, Council.StartBonus);
+        if (!Elections.HasMandate) Council.Close();
         NotifyMoneyChanged();
         SaveSystem.Save();
         return true;
@@ -310,7 +313,11 @@ public class GameManager : MonoBehaviour
         int level = Elections.State.level;
         long until = Elections.State.mandateUntil;
         dollars += Elections.Next(Now);
-        if (Elections.State.level != level || Elections.State.mandateUntil != until) OnMandateChanged();
+        if (Elections.State.level != level || Elections.State.mandateUntil != until)
+        {
+            SyncCouncil();
+            OnMandateChanged();
+        }
         else NotifyMoneyChanged();
         SaveSystem.Save();
     }
@@ -349,6 +356,50 @@ public class GameManager : MonoBehaviour
         if (Bank.State.bonus != bonus) OnEventsChanged();
         else SaveSystem.Save();
     }
+
+    // ---- Сесії ради ----
+
+    // Під час нової кампанії в campaign уже її рейтинг, та мандат тоді старий і нічого не зміниться
+    public void SyncCouncil() => Council.Sync(Elections, Elections.State.campaign.you);
+
+    public void MeetCouncil()
+    {
+        if (!Council.CanMeet(Elections, Now)) return;
+        Council.Meet();
+        SaveSystem.Save();
+    }
+
+    // Наступний крок сесії: відкат падає на власний рахунок, за другий викритий відкат забирають мандат
+    public void ContinueCouncil()
+    {
+        var before = Council.State;
+        bool voting = before.scene == CouncilScene.Budget, lost = before.lost;
+        Council.Next();
+        if (voting) dollars += CouncilDollars(before.gained);
+        if (Council.State.lost && !lost)
+        {
+            dollars = Math.Max(0, dollars - CouncilDollars(before.earned));
+            before.earned = 0;
+            // Мандат міг скінчитися, поки сесія тривала
+            if (Elections.HasMandate && Elections.State.mandateUntil == before.mandate) Elections.Dismiss();
+            OnMandateChanged();
+            return;
+        }
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+    }
+
+    public bool AnswerCouncilCase(CaseAnswer answer)
+    {
+        double debt = answer == CaseAnswer.Return ? CouncilDollars(Council.State.earned) : 0;
+        if (dollars < debt || !Council.Answer(answer)) return false;
+        dollars -= debt;
+        NotifyMoneyChanged();
+        SaveSystem.Save();
+        return true;
+    }
+
+    public double CouncilDollars(int units) => Elections.Dollars(Council.State.level, units);
 
     // Мандат здобуто або він закінчився: інші перевірки, штрафи й дохід
     void OnMandateChanged()

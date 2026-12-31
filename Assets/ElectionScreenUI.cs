@@ -111,6 +111,7 @@ public class ElectionScreenUI : StoryScreenUI
             Note(card, T("mandate", Loc.Duration(state.mandateUntil - now)), Theme.Positive);
             ShowBoosts();
         }
+        ShowCouncil();
         ShowBank();
         ShowPromises();
 
@@ -127,6 +128,10 @@ public class ElectionScreenUI : StoryScreenUI
         Note(card, T("reward_" + level), Theme.Positive);
         Note(card, T("about", Elections.DAYS), Theme.Ink);
         if (Game.Events.State.schemes.Count > 0) Note(card, T("schemes"), Theme.Alert);
+        int work = Elections.State.promisesLevel > 0 ? Game.Council.StartBonus : 0;
+        if (Game.Council.State.lost && work < 0) Note(card, CouncilTexts.T("start_lost"), Theme.Alert);
+        else if (work != 0)
+            Note(card, work > 0 ? CouncilTexts.T("start_up", work) : CouncilTexts.T("start_down", -work), work > 0 ? Theme.Positive : Theme.Alert);
         if (Elections.BrokenPromises > 0) Note(card, T("broken", Elections.BrokenPromises), Theme.Alert);
 
         var fund = UIFactory.Card(_list);
@@ -162,6 +167,30 @@ public class ElectionScreenUI : StoryScreenUI
             var mark = Price(tile, T("branch_x2"));
             mark.color = chosen ? Theme.Positive : Theme.Accent;
         }
+    }
+
+    // Раз на день мандата можна відкрити сесію; розпочату дозволено закінчити й після мандата
+    void ShowCouncil()
+    {
+        Game.SyncCouncil();
+        var council = Game.Council;
+        long now = GameManager.Now;
+        if (!council.State.hasSession && !Elections.HasMandate) return;
+        var card = UIFactory.Card(_list);
+        Heading(card, CouncilTexts.T("title") + "  " + $"<color=#1B4FB4>{CouncilTexts.T("rating_now", council.State.rating)}</color>");
+        Note(card, CouncilTexts.T("invite"), Theme.Muted);
+        if (council.State.hasSession || council.CanMeet(Elections, now))
+        {
+            var tile = Tile(card, () =>
+            {
+                Game.MeetCouncil();
+                CouncilScreenUI.Open(Show);
+            }, true, Theme.Track);
+            UIFactory.Title(tile, 36).text = council.State.hasSession ? CouncilTexts.T("continue") : CouncilTexts.T("open");
+        }
+        else Note(card, council.HasMoreSessions(Elections)
+            ? CouncilTexts.T("next_at", Loc.Duration(council.NextAt - now))
+            : CouncilTexts.T("all_held"), Theme.Ink);
     }
 
     // Депутатові Верховної Ради пропонують Нацбанк; розпочатий термін триває й після мандата
