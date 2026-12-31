@@ -6,6 +6,7 @@ public static class SaleUI
 {
     private const float PICTURE_RATIO = 520f / 1024f;
     private const float RADIUS        = 34f;
+    private const int   PLACE         = 2; // одразу під активами й доларами
 
     // Повертає оновлення картки: його викликають, коли змінилися гроші або гілки
     public static System.Action BuildCard(Transform list)
@@ -39,6 +40,8 @@ public static class SaleUI
                 ? Loc.T("sale_more", Percent(EmpireSale.ExperienceFor(open + 1)), Percent(EmpireSale.MaxExperience))
                 : Loc.T("sale_locked", EmpireSale.MIN_BRANCHES, open);
             sell.interactable = can;
+            // Поки продавати рано, картка не затуляє розкіш
+            card.SetSiblingIndex(can ? PLACE : list.childCount - 1);
         };
     }
 
