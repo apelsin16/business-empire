@@ -2838,6 +2838,14 @@ MonoBehaviour:
     m_Localized: "You got bored of resting after a week. You took only {0} from the family fund, just like Grandma once gave you, but now you have experience: {1} income."
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000081923
+    m_Localized: "The game has changed a lot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000086019
+    m_Localized: "Thank you for testing! Prices, customers and pace are different now, so everyone starts from the beginning."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

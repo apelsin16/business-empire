@@ -2838,6 +2838,14 @@ MonoBehaviour:
     m_Localized: "Nach einer Woche wurde dir das Ausruhen langweilig. Aus dem Familienfonds nimmst du nur {0}, so viel wie einst von Oma. Daf\u00fcr hast du jetzt Erfahrung: {1} Einnahmen."
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000081923
+    m_Localized: "Das Spiel hat sich stark ver\u00e4ndert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000086019
+    m_Localized: "Danke f\u00fcrs Testen! Preise, Kunden und Tempo sind jetzt anders, deshalb fangen alle von vorne an."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

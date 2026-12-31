@@ -9,10 +9,13 @@ public static class SaveSystem
     private const string KEY_SAVE   = "save_v1";
     private const string KEY_BACKUP = "save_v1_backup";
 
-    // 1 — першу гілку обирає гравець. До того (0) всі починали з Їжі, і в збереженні
-    // вона не позначена як відкрита
-    private const int VERSION = 1;
-    private const string OLD_START_BRANCH = "branch_food";
+    // Збереження зі старшим номером не читаємо, і гра починається спочатку. Після виходу гри
+    // в магазині номер не збільшувати: гравці втратять прогрес.
+    // 2 — скинуто прогрес тестувальників, бо змінилися ціни, клієнти й темп гри
+    private const int VERSION = 2;
+
+    // Прогрес щойно скинуто: гравцеві треба пояснити, куди він подівся
+    public static bool WasReset { get; private set; }
 
     [Serializable]
     private class SaveData
@@ -51,7 +54,6 @@ public static class SaveSystem
         public string key;
         public bool unlocked;
         public int customers;
-        public int level; // лише у збереженнях до того, як рівні замінили на клієнтів
         public double cash;
         public bool manager;
         public int till;
@@ -121,6 +123,8 @@ public static class SaveSystem
         var save = PlayerPrefs.HasKey(KEY_SAVE)
             ? JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(KEY_SAVE))
             : null;
+        WasReset = save != null && save.version < VERSION;
+        if (WasReset) save = null;
         gm.Events.Init(save?.events, GameManager.Now);
         if (save == null) return 0;
 
@@ -145,14 +149,13 @@ public static class SaveSystem
             if (branchSave == null) continue;
 
             branch.branchMoney = branchSave.money;
-            branch.isUnlocked  = branchSave.unlocked
-                || save.version == 0 && branchSave.key == OLD_START_BRANCH;
+            branch.isUnlocked  = branchSave.unlocked;
             foreach (var b in branch.Businesses)
             {
                 var businessSave = branchSave.businesses.Find(s => s.key == b.data.businessName);
                 if (businessSave == null) continue;
                 b.isUnlocked   = businessSave.unlocked;
-                b.customers    = Math.Min(b.MaxCustomers, Math.Max(1, Math.Max(businessSave.customers, businessSave.level)));
+                b.customers    = Math.Min(b.MaxCustomers, Math.Max(1, businessSave.customers));
                 b.cashRegister = businessSave.cash;
                 b.hasManager   = businessSave.manager;
                 b.tillLevel    = businessSave.till;

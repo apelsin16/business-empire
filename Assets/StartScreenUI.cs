@@ -27,6 +27,13 @@ public class StartScreenUI : MonoBehaviour
         LaunchScreenUI.Logo(logoCard).gameObject.AddComponent<LayoutElement>().preferredHeight = LOGO_HEIGHT;
         LanguageUI.Create(content, () => GetComponentInParent<MainUI>().Rebuild());
 
+        if (SaveSystem.WasReset && GameManager.Instance.Sale.State.sales == 0)
+        {
+            var note = UIFactory.Card(content);
+            UIFactory.Title(note, 41).text = Loc.T("reset_title");
+            UIFactory.Text(note, 34).text  = Loc.T("reset_text");
+        }
+
         if (GameManager.Instance.Sale.State.sales > 0) SaleUI.BuildStory(content);
         else
         {

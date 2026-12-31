@@ -2835,6 +2835,14 @@ MonoBehaviour:
     m_Key: sale_story
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000081923
+    m_Key: reset_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000086019
+    m_Key: reset_text
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
