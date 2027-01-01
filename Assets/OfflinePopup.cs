@@ -5,7 +5,13 @@ public static class OfflinePopup
 {
     private const float PICTURE_HEIGHT = 200f;
 
-    public static void Show(OfflineIncome income)
+    // "Кінець місяця: рахунки сплачено…" або скільком гілкам не вистачило
+    public static string PaydayText(Payday payday) => payday.unpaid > 0
+        ? Loc.T("payday_short", payday.unpaid)
+        : Loc.T("payday_paid", Loc.Money(payday.paid));
+
+    // payday: null, якщо місяць ще триває
+    public static void Show(OfflineIncome income, Payday payday)
     {
         var panel = UIFactory.PopupFitted("OfflinePopup", out var root);
         if (panel == null) return;
@@ -17,6 +23,14 @@ public static class OfflinePopup
         var amount = UIFactory.PopupTitle(panel, Loc.Money(income.total));
         amount.fontSize = 80;
         amount.color    = Theme.Positive;
+
+        if (payday != null)
+        {
+            var bills = UIFactory.Text(panel, 32);
+            bills.alignment = TMPro.TextAlignmentOptions.Center;
+            bills.color     = payday.unpaid > 0 ? Theme.Alert : Theme.Muted;
+            bills.text      = PaydayText(payday);
+        }
 
         string doubled = Loc.Money(income.total * 2);
         var twice = DiamondButton.Create(panel, Shop.DOUBLE_COST,

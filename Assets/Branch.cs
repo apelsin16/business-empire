@@ -12,6 +12,8 @@ public class Branch : MonoBehaviour
     // Закрита гілка не заробляє і не бере участі в синергіях, подіях та переказах
     public bool IsOpen => isUnlocked;
 
+    public Expenses Expenses { get; } = new Expenses();
+
     private List<BusinessState> _businesses;
 
     // Стани бізнесів у порядку відкриття. Створюються при першому зверненні,
@@ -45,6 +47,7 @@ public class Branch : MonoBehaviour
         isUnlocked  = false;
         branchMoney = 0;
         _businesses = null;
+        Expenses.Init(null);
     }
 
     // Клієнти всіх відкритих бізнесів, від них залежать синергії
@@ -90,7 +93,7 @@ public class Branch : MonoBehaviour
         if (!IsOpen) return;
         double collected = 0;
         foreach (var business in Businesses)
-            collected += business.Tick(dt);
+            collected += Charge(business, business.Tick(dt));
         if (collected > 0) AddMoney(collected);
     }
 
@@ -100,9 +103,51 @@ public class Branch : MonoBehaviour
         if (!IsOpen) return 0;
         double collected = 0;
         foreach (var business in Businesses)
-            collected += business.ApplyOffline(seconds);
+            collected += Charge(business, business.ApplyOffline(seconds));
         if (collected > 0) AddMoney(collected);
         return collected;
+    }
+
+    // Частка від виручки бізнесу записується в рахунки, самі гроші спишуться наприкінці місяця
+    double Charge(BusinessState business, double income)
+    {
+        Expenses.Charge(income, business.ownsPremises);
+        return income;
+    }
+
+    // ---- Рахунки за місяць ----
+
+    // Повертає сплачене або 0, якщо на все не вистачило: тоді гравець сам обирає, що гасити
+    public double EndMonth()
+    {
+        Expenses.CloseMonth();
+        double debt = Expenses.TotalDebt;
+        return PayDebts() ? debt : 0;
+    }
+
+    public bool PayDebts()
+    {
+        if (!Expenses.HasDebt || branchMoney < Expenses.TotalDebt) return false;
+        branchMoney -= Expenses.TotalDebt;
+        Expenses.ForgiveAll();
+        return true;
+    }
+
+    public bool PayDebt(Expense expense)
+    {
+        double debt = Expenses.State.debt[(int)expense];
+        if (debt <= 0 || branchMoney < debt) return false;
+        branchMoney -= debt;
+        Expenses.Forgive(expense);
+        return true;
+    }
+
+    public bool BuyPremises(BusinessState business)
+    {
+        if (!business.isUnlocked || business.ownsPremises || !SpendMoney(business.PremisesCost)) return false;
+        business.ownsPremises = true;
+        GameManager.Instance?.NotifyMoneyChanged();
+        return true;
     }
 
     // ---- Дії з бізнесами ----
@@ -164,7 +209,7 @@ public class Branch : MonoBehaviour
     public void Collect(BusinessState business)
     {
         if (business.IsCashFrozen) return;
-        double amount = business.TakeCash();
+        double amount = Charge(business, business.TakeCash());
         if (amount > 0) AddMoney(amount);
     }
 

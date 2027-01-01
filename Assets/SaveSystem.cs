@@ -37,6 +37,8 @@ public static class SaveSystem
         public BankState bank;
         public CouncilState council;
         public SaleState sale;
+        public long monthStart;
+        public long payday;
         public List<BranchSave> branches = new List<BranchSave>();
     }
 
@@ -46,6 +48,7 @@ public static class SaveSystem
         public string key;
         public double money;
         public bool unlocked;
+        public ExpensesState expenses;
         public List<BusinessSave> businesses = new List<BusinessSave>();
     }
 
@@ -60,6 +63,7 @@ public static class SaveSystem
         public int till;
         public int mood;
         public string sign;
+        public bool premises;
     }
 
     public static void Save()
@@ -84,7 +88,9 @@ public static class SaveSystem
             elections     = gm.Elections.State,
             bank          = gm.Bank.State,
             council       = gm.Council.State,
-            sale          = gm.Sale.State
+            sale          = gm.Sale.State,
+            monthStart    = gm.MonthStart,
+            payday        = gm.NextPayday
         };
 
         foreach (var branch in gm.branches)
@@ -94,7 +100,8 @@ public static class SaveSystem
             {
                 key = branch.data.branchNameKey,
                 money = branch.branchMoney,
-                unlocked = branch.isUnlocked
+                unlocked = branch.isUnlocked,
+                expenses = branch.Expenses.State
             };
             foreach (var b in branch.Businesses)
                 branchSave.businesses.Add(new BusinessSave
@@ -106,7 +113,8 @@ public static class SaveSystem
                     manager = b.hasManager,
                     till = b.tillLevel,
                     mood = (int)b.mood,
-                    sign = b.signName
+                    sign = b.signName,
+                    premises = b.ownsPremises
                 });
             save.branches.Add(branchSave);
         }
@@ -142,6 +150,8 @@ public static class SaveSystem
         gm.Bank.Init(save.bank);
         gm.Council.Init(save.council);
         gm.Sale.Init(save.sale);
+        gm.MonthStart    = save.monthStart;
+        gm.NextPayday    = save.payday;
 
         foreach (var branch in gm.branches)
         {
@@ -151,6 +161,7 @@ public static class SaveSystem
 
             branch.branchMoney = branchSave.money;
             branch.isUnlocked  = branchSave.unlocked;
+            branch.Expenses.Init(branchSave.expenses);
             foreach (var b in branch.Businesses)
             {
                 var businessSave = branchSave.businesses.Find(s => s.key == b.data.businessName);
@@ -160,6 +171,7 @@ public static class SaveSystem
                 b.cashRegister = businessSave.cash;
                 b.hasManager   = businessSave.manager;
                 b.tillLevel    = businessSave.till;
+                b.ownsPremises = businessSave.premises;
                 b.mood         = (ManagerMood)businessSave.mood;
                 // У старих збереженнях назви немає, тоді лишається щойно обрана
                 if (!string.IsNullOrEmpty(businessSave.sign)) b.signName = businessSave.sign;

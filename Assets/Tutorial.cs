@@ -31,6 +31,7 @@ public class Tutorial : MonoBehaviour
         new Step(MainUI.BUSINESS_SCREEN, BusinessCard.COLLECT,    "tutorial_collect"),
         new Step(MainUI.BUSINESS_SCREEN, BusinessCard.HURRY,      "tutorial_tap"),
         new Step(MainUI.BUSINESS_SCREEN, BusinessCard.CUSTOMERS,  "tutorial_customers"),
+        new Step(MainUI.BUSINESS_SCREEN, ExpensesUI.NAME,         "tutorial_expenses"),
         new Step(MainUI.MANAGERS_SCREEN, "Row",                   "tutorial_managers"),
         new Step(MainUI.FINANCES_SCREEN, OwnAccountUI.NAME,       "tutorial_account"),
         new Step(MainUI.FINANCES_SCREEN, FinancesScreenUI.ACCOUNTS, "tutorial_accounts"),

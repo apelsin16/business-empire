@@ -173,6 +173,7 @@ public class BranchUI : MonoBehaviour
         }
         else if (branch.IsOpen)
         {
+            _cards.Add(ExpensesUI.Create(_list, branch));
             foreach (var business in branch.Businesses)
                 _cards.Add(BusinessCard.Create(_list, branch, business).gameObject);
             _cards.Add(SchemesUI.Create(_list, branch));

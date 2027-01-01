@@ -2843,6 +2843,234 @@ MonoBehaviour:
     m_Key: reset_text
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000090115
+    m_Key: months_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000094211
+    m_Key: months_few
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000098307
+    m_Key: months_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000102403
+    m_Key: month_start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000106499
+    m_Key: month_middle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000110595
+    m_Key: month_end
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000114691
+    m_Key: month_ending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000118787
+    m_Key: expenses_due
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000122883
+    m_Key: expenses_debt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000126979
+    m_Key: expenses_when
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000131075
+    m_Key: expenses_lacking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000135171
+    m_Key: expenses_slow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000139267
+    m_Key: expenses_details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000143363
+    m_Key: expenses_settle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000147459
+    m_Key: expenses_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000151555
+    m_Key: expenses_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000155651
+    m_Key: expenses_debt_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000159747
+    m_Key: expenses_last
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000163843
+    m_Key: expenses_pay_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000167939
+    m_Key: expense_pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000172035
+    m_Key: expense_share
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000176131
+    m_Key: expense_loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000180227
+    m_Key: expense_grows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000184323
+    m_Key: expense_wages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000188419
+    m_Key: expense_power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000192515
+    m_Key: expense_rent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000196611
+    m_Key: expense_tax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000200707
+    m_Key: payday_paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000204803
+    m_Key: payday_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000208899
+    m_Key: premises_buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000212995
+    m_Key: premises_payback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000217091
+    m_Key: premises_owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000221187
+    m_Key: tutorial_expenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000225283
+    m_Key: expense_supplies_food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000229379
+    m_Key: expense_upkeep_food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000233475
+    m_Key: expense_supplies_trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000237571
+    m_Key: expense_upkeep_trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000241667
+    m_Key: expense_supplies_beauty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000245763
+    m_Key: expense_upkeep_beauty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000249859
+    m_Key: expense_supplies_it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000253955
+    m_Key: expense_upkeep_it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000258051
+    m_Key: expense_supplies_logistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000262147
+    m_Key: expense_upkeep_logistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000266243
+    m_Key: expense_supplies_fuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000270339
+    m_Key: expense_upkeep_fuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000274435
+    m_Key: expense_supplies_hotels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000278531
+    m_Key: expense_upkeep_hotels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000282627
+    m_Key: expense_supplies_production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000286723
+    m_Key: expense_upkeep_production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000290819
+    m_Key: expense_supplies_agro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000294915
+    m_Key: expense_upkeep_agro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000299011
+    m_Key: expense_supplies_cars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000303107
+    m_Key: expense_upkeep_cars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000307203
+    m_Key: expense_supplies_medicine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000311299
+    m_Key: expense_upkeep_medicine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000315395
+    m_Key: expense_supplies_entertainment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000319491
+    m_Key: expense_upkeep_entertainment
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -14,6 +14,7 @@ public class BusinessCard : MonoBehaviour
     private const double HURRY_SECONDS = 1; // на скільки ближчим до прибутку робить бізнес один тап
 
     private const float TEXT_HEIGHT   = 508f; // усе під малюнком
+    private const float PREMISES_HEIGHT = 118f; // рядок про приміщення, з'являється після першої цілі
     private const float LOCKED_HEIGHT = 200f;
     public  const float RADIUS        = 40f;
     private const float SIDE          = 32f;
@@ -43,6 +44,9 @@ public class BusinessCard : MonoBehaviour
     private GameButton _collect;
     private GameButton _attract;
     private GameButton _expand;
+    private GameButton _premises;
+    private TMP_Text _owned;
+    private GameObject _dark;
 
     // Закритий бізнес
     private GameObject _locked;
@@ -85,6 +89,7 @@ public class BusinessCard : MonoBehaviour
         // Тап по малюнку дає бізнесу наганяя
         _art = BuildArt(root);
         _art.name = HURRY;
+        BuildDark();
         var tap = _art.gameObject.AddComponent<Button>();
         tap.transition = Selectable.Transition.None;
         tap.onClick.AddListener(Hurry);
@@ -105,6 +110,7 @@ public class BusinessCard : MonoBehaviour
         PlaceButton(_collect, 0);
         _expand = UIFactory.Button(root, () => _branch.ExpandTill(_state));
         PlaceButton(_expand, 1);
+        BuildPremises(root);
         return root.gameObject;
     }
 
@@ -125,6 +131,33 @@ public class BusinessCard : MonoBehaviour
         _attract.name = ATTRACT;
         _attract.SetFont(Theme.Bold, 36);
         UIFactory.Top((RectTransform)_attract.transform, 56, 118, RING_SPACE, SIDE);
+    }
+
+    // Викуп приміщення, а після нього напис на тому самому місці
+    void BuildPremises(Transform root)
+    {
+        float top = BusinessArt.Height + TEXT_HEIGHT - 18;
+        _premises = UIFactory.Button(root, () => GameManager.Instance.BuyPremises(_branch, _state));
+        _premises.SetFont(Theme.Regular, 30);
+        UIFactory.Top((RectTransform)_premises.transform, top, 102, SIDE, SIDE);
+
+        _owned = UIFactory.Title(root, 32);
+        UIFactory.Top(_owned.rectTransform, top, 102, SIDE, SIDE);
+        _owned.alignment = TextAlignmentOptions.Center;
+        _owned.color     = Theme.Positive;
+        _owned.text      = Loc.T("premises_owned");
+        UIFactory.ShrinkToFit(_owned, 22);
+    }
+
+    // За електрику не сплачено: малюнок темніє
+    void BuildDark()
+    {
+        var dark = UIFactory.Create("Dark", _art.transform, typeof(Image));
+        UIFactory.Stretch(dark);
+        var image = dark.GetComponent<Image>();
+        image.color         = new Color(0.03f, 0.05f, 0.14f, 0.6f);
+        image.raycastTarget = false;
+        _dark = dark.gameObject;
     }
 
     // Рядок із наступною ціллю; натискання показує всі
@@ -288,7 +321,8 @@ public class BusinessCard : MonoBehaviour
         bool open = _state.isUnlocked;
         _open.SetActive(open);
         _locked.SetActive(!open);
-        GetComponent<LayoutElement>().preferredHeight = open ? BusinessArt.Height + TEXT_HEIGHT : LOCKED_HEIGHT;
+        GetComponent<LayoutElement>().preferredHeight = !open ? LOCKED_HEIGHT
+            : BusinessArt.Height + TEXT_HEIGHT + (ShowsPremises ? PREMISES_HEIGHT : 0);
         UIFactory.Round(GetComponent<Image>(), open ? Theme.Card : Theme.Locked, RADIUS);
 
         if (open) RefreshOpen();
@@ -303,8 +337,25 @@ public class BusinessCard : MonoBehaviour
         _expand.interactable = _branch.branchMoney >= _state.TillCost;
 
         _art.Show(_state);
+        _dark.SetActive(_branch.Expenses.State.debt[(int)Expense.Power] > 0);
+        _dark.transform.SetAsLastSibling(); // нові прикраси теж у темряві
+        RefreshPremises();
 
         RefreshCash();
+    }
+
+    // Поки бізнес малий, викуп лише збивав би з пантелику
+    bool ShowsPremises => _state.ownsPremises || _state.TargetsReached > 0;
+
+    void RefreshPremises()
+    {
+        _owned.gameObject.SetActive(_state.ownsPremises);
+        _premises.gameObject.SetActive(ShowsPremises && !_state.ownsPremises);
+        if (!_premises.gameObject.activeSelf) return;
+        double cost = _state.PremisesCost;
+        UIFactory.SetLabel(_premises, $"<b>{Loc.T("premises_buy", Loc.Money(cost))}</b>\n<size=85%>"
+            + Loc.T("premises_payback", Loc.Money(_state.MonthlyRent), Loc.Months(_state.PremisesPayback)) + "</size>");
+        _premises.interactable = _branch.branchMoney >= cost;
     }
 
     void RefreshCustomers()

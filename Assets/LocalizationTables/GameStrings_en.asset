@@ -2846,6 +2846,234 @@ MonoBehaviour:
     m_Localized: "Thank you for testing! Prices, customers and pace are different now, so everyone starts from the beginning."
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000090115
+    m_Localized: "{0} month"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000094211
+    m_Localized: "{0} months"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000098307
+    m_Localized: "{0} months"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000102403
+    m_Localized: "Start of the month"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000106499
+    m_Localized: "Middle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000110595
+    m_Localized: "End"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000114691
+    m_Localized: "The month is ending. Put aside {0} for the bills and hold off on expanding."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000118787
+    m_Localized: "Bills: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000122883
+    m_Localized: "Debt: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000126979
+    m_Localized: "Paid automatically in {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000131075
+    m_Localized: "Short by {0}. Save up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000135171
+    m_Localized: "Income \u2212{0:0}% until you pay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000139267
+    m_Localized: "Details"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000143363
+    m_Localized: "Pay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000147459
+    m_Localized: "Bills: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000151555
+    m_Localized: "Bills grow with your revenue. They are paid automatically in {0} if the branch account has enough money."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000155651
+    m_Localized: "There wasn\u2019t enough for the bills. What will you pay first?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000159747
+    m_Localized: "Last month: revenue {0}, expenses {1}, profit {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000163843
+    m_Localized: "Pay everything: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000167939
+    m_Localized: "Pay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000172035
+    m_Localized: "{0:0.#}% of revenue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000176131
+    m_Localized: "Unpaid: income \u2212{0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000180227
+    m_Localized: "Debt grows {0:0}% a month"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000184323
+    m_Localized: "Wages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000188419
+    m_Localized: "Electricity"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000192515
+    m_Localized: "Rent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000196611
+    m_Localized: "Property tax"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000200707
+    m_Localized: "End of the month: bills of {0} are paid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000204803
+    m_Localized: "End of the month: not enough money for the bills. Branches in debt: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000208899
+    m_Localized: "Buy the premises: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000212995
+    m_Localized: "Rent {0} a month. Pays off in {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000217091
+    m_Localized: "Your own premises: no rent, only a small tax"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000221187
+    m_Localized: "A business doesn\u2019t only earn, it also spends: wages, power, supplies, repairs, rent. The month bar at the top shows when to pay. Save up towards the end of the month, or your income will drop."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000225283
+    m_Localized: "Groceries"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000229379
+    m_Localized: "Stove and fridge repairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000233475
+    m_Localized: "Stock"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000237571
+    m_Localized: "Display and till repairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000241667
+    m_Localized: "Cosmetics and materials"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000245763
+    m_Localized: "Replacing worn tools"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000249859
+    m_Localized: "Servers and licences"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000253955
+    m_Localized: "Replacing old computers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000258051
+    m_Localized: "Fuel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000262147
+    m_Localized: "Truck servicing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000266243
+    m_Localized: "Fuel purchases"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000270339
+    m_Localized: "Pump servicing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000274435
+    m_Localized: "Linen and laundry"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000278531
+    m_Localized: "Room repairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000282627
+    m_Localized: "Raw materials"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000286723
+    m_Localized: "Machine repairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000290819
+    m_Localized: "Seeds and fertiliser"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000294915
+    m_Localized: "Tractor repairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000299011
+    m_Localized: "Spare parts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000303107
+    m_Localized: "Replacing worn tools"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000307203
+    m_Localized: "Medicines and supplies"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000311299
+    m_Localized: "Equipment servicing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000315395
+    m_Localized: "Props and tickets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000319491
+    m_Localized: "Equipment repairs"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

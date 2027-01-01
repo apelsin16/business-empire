@@ -2846,6 +2846,234 @@ MonoBehaviour:
     m_Localized: "Danke f\u00fcrs Testen! Preise, Kunden und Tempo sind jetzt anders, deshalb fangen alle von vorne an."
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000090115
+    m_Localized: "{0} Monat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000094211
+    m_Localized: "{0} Monate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000098307
+    m_Localized: "{0} Monate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000102403
+    m_Localized: "Monatsanfang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000106499
+    m_Localized: "Mitte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000110595
+    m_Localized: "Ende"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000114691
+    m_Localized: "Der Monat endet bald. Leg {0} f\u00fcr die Rechnungen zur\u00fcck und expandiere erst einmal nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000118787
+    m_Localized: "Rechnungen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000122883
+    m_Localized: "Schulden: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000126979
+    m_Localized: "Automatisch bezahlt in {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000131075
+    m_Localized: "Es fehlen {0}. Spare Geld"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000135171
+    m_Localized: "Einnahmen \u2212{0:0}%, bis du zahlst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000139267
+    m_Localized: "Details"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000143363
+    m_Localized: "Zahlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000147459
+    m_Localized: "Rechnungen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000151555
+    m_Localized: "Die Rechnungen wachsen mit dem Umsatz. In {0} werden sie automatisch bezahlt, wenn das Geld auf dem Konto der Branche reicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000155651
+    m_Localized: "Das Geld hat nicht gereicht. Was zahlst du zuerst?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000159747
+    m_Localized: "Letzter Monat: Umsatz {0}, Ausgaben {1}, Gewinn {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000163843
+    m_Localized: "Alles bezahlen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000167939
+    m_Localized: "Zahlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000172035
+    m_Localized: "{0:0.#}% vom Umsatz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000176131
+    m_Localized: "Offen: Einnahmen \u2212{0:0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000180227
+    m_Localized: "Schulden wachsen um {0:0}% im Monat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000184323
+    m_Localized: "L\u00f6hne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000188419
+    m_Localized: "Strom"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000192515
+    m_Localized: "Miete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000196611
+    m_Localized: "Grundsteuer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000200707
+    m_Localized: "Monatsende: Rechnungen \u00fcber {0} sind bezahlt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000204803
+    m_Localized: "Monatsende: Das Geld f\u00fcr die Rechnungen hat nicht gereicht. Branchen mit Schulden: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000208899
+    m_Localized: "R\u00e4ume kaufen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000212995
+    m_Localized: "Miete {0} im Monat. Rechnet sich in {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000217091
+    m_Localized: "Eigene R\u00e4ume: nur Steuer statt Miete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000221187
+    m_Localized: "Ein Betrieb verdient nicht nur, er gibt auch aus: L\u00f6hne, Strom, Einkauf, Reparaturen, Miete. Die Monatsleiste oben zeigt, wann gezahlt wird. Leg zum Monatsende Geld zur\u00fcck, sonst sinken die Einnahmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000225283
+    m_Localized: "Lebensmittel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000229379
+    m_Localized: "Reparatur von Herden und K\u00fchlschr\u00e4nken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000233475
+    m_Localized: "Wareneinkauf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000237571
+    m_Localized: "Reparatur von Vitrinen und Kassen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000241667
+    m_Localized: "Kosmetik und Material"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000245763
+    m_Localized: "Ersatz abgenutzter Werkzeuge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000249859
+    m_Localized: "Server und Lizenzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000253955
+    m_Localized: "Ersatz alter Computer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000258051
+    m_Localized: "Kraftstoff"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000262147
+    m_Localized: "Wartung der Lkw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000266243
+    m_Localized: "Kraftstoffeinkauf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000270339
+    m_Localized: "Wartung der Zapfs\u00e4ulen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000274435
+    m_Localized: "W\u00e4sche und Reinigung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000278531
+    m_Localized: "Renovierung der Zimmer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000282627
+    m_Localized: "Rohstoffe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000286723
+    m_Localized: "Reparatur der Maschinen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000290819
+    m_Localized: "Saatgut und D\u00fcnger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000294915
+    m_Localized: "Reparatur der Traktoren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000299011
+    m_Localized: "Ersatzteile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000303107
+    m_Localized: "Ersatz abgenutzter Werkzeuge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000307203
+    m_Localized: "Medikamente und Material"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000311299
+    m_Localized: "Wartung der Ger\u00e4te"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000315395
+    m_Localized: "Requisiten und Tickets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000319491
+    m_Localized: "Reparatur der Ausstattung"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
