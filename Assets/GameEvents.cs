@@ -50,9 +50,12 @@ public class GameEvents
 {
     private const long HOUR = 3600;
     private const long DAY  = 24 * HOUR;
-    private const long SAFE_START            = 7 * DAY;  // перший тиждень — лише позитивні
+    private const long SAFE_START            = DAY;      // перша доба — лише позитивні
     private const long NEGATIVE_PER_BUSINESS = 2 * DAY;  // не частіше на один бізнес
     private const long MIN_GAP               = 6 * HOUR; // щоб після перерви події не сипалися разом
+    private const string FIRST_EVENT         = "tv";     // коротка, тож не збиває темпу гри
+    private const double FIRST_MIN_DAYS      = 20 / 1440.0; // за 20–40 хвилин після відкриття першої гілки
+    private const double FIRST_MAX_DAYS      = 40 / 1440.0;
     private const double FINE_INCOME_SECONDS = 30 * 60;  // штраф не менший за пів години доходу гілки
     private const double REPAIR_INCOME_SECONDS = 10 * 60; // ремонт після аварії дешевший
     private const int JOURNAL_SIZE = 20;
@@ -96,9 +99,11 @@ public class GameEvents
         foreach (var definition in EventDefinitions.Events)
         {
             if (State.schedule.Exists(t => t.id == definition.id)) continue;
-            // Першу позитивну подію гравець бачить протягом першого тижня
+            // Першу позитивну подію гравець бачить у першу годину, інші — протягом першого тижня
             // Подія, якої не було в старому збереженні, чекає лише свій звичайний час
-            long at = definition.positive
+            long at = newGame && definition.id == FIRST_EVENT
+                ? now + RandomDays(FIRST_MIN_DAYS, FIRST_MAX_DAYS)
+                : definition.positive
                 ? now + RandomDays(1, 7)
                 : newGame
                     ? now + SAFE_START + RandomDays(0, definition.maxDays - definition.minDays)
@@ -107,7 +112,8 @@ public class GameEvents
         }
     }
 
-    // Імперію продано: захист, схеми, наслідки й журнал зникають, перший тиждень знову спокійний
+    // Гравець обрав першу гілку або продав імперію: захист, схеми, наслідки й журнал зникають,
+    // перша доба спокійна
     public void StartOver(long now, double inspectionGap)
     {
         State = new EventsState();

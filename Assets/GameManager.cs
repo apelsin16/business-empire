@@ -482,6 +482,7 @@ public class GameManager : MonoBehaviour
         if (OpenBranchCount > 0) return;
         branch.isUnlocked  = true;
         branch.branchMoney = INHERITANCE;
+        Events.StartOver(Now, InspectionGap); // відлік подій іде від цієї миті, а не від запуску гри
         SetCurrentBranch(branch);
         NotifyBusinessesChanged();
         SaveSystem.Save();
