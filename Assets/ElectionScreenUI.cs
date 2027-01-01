@@ -146,7 +146,7 @@ public class ElectionScreenUI : StoryScreenUI
             Price(tile, Loc.Dollars(cost));
         }
         Note(fund, T("wallet", Loc.Dollars(Game.dollars)), Theme.Muted);
-        if (Game.dollars < Elections.MinFund(level)) MainButton(T("call_save"), () =>
+        if (Game.dollars < Elections.MinFund(level)) MainButton(T("call_exchange"), () =>
         {
             Close();
             ElectionPopup.GetDollars();

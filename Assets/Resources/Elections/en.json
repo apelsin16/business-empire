@@ -645,7 +645,7 @@
   },
   {
    "key": "call_fund",
-   "text": "Campaign fund: from {0}. You have {1}."
+   "text": "Campaign fund: from {0}.\nYou have {1}."
   },
   {
    "key": "call_ready_text",
@@ -662,6 +662,10 @@
   {
    "key": "call_save",
    "text": "Yes, get dollars"
+  },
+  {
+   "key": "call_exchange",
+   "text": "Get dollars"
   },
   {
    "key": "call_missing",

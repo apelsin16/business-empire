@@ -645,7 +645,7 @@
   },
   {
    "key": "call_fund",
-   "text": "Wahlkampfkasse: ab {0}. Sie haben {1}."
+   "text": "Wahlkampfkasse: ab {0}.\nSie haben {1}."
   },
   {
    "key": "call_ready_text",
@@ -662,6 +662,10 @@
   {
    "key": "call_save",
    "text": "Ja, Dollar besorgen"
+  },
+  {
+   "key": "call_exchange",
+   "text": "Dollar besorgen"
   },
   {
    "key": "call_missing",
