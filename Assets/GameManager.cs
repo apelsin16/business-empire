@@ -142,6 +142,7 @@ public class GameManager : MonoBehaviour
                 Toast.Show(OfflinePopup.PaydayText(payday));
             }
             WarnMonthEnding();
+            if (TutorialDone) ElectionPopup.ShowIfTime();
         }
 
         foreach (var branch in branches)
@@ -375,6 +376,13 @@ public class GameManager : MonoBehaviour
     }
 
     // ---- Вибори ----
+
+    // Відповідь на вікно «Наближаються вибори»
+    public void AnswerElectionCall(bool join)
+    {
+        Elections.AnswerCall(Elections.LevelFor(OpenBranchCount), join, dollars, Now);
+        SaveSystem.Save();
+    }
 
     // Фонд платять доларами з власного рахунку
     public bool StartCampaign(int fund)

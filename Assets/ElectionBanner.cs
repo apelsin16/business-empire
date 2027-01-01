@@ -83,7 +83,9 @@ public class ElectionBanner : MonoBehaviour
         else
         {
             call   = true;
-            status = ElectionTexts.T("can_run");
+            status = state.collecting && state.calledLevel == level && gm.dollars < Elections.MinFund(level)
+                ? ElectionTexts.T("collecting", Loc.Dollars(Elections.MinFund(level)))
+                : ElectionTexts.T("can_run");
         }
 
         bool deputy   = !state.hasCampaign && gm.Elections.HasMandate;

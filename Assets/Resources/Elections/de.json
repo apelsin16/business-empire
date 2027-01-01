@@ -632,6 +632,54 @@
    "text": "Sie können antreten"
   },
   {
+   "key": "call_coming",
+   "text": "Bald sind Wahlen!"
+  },
+  {
+   "key": "call_again",
+   "text": "Wieder Wahlen!"
+  },
+  {
+   "key": "call_ready",
+   "text": "Jetzt wird gewählt!"
+  },
+  {
+   "key": "call_fund",
+   "text": "Wahlkampfkasse: ab {0}. Sie haben {1}."
+  },
+  {
+   "key": "call_ready_text",
+   "text": "Sie haben genug für die Wahlkampfkasse: {0}."
+  },
+  {
+   "key": "call_ask",
+   "text": "Machen Sie mit?"
+  },
+  {
+   "key": "call_join",
+   "text": "Mitmachen"
+  },
+  {
+   "key": "call_save",
+   "text": "Ja, ich spare darauf"
+  },
+  {
+   "key": "call_no",
+   "text": "Diesmal nicht"
+  },
+  {
+   "key": "call_later",
+   "text": "Später"
+  },
+  {
+   "key": "call_hint",
+   "text": "Anders überlegt? Die Wahlen stehen oben bei den Betrieben."
+  },
+  {
+   "key": "collecting",
+   "text": "Sie sparen für die Kasse: ab {0}"
+  },
+  {
    "key": "going",
    "text": "Wahlkampf läuft, Tag {0} von {1}"
   },
