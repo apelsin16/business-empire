@@ -48,16 +48,19 @@ public class ExpensesUI : MonoBehaviour
         _shownMinute = GameManager.Now / 60;
         var expenses = _branch.Expenses;
         bool debt = expenses.HasDebt;
-        double lacking = GameManager.Instance.IsMonthEnding ? expenses.Due - _branch.branchMoney : 0;
+        int month = GameManager.Instance.MonthsPassed;
+        double due = expenses.Due(month);
+        bool withTax = expenses.MonthsToTax(month) == 1;
+        double lacking = GameManager.Instance.IsMonthEnding ? due - _branch.branchMoney : 0;
         _title.text = debt
             ? Loc.T("expenses_debt", Loc.Money(expenses.TotalDebt))
-            : Loc.T("expenses_due", Loc.Money(expenses.Due));
+            : Loc.T("expenses_due", Loc.Money(due));
         _title.color = debt ? Theme.Alert : Theme.Ink;
         // Дохід упав: скільки від нього лишилося, видно одразу
         _caption.text = expenses.WorkFactor < 1
             ? Loc.T("expenses_slow", (1 - expenses.WorkFactor) * 100)
             : lacking > 0 ? Loc.T("expenses_lacking", Loc.Money(lacking))
-            : Loc.T("expenses_when", Loc.Duration(GameManager.Instance.SecondsToPayday));
+            : Loc.T(withTax ? "expenses_when_tax" : "expenses_when", Loc.Duration(GameManager.Instance.SecondsToPayday));
         _caption.color = expenses.WorkFactor < 1 || lacking > 0 ? Theme.Alert : Theme.Muted;
         _button.SetStyle(debt ? Theme.Danger : Theme.Quiet);
         UIFactory.SetLabel(_button, Loc.T(debt ? "expenses_settle" : "expenses_details"));

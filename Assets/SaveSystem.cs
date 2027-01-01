@@ -39,6 +39,7 @@ public static class SaveSystem
         public SaleState sale;
         public long monthStart;
         public long payday;
+        public int months;
         public List<BranchSave> branches = new List<BranchSave>();
     }
 
@@ -90,7 +91,8 @@ public static class SaveSystem
             council       = gm.Council.State,
             sale          = gm.Sale.State,
             monthStart    = gm.MonthStart,
-            payday        = gm.NextPayday
+            payday        = gm.NextPayday,
+            months        = gm.MonthsPassed
         };
 
         foreach (var branch in gm.branches)
@@ -152,6 +154,7 @@ public static class SaveSystem
         gm.Sale.Init(save.sale);
         gm.MonthStart    = save.monthStart;
         gm.NextPayday    = save.payday;
+        gm.MonthsPassed  = save.months;
 
         foreach (var branch in gm.branches)
         {

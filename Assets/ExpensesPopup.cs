@@ -56,6 +56,11 @@ public class ExpensesPopup : MonoBehaviour
 
         for (int i = 0; i < Expenses.COUNT; i++) _lines.Add(BuildLine(panel, (Expense)i));
 
+        var rule = UIFactory.Text(panel, 28);
+        rule.text      = Loc.T("profit_rule", Loc.Money(Expenses.MEDIUM_INCOME));
+        rule.color     = Theme.Muted;
+        rule.alignment = TextAlignmentOptions.Center;
+
         _last = UIFactory.Text(panel, 30);
         _last.color     = Theme.Muted;
         _last.alignment = TextAlignmentOptions.Center;
@@ -81,6 +86,15 @@ public class ExpensesPopup : MonoBehaviour
         return line;
     }
 
+    // "7% виручки" або "18% прибутку, сплата через 7 місяців"
+    string ShareText(Expense expense)
+    {
+        double share = Expenses.Share(expense) * 100;
+        if (expense != Expense.Profit) return Loc.T("expense_share", share);
+        int months = _branch.Expenses.MonthsToTax(GameManager.Instance.MonthsPassed);
+        return months == 1 ? Loc.T("profit_now", share) : Loc.T("profit_later", share, Loc.Months(months));
+    }
+
     void Refresh()
     {
         var expenses = _branch.Expenses;
@@ -99,7 +113,7 @@ public class ExpensesPopup : MonoBehaviour
             line.root.SetActive(!rare || owed + bill > 0); // орендують або володіють не всі
 
             double loss = 1 - Expenses.WorkFactorOf(line.expense);
-            line.note.text  = owed <= 0 ? Loc.T("expense_share", Expenses.Share(line.expense) * 100)
+            line.note.text  = owed <= 0 ? ShareText(line.expense)
                 : loss > 0 ? Loc.T("expense_loss", loss * 100)
                 : Loc.T("expense_grows", (Expenses.DEBT_GROWTH - 1) * 100);
             line.note.color = owed > 0 ? Theme.Alert : Theme.Muted;

@@ -1963,7 +1963,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001957888
-    m_Localized: "Einkommensteuer, {0:0}%"
+    m_Localized: "Dividendensteuer, {0:0}%"
     m_Metadata:
       m_Items: []
   - m_Id: 9000001961984
@@ -2975,7 +2975,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000221187
-    m_Localized: "Ein Betrieb verdient nicht nur, er gibt auch aus: L\u00f6hne, Strom, Einkauf, Reparaturen, Miete. Die Monatsleiste oben zeigt, wann gezahlt wird. Leg zum Monatsende Geld zur\u00fcck, sonst sinken die Einnahmen."
+    m_Localized: "Ein Betrieb verdient nicht nur, er gibt auch aus: L\u00f6hne, Strom, Einkauf, Reparaturen, Miete. Einmal im Jahr, gro\u00dfe Branchen jedes Quartal, kommt die Gewinnsteuer dazu. Die Monatsleiste oben zeigt, wann gezahlt wird. Leg zum Monatsende Geld zur\u00fcck, sonst sinken die Einnahmen."
     m_Metadata:
       m_Items: []
   - m_Id: 9100000225283
@@ -3076,6 +3076,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9100000323587
     m_Localized: "{0} Min."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000327683
+    m_Localized: "Gewinnsteuer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000331779
+    m_Localized: "{0:0}% vom Gewinn, noch {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000335875
+    m_Localized: "{0:0}% vom Gewinn, diesen Monat f\u00e4llig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000339971
+    m_Localized: "Die Gewinnsteuer zahlst du einmal im Jahr, bei \u00fcber {0} Jahresumsatz jedes Quartal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000344067
+    m_Localized: "Automatisch bezahlt in {0}, mit Gewinnsteuer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000348163
+    m_Localized: "Die Branche schuldet {0} f\u00fcr Rechnungen und Steuern. Lass ihr das Geld."
     m_Metadata:
       m_Items: []
   references:

@@ -54,6 +54,7 @@ public class GameManager : MonoBehaviour
     // Коли закінчиться місяць (unix), 0 = жодної гілки ще немає
     public long NextPayday { get; set; }
     public long MonthStart { get; set; }
+    public int MonthsPassed { get; set; } // від початку гри, рік має 12
     public long SecondsToPayday => Math.Max(0, NextPayday - Now);
 
     // Яка частина місяця минула, 0…1. Місяць спільний для всіх гілок
@@ -311,14 +312,17 @@ public class GameManager : MonoBehaviour
             NextPayday = now + Expenses.MONTH;
         }
         if (now < NextPayday) return null;
-        NextPayday += ((now - NextPayday) / Expenses.MONTH + 1) * Expenses.MONTH;
+        long months = (now - NextPayday) / Expenses.MONTH + 1;
+        NextPayday += months * Expenses.MONTH;
+        int from = MonthsPassed;
+        MonthsPassed += (int)months;
         MonthStart = NextPayday - Expenses.MONTH;
 
         var payday = new Payday();
         foreach (var branch in branches)
         {
             if (!branch.IsOpen) continue;
-            payday.paid += branch.EndMonth();
+            payday.paid += branch.EndMonth(from, MonthsPassed);
             if (branch.Expenses.HasDebt) payday.unpaid++;
         }
         return payday.paid > 0 || payday.unpaid > 0 ? payday : null;
@@ -331,7 +335,7 @@ public class GameManager : MonoBehaviour
         {
             double due = 0;
             foreach (var branch in branches)
-                if (branch.IsOpen) due += branch.Expenses.Due;
+                if (branch.IsOpen) due += branch.Expenses.Due(MonthsPassed);
             if (due > 0) Toast.Show(Loc.T("month_ending", Loc.Money(due)));
         }
         _monthEnding = ending;
@@ -573,6 +577,7 @@ public class GameManager : MonoBehaviour
         branch.branchMoney = INHERITANCE;
         MonthStart = Now;
         NextPayday = Now + Expenses.FIRST_MONTH;
+        MonthsPassed = 0;
         Events.StartOver(Now, InspectionGap); // відлік подій іде від цієї миті, а не від запуску гри
         SetCurrentBranch(branch);
         NotifyBusinessesChanged();
@@ -604,6 +609,7 @@ public class GameManager : MonoBehaviour
         personalMoney = dollars = 0;
         HasFreeBonus  = false;
         NextPayday    = MonthStart = 0;
+        MonthsPassed  = 0;
         Finds.State.boostUntil = 0;
 
         Elections.Init(null);

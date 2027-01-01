@@ -117,12 +117,16 @@ public class Branch : MonoBehaviour
 
     // ---- Рахунки за місяць ----
 
-    // Повертає сплачене або 0, якщо на все не вистачило: тоді гравець сам обирає, що гасити
-    public double EndMonth()
+    // Повертає сплачене. Спершу місячні рахунки: якщо на них не вистачило, гравець сам обирає, що гасити.
+    // Великий податок на прибуток не заважає сплатити зарплати
+    public double EndMonth(int from, int to)
     {
-        Expenses.CloseMonth();
-        double debt = Expenses.TotalDebt;
-        return PayDebts() ? debt : 0;
+        Expenses.CloseMonth(from, to);
+        double bills = Expenses.MonthlyDebt, tax = Expenses.State.debt[(int)Expense.Profit];
+        if (branchMoney < bills) return 0;
+        branchMoney -= bills;
+        Expenses.ForgiveMonthly();
+        return PayDebt(Expense.Profit) ? bills + tax : bills;
     }
 
     public bool PayDebts()
