@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: HotelMini
   m_EditorClassIdentifier: 
   businessName: hotel_mini
-  baseIncome: 1300
+  baseIncome: 1100
   customerCost: 7300
   customerCostGrowth: 1.08
-  targets: 14000000320000006400000096000000
+  targets: 140000003c0000006400000096000000
   cycleTime: 45
   unlockCost: 24000
-  cashRegisterMax: 130000
+  cashRegisterMax: 110000
   managerHireCost: 9200
   collectionCostPercent: 0.05

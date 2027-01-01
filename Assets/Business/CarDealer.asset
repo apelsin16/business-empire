@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: CarDealer
   m_EditorClassIdentifier: 
   businessName: car_dealer
-  baseIncome: 3400
+  baseIncome: 2000
   customerCost: 700000
   customerCostGrowth: 1.12
-  targets: 0a000000190000003200000064000000
+  targets: 14000000320000004b00000064000000
   cycleTime: 12
   unlockCost: 2300000
-  cashRegisterMax: 340000
+  cashRegisterMax: 200000
   managerHireCost: 120000
   collectionCostPercent: 0.05

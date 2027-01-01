@@ -107,14 +107,13 @@ public class Branch : MonoBehaviour
 
     // ---- Дії з бізнесами ----
 
-    // Попередній бізнес, якщо він ще не досяг першої цілі й не дав права відкрити цей; інакше null
+    // Попередній бізнес, якщо він ще не набрав досить клієнтів і не дав права відкрити цей; інакше null
     public BusinessState GetBlockingBusiness(BusinessState business)
     {
         int index = IndexOf(business);
         if (index <= 0) return null;
         var previous = Businesses[index - 1];
-        bool ready = previous.isUnlocked && previous.TargetsReached > 0;
-        return ready ? null : previous;
+        return previous.OpensNext ? null : previous;
     }
 
     public bool Unlock(BusinessState business)

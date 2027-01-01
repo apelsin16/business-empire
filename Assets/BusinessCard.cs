@@ -367,7 +367,7 @@ public class BusinessCard : MonoBehaviour
         _requirement.gameObject.SetActive(blocking != null);
         if (blocking != null)
             _requirement.text = Loc.T("unlock_requirement",
-                Loc.T(blocking.data.businessName), Loc.Customers(blocking.FirstTarget));
+                Loc.T(blocking.data.businessName), Loc.Customers(blocking.OpensNextAt));
 
         _unlock.gameObject.SetActive(blocking == null);
         _unlock.interactable = _branch.branchMoney >= _state.data.unlockCost;

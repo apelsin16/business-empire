@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: FunPark
   m_EditorClassIdentifier: 
   businessName: fun_park
-  baseIncome: 53000
+  baseIncome: 20000
   customerCost: 86000000
   customerCostGrowth: 1.2
   targets: 0a000000140000002300000032000000
   cycleTime: 18
   unlockCost: 240000000
-  cashRegisterMax: 5300000
+  cashRegisterMax: 2000000
   managerHireCost: 1500000
   collectionCostPercent: 0.05

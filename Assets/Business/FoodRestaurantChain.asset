@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: FoodRestaurantChain
   m_EditorClassIdentifier: 
   businessName: food_restaurant_chain
-  baseIncome: 12000
+  baseIncome: 4500
   customerCost: 70000000
   customerCostGrowth: 1.2
   targets: 0a000000140000002300000032000000
   cycleTime: 5
   unlockCost: 200000000
-  cashRegisterMax: 1200000
+  cashRegisterMax: 450000
   managerHireCost: 1200000
   collectionCostPercent: 0.05

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: LogisticTruck
   m_EditorClassIdentifier: 
   businessName: logistic_truck
-  baseIncome: 360
+  baseIncome: 300
   customerCost: 6000
   customerCostGrowth: 1.08
-  targets: 14000000320000006400000096000000
+  targets: 140000003c0000006400000096000000
   cycleTime: 15
   unlockCost: 20000
-  cashRegisterMax: 36000
+  cashRegisterMax: 30000
   managerHireCost: 7500
   collectionCostPercent: 0.05

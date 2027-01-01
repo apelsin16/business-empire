@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: BeautySpa
   m_EditorClassIdentifier: 
   businessName: beauty_spa
-  baseIncome: 600
+  baseIncome: 500
   customerCost: 7500
   customerCostGrowth: 1.08
-  targets: 14000000320000006400000096000000
+  targets: 140000003c0000006400000096000000
   cycleTime: 20
   unlockCost: 25000
-  cashRegisterMax: 60000
+  cashRegisterMax: 50000
   managerHireCost: 9400
   collectionCostPercent: 0.05

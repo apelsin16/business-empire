@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: FunConcert
   m_EditorClassIdentifier: 
   businessName: fun_concert
-  baseIncome: 5300
+  baseIncome: 3100
   customerCost: 730000
   customerCostGrowth: 1.12
-  targets: 0a000000190000003200000064000000
+  targets: 14000000320000004b00000064000000
   cycleTime: 18
   unlockCost: 2400000
-  cashRegisterMax: 530000
+  cashRegisterMax: 310000
   managerHireCost: 120000
   collectionCostPercent: 0.05

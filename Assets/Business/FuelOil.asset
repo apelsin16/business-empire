@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: FuelOil
   m_EditorClassIdentifier: 
   businessName: fuel_oil
-  baseIncome: 29000
+  baseIncome: 11000
   customerCost: 84000000
   customerCostGrowth: 1.2
   targets: 0a000000140000002300000032000000
   cycleTime: 10
   unlockCost: 240000000
-  cashRegisterMax: 2900000
+  cashRegisterMax: 1100000
   managerHireCost: 1400000
   collectionCostPercent: 0.05

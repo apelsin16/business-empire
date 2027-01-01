@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: BeautySpaHotelChain
   m_EditorClassIdentifier: 
   businessName: beauty_spa_hotel_chain
-  baseIncome: 60000
+  baseIncome: 22000
   customerCost: 88000000
   customerCostGrowth: 1.2
   targets: 0a000000140000002300000032000000
   cycleTime: 20
   unlockCost: 250000000
-  cashRegisterMax: 6000000
+  cashRegisterMax: 2200000
   managerHireCost: 1500000
   collectionCostPercent: 0.05
