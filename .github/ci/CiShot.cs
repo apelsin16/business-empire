@@ -96,6 +96,7 @@ public class CiShot : MonoBehaviour
             Tab(MainUI.FINANCES_SCREEN); yield return See("11_" + l); Tab(MainUI.BUSINESS_SCREEN); yield return null;
         }
         Language.Choose("uk"); yield return new WaitForSecondsRealtime(1); Main.Rebuild(); yield return null;
+        food.Expenses.Init(null); gm.NextPayday = GameManager.Now - 3600; gm.PretendClosed(3); yield return See("12_offline");
         SaveSystem.Save(); Application.Quit();
     }
 }
