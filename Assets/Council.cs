@@ -77,7 +77,7 @@ public struct FactionVote
 // Нічого не знає про UI та рахунки гравця
 public class Council
 {
-    public const int SESSIONS    = Elections.MANDATE_DAYS; // одна на день
+    public const int SESSIONS    = 3; // рівномірно за мандат
     public const int AREAS       = 3;
     public const int STEP        = 5;   // крок повзунків, %
     public const int PROJECT     = 300; // ціна проєкту в одиницях виборчого фонду
@@ -91,7 +91,7 @@ public class Council
 
     public static readonly int[] Shares = { 0, 10, 30 }; // відсоток проєкту «на депутатів»
 
-    private const long DAY = 24 * 3600;
+    private const long GAP = Elections.MANDATE_DAYS * 24 * 3600 / SESSIONS; // між сесіями
     private const int  BUDGET       = 100;
     private const int  START_MIN    = 51;
     private const int  START_MAX    = 60;
@@ -166,8 +166,8 @@ public class Council
         };
     }
 
-    // Коли можна відкрити наступну сесію: раз на день, пропущені дні не згорають
-    public long NextAt => S.mandate - (SESSIONS - S.held) * DAY;
+    // Коли можна відкрити наступну сесію: раз на 8 годин, пропущені не згорають
+    public long NextAt => S.mandate - (SESSIONS - S.held) * GAP;
 
     public bool HasMoreSessions(Elections elections) =>
         elections.HasMandate && S.mandate == elections.State.mandateUntil && S.held < SESSIONS;
