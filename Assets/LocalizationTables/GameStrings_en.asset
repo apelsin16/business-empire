@@ -3095,7 +3095,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000344067
-    m_Localized: "Paid automatically in {0}, with profit tax"
+    m_Localized: "In {0}, with profit tax"
     m_Metadata:
       m_Items: []
   - m_Id: 9100000348163
