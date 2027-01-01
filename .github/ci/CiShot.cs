@@ -75,7 +75,7 @@ public class CiShot : MonoBehaviour
         Tab(3); SettingsPopup.Show(); gm.branches[1].isUnlocked = true; gm.NotifyBusinessesChanged();
         yield return Wait(2); Want(false, "settings are open"); Tap(Loc.T("close")); yield return Wait(2); Want(true, "settings closed, finds tab");
         Popup("ElectionPopup"); yield return See("01_poor"); Tap(T("call_save")); yield return Wait(2); Want(false, "collecting"); yield return See("02_exchange");
-        Tab(0); yield return Wait(1); yield return See("02_banner");
+        Tab(0); gm.SetCurrentBranch(gm.branches[0]); Main.Rebuild(); yield return Wait(1); yield return See("02_banner");
         Press(GameObject.Find("Elections").GetComponent<Button>(), "banner"); yield return null; Want(false, "lobby"); GameObject.Find("ElectionScreen").GetComponentInChildren<ScrollRect>().verticalNormalizedPosition = .4f; yield return See("02_lobby_poor");
         ByText(T("call_save")).onClick.Invoke(); yield return Wait(1); if (ElectionScreenUI.IsOpen) Debug.Log("CISTATE Exception screen still open");
         gm.branches[0].AddMoney(2e7); Tap(Loc.T("own_withdraw")); yield return null;
