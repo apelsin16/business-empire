@@ -661,7 +661,11 @@
   },
   {
    "key": "call_save",
-   "text": "Ja, ich spare darauf"
+   "text": "Ja, Dollar besorgen"
+  },
+  {
+   "key": "call_missing",
+   "text": "Für die Wahlkampfkasse fehlen {0}. Heben Sie Geld von einer Branche ab und tauschen Sie es in Dollar."
   },
   {
    "key": "call_no",

@@ -661,7 +661,11 @@
   },
   {
    "key": "call_save",
-   "text": "Yes, I will save up"
+   "text": "Yes, get dollars"
+  },
+  {
+   "key": "call_missing",
+   "text": "The campaign fund is {0} short. Withdraw money from a branch and exchange it for dollars."
   },
   {
    "key": "call_no",

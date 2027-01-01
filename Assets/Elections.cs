@@ -173,6 +173,11 @@ public class Elections
         State.collecting  = join && dollars < MinFund(level);
     }
 
+    // Скільки доларів ще бракує тому, хто погодився й збирає на фонд; 0: не збирає або вже назбирав
+    public double Missing(int branches, double dollars, long now) =>
+        State.collecting && CanRun(branches, now) && State.calledLevel == LevelFor(branches)
+            ? Math.Max(0, MinFund(State.calledLevel) - dollars) : 0;
+
     public int BrokenPromises => State.promises.Count - State.kept.Count;
 
     // work: що додала чи забрала робота на сесіях минулого мандата

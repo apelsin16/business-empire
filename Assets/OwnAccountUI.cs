@@ -9,6 +9,7 @@ public class OwnAccountUI : MonoBehaviour
 
     private Branch[] _branches;
     private List<GameButton> _shareButtons;
+    private TMP_Text _goal; // на що гравець збирає долари
     private TMP_Text _hryvnias;
     private TMP_Text _dollars;
     private GameButton _fromButton;
@@ -49,6 +50,8 @@ public class OwnAccountUI : MonoBehaviour
     void Build()
     {
         UIFactory.Title(transform, 41).text = Loc.T("own_title");
+        _goal = UIFactory.Text(transform, 32);
+        _goal.color = Theme.Accent;
         _dollars  = UIFactory.Pair(transform, 38, Loc.T("own_dollars"), true);
         _dollars.color = Theme.Positive;
         _hryvnias = UIFactory.Pair(transform, 34, Loc.T("own_hryvnias"), true);
@@ -85,6 +88,10 @@ public class OwnAccountUI : MonoBehaviour
         var gm = GameManager.Instance;
         _dollars.text  = Loc.Dollars(gm.dollars);
         _hryvnias.text = Loc.Money(gm.personalMoney);
+
+        double missing = gm.Elections.Missing(gm.OpenBranchCount, gm.dollars, GameManager.Now);
+        _goal.gameObject.SetActive(missing > 0);
+        if (missing > 0) _goal.text = ElectionTexts.T("call_missing", Loc.Dollars(missing));
 
         UIFactory.SetLabel(_fromButton, $"<size=80%>{Loc.T("transfer_from")}</size>\n{_branches[_from].GetLocalizedName()}");
         FinancesScreenUI.ShowShare(_shareButtons, _share);

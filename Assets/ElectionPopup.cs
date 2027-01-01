@@ -49,10 +49,10 @@ public static class ElectionPopup
         // Гроші могли змінитися, поки вікно було відкрите, тож дивимося на них ще раз
         var join = UIFactory.Button(panel, () =>
         {
-            bool canStart = gm.dollars >= Elections.MinFund(level);
-            gm.AnswerElectionCall(true);
             Object.Destroy(root);
-            if (canStart) ElectionScreenUI.Open();
+            if (gm.dollars < Elections.MinFund(level)) { GetDollars(); return; }
+            gm.AnswerElectionCall(true);
+            ElectionScreenUI.Open();
         });
         join.SetFont(Theme.Bold, 38);
         UIFactory.SetLabel(join, T(rich ? "call_join" : "call_save"));
@@ -65,6 +65,13 @@ public static class ElectionPopup
         later.SetStyle(Theme.Quiet);
         UIFactory.SetLabel(later, T(ready ? "call_later" : "call_no"));
         Line(panel, T("call_hint"), Theme.Muted, 28);
+    }
+
+    // Гравець хоче на вибори, та доларів бракує: веде до обміну, а коли назбирає, вікно покличе саме
+    public static void GetDollars()
+    {
+        GameManager.Instance.AnswerElectionCall(true);
+        Object.FindFirstObjectByType<MainUI>().ShowExchange();
     }
 
     static string T(string key) => ElectionTexts.T(key);
