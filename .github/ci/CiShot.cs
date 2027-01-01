@@ -74,9 +74,12 @@ public class CiShot : MonoBehaviour
         gm.StartWith(gm.branches[0]); Main.Rebuild(); yield return Wait(2); Want(false, "one branch");
         Tab(3); SettingsPopup.Show(); gm.branches[1].isUnlocked = true; gm.NotifyBusinessesChanged();
         yield return Wait(2); Want(false, "settings are open"); Tap(Loc.T("close")); yield return Wait(2); Want(true, "settings closed, finds tab");
-        Popup("ElectionPopup"); yield return See("01_poor"); Tap(T("call_save")); yield return Wait(2); Want(false, "collecting");
-        Tab(0); yield return Wait(1); yield return See("02_collecting");
-        gm.AddDollars(2e5); yield return Wait(2); Want(true, "fund saved"); Popup("ElectionPopup"); yield return See("03_ready");
+        Popup("ElectionPopup"); yield return See("01_poor"); Tap(T("call_save")); yield return Wait(2); Want(false, "collecting"); yield return See("02_exchange");
+        Tab(0); yield return Wait(1); yield return See("02_banner");
+        Press(GameObject.Find("Elections").GetComponent<Button>(), "banner"); yield return null; Want(false, "lobby"); GameObject.Find("ElectionScreen").GetComponentInChildren<ScrollRect>().verticalNormalizedPosition = .4f; yield return See("02_lobby_poor");
+        ByText(T("call_save")).onClick.Invoke(); yield return Wait(1); if (ElectionScreenUI.IsOpen) Debug.Log("CISTATE Exception screen still open");
+        gm.branches[0].AddMoney(2e7); Tap(Loc.T("own_withdraw")); yield return null;
+        FindObjectsOfType<Button>().First(b => b.GetComponentsInChildren<TMP_Text>().Any(t => t.text.Contains(Loc.T("own_rate", Loc.Money(OwnAccount.DOLLAR_RATE))))).onClick.Invoke(); yield return Wait(2); Want(true, "fund saved"); Popup("ElectionPopup"); yield return See("03_ready");
         Tap(T("call_join")); yield return Wait(2); Want(false, "joined"); if (!ElectionScreenUI.IsOpen) Debug.Log("CISTATE Exception screen not open"); yield return See("04_screen");
         Press(GameObject.Find("ElectionScreen").GetComponentsInChildren<Button>().First(b => b.name == "Close"), "close"); yield return Wait(2); Want(false, "screen closed");
         foreach (var l in new[] { "de", "en", "uk" })
