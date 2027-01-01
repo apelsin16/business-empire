@@ -1197,7 +1197,7 @@
   },
   {
    "key": "won_text",
-   "text": "You got {0}%. The mandate lasts {1} days."
+   "text": "You got {0}%. The mandate lasts a day, which is 5 years in the game."
   },
   {
    "key": "lost",

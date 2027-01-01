@@ -1197,7 +1197,7 @@
   },
   {
    "key": "won_text",
-   "text": "Sie haben {0}%. Das Mandat gilt {1} Tage."
+   "text": "Sie haben {0}%. Das Mandat gilt einen Tag, das sind 5 Jahre im Spiel."
   },
   {
    "key": "lost",

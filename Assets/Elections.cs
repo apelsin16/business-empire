@@ -66,7 +66,7 @@ public class Elections
     public const int  LEVELS        = 4;
     public const int  DAYS          = 10;
     public const int  QUIZ_SECONDS  = 15;
-    public const int  MANDATE_DAYS  = 3;
+    public const int  MANDATE_DAYS  = 1; // доба в грі = 5 років, як строк ради
     public const int  WHEAT_GAIN    = 12;
     public const int  WHEAT_SCANDAL = 15;
     public const int  YARD_PROMISE  = 4;
@@ -90,9 +90,9 @@ public class Elections
     // Скільки відкритих гілок відкриває шлях до ради
     public static readonly int[] Branches = { 2, 4, 7, 10 };
 
-    // Ціна одиниці фонду в доларах. Звичайний фонд у 100 одиниць коштує близько 5% наступної гілки,
+    // Ціна одиниці фонду в доларах. Звичайний фонд у 100 одиниць коштує близько 2% наступної гілки,
     // тож кожна рада в десятки разів дорожча за попередню
-    private static readonly double[] Units = { 1.5e3, 150e3, 15e6, 150e6 };
+    private static readonly double[] Units = { 500, 50e3, 5e6, 50e6 };
 
     // Скромний, звичайний і щедрий фонд
     public static readonly int[] Funds = { 60, 100, 160 };
