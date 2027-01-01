@@ -2859,7 +2859,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000102403
-    m_Localized: "Monatsanfang"
+    m_Localized: "Anfang"
     m_Metadata:
       m_Items: []
   - m_Id: 9100000106499
@@ -2967,7 +2967,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000212995
-    m_Localized: "Miete {0} im Monat. Rechnet sich in {1}"
+    m_Localized: "Miete {0}/Mon. Rechnet sich in {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 9100000217091
@@ -3072,6 +3072,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9100000319491
     m_Localized: "Reparatur der Ausstattung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000323587
+    m_Localized: "{0} Min."
     m_Metadata:
       m_Items: []
   references:

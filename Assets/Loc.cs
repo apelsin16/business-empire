@@ -23,11 +23,12 @@ public static class Loc
         return T(key + "_" + form, count);
     }
 
-    // Час, що лишився: "2 дн 5 год" або "1 год 20 хв"
+    // Час, що лишився: "2 дн 5 год", "1 год 20 хв" або "20 хв"
     public static string Duration(long seconds)
     {
         long minutes = System.Math.Max(1, (seconds + 59) / 60);
         long hours   = minutes / 60;
+        if (hours == 0) return T("duration_minutes", minutes);
         return hours >= 24
             ? T("duration_days", hours / 24, hours % 24)
             : T("duration_hours", hours, minutes % 60);

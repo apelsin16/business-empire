@@ -28,7 +28,7 @@ public class ExpensesPopup : MonoBehaviour
     {
         var panel = UIFactory.PopupFitted("ExpensesPopup", out var root);
         if (panel == null) return;
-        panel.sizeDelta = new Vector2(900, 0); // ширше за звичайне вікно: назва, сума й кнопка в одному рядку
+        panel.sizeDelta = new Vector2(840, 0); // ширше за звичайне вікно: назва, сума й кнопка в одному рядку
         panel.GetComponent<VerticalLayoutGroup>().spacing = 16;
         var popup = root.AddComponent<ExpensesPopup>();
         popup._branch = branch;

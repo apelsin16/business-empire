@@ -2859,7 +2859,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000102403
-    m_Localized: "Start of the month"
+    m_Localized: "Start"
     m_Metadata:
       m_Items: []
   - m_Id: 9100000106499
@@ -2967,7 +2967,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000212995
-    m_Localized: "Rent {0} a month. Pays off in {1}"
+    m_Localized: "Rent {0}/mo. Pays off in {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 9100000217091
@@ -3072,6 +3072,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9100000319491
     m_Localized: "Equipment repairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000323587
+    m_Localized: "{0} min"
     m_Metadata:
       m_Items: []
   references:

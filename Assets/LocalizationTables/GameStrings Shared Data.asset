@@ -3071,6 +3071,10 @@ MonoBehaviour:
     m_Key: expense_upkeep_entertainment
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000323587
+    m_Key: duration_minutes
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
