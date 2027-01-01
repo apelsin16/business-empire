@@ -576,7 +576,7 @@ public class GameManager : MonoBehaviour
         branch.isUnlocked  = true;
         branch.branchMoney = INHERITANCE;
         MonthStart = Now;
-        NextPayday = Now + Expenses.FIRST_MONTH;
+        NextPayday = Now + Expenses.MONTH;
         MonthsPassed = 0;
         Events.StartOver(Now, InspectionGap); // відлік подій іде від цієї миті, а не від запуску гри
         SetCurrentBranch(branch);

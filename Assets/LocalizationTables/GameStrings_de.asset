@@ -3102,6 +3102,18 @@ MonoBehaviour:
     m_Localized: "Die Branche schuldet {0} f\u00fcr Rechnungen und Steuern. Lass ihr das Geld."
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000352259
+    m_Localized: "{0} Jahr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000356355
+    m_Localized: "{0} Jahre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000360451
+    m_Localized: "{0} Jahre"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

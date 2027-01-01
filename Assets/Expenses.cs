@@ -24,10 +24,12 @@ public class Expenses
     public const int  QUARTER     = 3;           // місяців
     public const int  YEAR        = 12;
     public const double MEDIUM_INCOME = 40e6;    // з такою виручкою за рік податок на прибуток платять щокварталу
-    public const long MONTH         = 2 * 3600;  // рік триває добу. Решта чисел підлаштовується сама
-    public const long FIRST_MONTH   = 20 * 60;   // щоб перший розрахунок гравець побачив одразу
+    private const long DAY          = 24 * 3600;
+    private const int  YEARS_A_DAY  = 5;         // справжня доба = 5 років гри, строк між виборами
+    public const long MONTH         = DAY / (YEARS_A_DAY * YEAR); // 24 хвилини. Решта чисел підлаштовується сама
     public const double DEBT_GROWTH = 1 + 0.025 * MONTH / 3600; // борг за кожен місяць: 2,5% за годину
-    private const double BUYOUT_MONTHS = 24 * 3600.0 / MONTH; // доба: за стільки місяців окупиться викуп бізнесу, що досяг третьої цілі
+    private const long MAX_GROWTH_MONTHS = 4 * 3600 / MONTH; // без гравця борг росте не довше, ніж копиться дохід
+    private const double BUYOUT_MONTHS = (double)DAY / MONTH; // за стільки місяців окупиться викуп бізнесу, що досяг третьої цілі
 
     private static readonly double[] Shares = { 0.07, 0.03, 0.07, 0.04, 0.08, 0.015, 0.18 }; // остання частка від прибутку, а не від виручки
 
@@ -114,9 +116,10 @@ public class Expenses
         State.lastIncome = State.income;
         State.lastCost   = Bill;
         State.income     = 0;
+        double growth = Math.Pow(DEBT_GROWTH, Math.Min(to - from, MAX_GROWTH_MONTHS));
         for (int i = 0; i < COUNT; i++)
         {
-            State.debt[i] *= DEBT_GROWTH;
+            State.debt[i] *= growth;
             if (i == (int)Expense.Profit && !taxDue) continue; // ще набігає
             State.debt[i] += State.bill[i];
             State.bill[i]  = 0;

@@ -3102,6 +3102,18 @@ MonoBehaviour:
     m_Localized: "The branch owes {0} for bills and taxes. Leave it that money."
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000352259
+    m_Localized: "{0} year"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000356355
+    m_Localized: "{0} years"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000360451
+    m_Localized: "{0} years"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
