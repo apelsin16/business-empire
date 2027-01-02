@@ -1,0 +1,98 @@
+using System.Collections;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+// Лише для пробної збірки: проходить екранами й робить знімки
+public class CiShot : MonoBehaviour
+{
+    static string Arg(string name)
+    {
+        var a = System.Environment.GetCommandLineArgs();
+        int i = System.Array.IndexOf(a, name);
+        return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Run()
+    {
+        if (Arg("-shots") == null) return;
+        var o = new GameObject("CiShot");
+        DontDestroyOnLoad(o);
+        o.AddComponent<CiShot>();
+    }
+
+    IEnumerator Shot(string name)
+    {
+        yield return new WaitForSecondsRealtime(0.7f);
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot(Arg("-shots") + "/" + name + ".png");
+        yield return new WaitForSecondsRealtime(0.7f);
+    }
+
+    // Справжній дотик через EventSystem: що під пальцем, те й отримує подію
+    static bool Press(Button b, string what)
+    {
+        if (b == null) { Debug.Log("CISTATE Exception no button " + what); return false; }
+        var es = UnityEngine.EventSystems.EventSystem.current;
+        var c = new Vector3[4];
+        ((RectTransform)b.transform).GetWorldCorners(c);
+        var e = new UnityEngine.EventSystems.PointerEventData(es) { position = (c[0] + c[2]) / 2 };
+        var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+        es.RaycastAll(e, hits);
+        var got = hits.Count == 0 ? null : hits[0].gameObject.GetComponentInParent<Button>();
+        if (got != b) Debug.Log($"CISTATE Exception {what} covered by {(hits.Count == 0 ? "nothing" : hits[0].gameObject.name)}");
+        b.onClick.Invoke();
+        return true;
+    }
+    static Button ByText(string text) => FindObjectsOfType<Button>()
+        .LastOrDefault(b => b.GetComponentsInChildren<TMP_Text>().Any(t => t.text == text));
+    static void Tap(string text) => Press(ByText(text), text);
+    static void Tab(int i) => Press(FindObjectOfType<BottomNavUI>().GetComponentsInChildren<Button>()[i], "nav" + i);
+    static ScrollRect List() => FindObjectsOfType<ScrollRect>().First(x => x.vertical && x.isActiveAndEnabled);
+    static MainUI Main => FindObjectOfType<MainUI>();
+    static void Look(string when)
+    {
+        var gm = GameManager.Instance;
+        Debug.Log($"CISTATE {when}: open {gm.OpenBranchCount} sales {gm.Sale.State.sales} exp {gm.Sale.State.experience} fund {gm.Sale.State.fund} dollars {gm.dollars} mandate {gm.Elections.HasMandate}");
+        foreach (var t in FindObjectsOfType<TMP_Text>()) if (t.isTextOverflowing || t.preferredWidth > t.rectTransform.rect.width + 1 && t.textWrappingMode == TextWrappingModes.NoWrap && !t.enableAutoSizing) Debug.Log($"CISTATE overflow {when}: {t.text}");
+    }
+    IEnumerator See(string name) { yield return null; Look(name); yield return Shot(name); }
+    static void Popup(string name) { var p = (RectTransform)GameObject.Find(name).transform.GetChild(0); Debug.Log($"CISTATE popup {name} height {p.rect.height:0} of {((RectTransform)p.parent).rect.height:0}"); }
+    static Button In(int card, string name) => FindObjectsOfType<BusinessCard>().OrderBy(c => c.transform.GetSiblingIndex()).ElementAt(card).GetComponentsInChildren<Button>().First(b => b.name == name);
+    static Button Bills() => FindObjectOfType<ExpensesUI>().GetComponentInChildren<Button>();
+    static void Month(double part) { var gm = GameManager.Instance; gm.MonthStart = GameManager.Now - (long)(Expenses.MONTH * part); gm.NextPayday = gm.MonthStart + Expenses.MONTH; }
+
+    IEnumerator Start()
+    {
+        yield return new WaitForSecondsRealtime(4);
+        var gm = GameManager.Instance;
+        if (Arg("-play") == null)
+        {
+            Debug.Log($"CISTATE loaded debt {gm.branches[0].Expenses.TotalDebt} bill {gm.branches[0].Expenses.Bill} owns {gm.branches[0].Businesses[0].ownsPremises} month {gm.MonthPart}");
+            yield return See("z_loaded"); Application.Quit(); yield break;
+        }
+        Language.Choose("uk"); yield return new WaitForSecondsRealtime(1);
+        var food = gm.branches.First(b => b.data.branchNameKey == "branch_food");
+        gm.StartWith(food); Main.Rebuild(); yield return new WaitForSecondsRealtime(1);
+        var tutorial = FindObjectOfType<Tutorial>();
+        for (int i = 0; i < 4; i++) { ByText($"{Loc.T("tutorial_next")} {i + 1}/9").onClick.Invoke(); yield return null; }
+        yield return See("01_tutorial"); Destroy(tutorial.gameObject); gm.FinishTutorial(); yield return null;
+        var bs = food.Businesses; int[] n = { 120, 100, 50, 20 };
+        void Grow(int open) { for (int k = 0; k < open; k++) { bs[k].isUnlocked = true; bs[k].customers = n[k]; bs[k].hasManager = true; bs[k].ownsPremises = k < 3; } gm.NotifyBusinessesChanged(); }
+        void Fill(double x) { food.Expenses.Init(null); food.branchMoney = 0; food.AddRevenue(x); gm.MonthsPassed = 1; Month(.4); gm.NotifyBusinessesChanged(); Debug.Log($"CISTATE margin {food.Margin} {food.ActualMargin} free {food.FreeMoney} owed {food.Expenses.Owed} money {food.branchMoney}"); }
+        Grow(1); Fill(1e5); yield return See("02_small"); Press(Bills(), "bills"); yield return null; Popup("ExpensesPopup"); yield return See("03_small_popup"); Tap(Loc.T("close")); yield return null;
+        Grow(4); Fill(5e7); Main.Rebuild(); yield return null; yield return See("04_full");
+        foreach (var l in new[] { "uk", "de", "en" })
+        {
+            Language.Choose(l); yield return new WaitForSecondsRealtime(1); gm.SetCurrentBranch(food); Fill(5e7); Main.Rebuild(); yield return null; yield return null; yield return See("05_" + l);
+            Press(Bills(), "bills"); yield return null; Popup("ExpensesPopup"); yield return See("06_popup_" + l); Tap(Loc.T("close")); yield return null;
+            Tab(MainUI.FINANCES_SCREEN); yield return See("07_finances_" + l); Tab(MainUI.BUSINESS_SCREEN); yield return null;
+        }
+        Language.Choose("uk"); yield return new WaitForSecondsRealtime(1); Main.Rebuild(); yield return null;
+        gm.Withdraw(food, food.FreeMoney); gm.FinishMonth(); yield return new WaitForSecondsRealtime(1.5f); yield return See("08_after_month");
+        Debug.Log($"CISTATE after month debt {food.Expenses.TotalDebt} money {food.branchMoney} own {gm.personalMoney}");
+        SaveSystem.Save(); Application.Quit();
+    }
+}
