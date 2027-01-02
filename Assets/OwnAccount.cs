@@ -4,7 +4,7 @@ using System;
 // а потім обмінюють на долари: за них відкривають нові гілки
 public static class OwnAccount
 {
-    public const double INCOME_TAX   = 0.18; // ПДФО
+    public const double INCOME_TAX   = 0.05; // ПДФО з дивідендів: податок на прибуток фірма вже сплатила
     public const double MILITARY_TAX = 0.05; // військовий збір
     public const double TAXES        = INCOME_TAX + MILITARY_TAX;
     public const double DOLLAR_RATE  = 45;   // гривень за долар

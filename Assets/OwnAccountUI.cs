@@ -17,6 +17,7 @@ public class OwnAccountUI : MonoBehaviour
     private TMP_Text _incomeTaxText;
     private TMP_Text _militaryTaxText;
     private TMP_Text _receivedText;
+    private TMP_Text _owed; // гілка лишиться без грошей на рахунки й податки
     private GameButton _withdraw;
     private GameButton _exchange;
 
@@ -66,6 +67,9 @@ public class OwnAccountUI : MonoBehaviour
         _receivedText    = UIFactory.Pair(transform, 38, Loc.T("own_received"), true);
         _receivedText.color = Theme.Positive;
 
+        _owed = UIFactory.Text(transform, 30);
+        _owed.color = Theme.Alert;
+
         _withdraw = UIFactory.Button(transform, () => GameManager.Instance.Withdraw(_branches[_from], Amount));
         _withdraw.SetFont(Theme.Bold, 38);
         UIFactory.SetLabel(_withdraw, Loc.T("own_withdraw"));
@@ -102,6 +106,11 @@ public class OwnAccountUI : MonoBehaviour
         _militaryTaxText.text = "-" + Loc.Money(OwnAccount.GetMilitaryTax(amount));
         _receivedText.text    = Loc.Money(OwnAccount.GetReceived(amount));
         _withdraw.interactable = amount > 0;
+
+        double owed = _branches[_from].Expenses.Owed;
+        bool lacking = amount > 0 && _branches[_from].branchMoney - amount < owed;
+        _owed.gameObject.SetActive(lacking);
+        if (lacking) _owed.text = Loc.T("own_owed", Loc.Money(owed));
 
         UIFactory.SetLabel(_exchange, $"{Loc.T("own_exchange", Loc.Dollars(gm.personalMoney / OwnAccount.DOLLAR_RATE))}" +
             $"\n<size=80%>{Loc.T("own_rate", Loc.Money(OwnAccount.DOLLAR_RATE))}</size>");

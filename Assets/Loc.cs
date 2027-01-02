@@ -14,6 +14,9 @@ public static class Loc
     // "1 місяць", "3 місяці", "20 місяців"
     public static string Months(int count) => Plural("months", count);
 
+    // Довгий строк у роках: "7 місяців", але "5 років"
+    public static string Term(int months) => months < 24 ? Months(months) : Plural("years", (months + 6) / 12);
+
     static string Plural(string key, int count)
     {
         int tens = count % 100, ones = count % 10;

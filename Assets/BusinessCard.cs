@@ -354,7 +354,7 @@ public class BusinessCard : MonoBehaviour
         if (!_premises.gameObject.activeSelf) return;
         double cost = _state.PremisesCost;
         UIFactory.SetLabel(_premises, $"{Loc.T("premises_buy", Loc.Money(cost))}\n<size=85%>"
-            + Loc.T("premises_payback", Loc.Money(_state.MonthlyRent), Loc.Months(_state.PremisesPayback)) + "</size>");
+            + Loc.T("premises_payback", Loc.Money(_state.MonthlyRent), Loc.Term(_state.PremisesPayback)) + "</size>");
         _premises.interactable = _branch.branchMoney >= cost;
     }
 

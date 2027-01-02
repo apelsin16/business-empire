@@ -1,7 +1,7 @@
 using System;
 
-// За що гілка платить наприкінці місяця. Номер зберігається, тож нові лише в кінець
-public enum Expense { Wages, Power, Supplies, Upkeep, Rent, Tax }
+// За що платить гілка: усе щомісяця, крім податку на прибуток. Номер зберігається, тож нові лише в кінець
+public enum Expense { Wages, Power, Supplies, Upkeep, Rent, Tax, Profit }
 
 // Рахунки гілки, які треба пам'ятати між запусками
 [Serializable]
@@ -12,21 +12,29 @@ public class ExpensesState
     public double income;     // виручка цього місяця
     public double lastIncome; // і минулого
     public double lastCost;
+    public double yearIncome; // виручка від початку року
+    public double lastYearIncome;
 }
 
 // Витрати гілки. Це частка виручки, тому рахунок ніколи не більший за зароблене. Нічого не знає про UI
 public class Expenses
 {
-    public const int  COUNT         = 6;
-    public const long MONTH         = 4 * 3600;  // стільки ж триває офлайн-дохід
-    public const long FIRST_MONTH   = 20 * 60;   // щоб перший розрахунок гравець побачив одразу
-    public const double DEBT_GROWTH = 1.1;       // борг за кожен місяць
-    private const double BUYOUT_MONTHS = 6;      // за стільки місяців окупиться викуп бізнесу, що досяг третьої цілі
+    public const int  COUNT         = 7;
+    private const int MONTHLY     = (int)Expense.Profit; // решта пунктів списується щомісяця
+    public const int  QUARTER     = 3;           // місяців
+    public const int  YEAR        = 12;
+    public const double MEDIUM_INCOME = 40e6;    // з такою виручкою за рік податок на прибуток платять щокварталу
+    private const long DAY          = 24 * 3600;
+    private const int  YEARS_A_DAY  = 5;         // справжня доба = 5 років гри, строк між виборами
+    public const long MONTH         = DAY / (YEARS_A_DAY * YEAR); // 24 хвилини. Решта чисел підлаштовується сама
+    public const double DEBT_GROWTH = 1 + 0.025 * MONTH / 3600; // борг за кожен місяць: 2,5% за годину
+    private const long MAX_GROWTH_MONTHS = 4 * 3600 / MONTH; // без гравця борг росте не довше, ніж копиться дохід
+    private const double BUYOUT_MONTHS = (double)DAY / MONTH; // за стільки місяців окупиться викуп бізнесу, що досяг третьої цілі
 
-    private static readonly double[] Shares = { 0.07, 0.03, 0.07, 0.04, 0.08, 0.015 };
+    private static readonly double[] Shares = { 0.07, 0.03, 0.07, 0.04, 0.08, 0.015, 0.18 }; // остання частка від прибутку, а не від виручки
 
     // Що лишається від доходу, поки за це винні
-    private static readonly double[] WorkFactors = { 0.5, 0.7, 0.7, 0.8, 1, 1 };
+    private static readonly double[] WorkFactors = { 0.5, 0.7, 0.7, 0.8, 1, 1, 1 };
 
     public static double Share(Expense expense)      => Shares[(int)expense];
     public static double WorkFactorOf(Expense expense) => WorkFactors[(int)expense];
@@ -46,13 +54,32 @@ public class Expenses
     public ExpensesState State { get; private set; } = new ExpensesState();
 
     public void Init(ExpensesState state) =>
-        State = state?.bill != null && state.debt != null && state.bill.Length == COUNT && state.debt.Length == COUNT
-            ? state : new ExpensesState();
+        State = state?.bill != null && state.debt != null ? Resize(state) : new ExpensesState();
 
-    public double Bill      => Sum(State.bill);
-    public double TotalDebt => Sum(State.debt);
-    public double Due       => Bill + TotalDebt;
-    public bool   HasDebt   => TotalDebt > 0;
+    // У старих збереженнях менше пунктів
+    static ExpensesState Resize(ExpensesState state)
+    {
+        Array.Resize(ref state.bill, COUNT);
+        Array.Resize(ref state.debt, COUNT);
+        return state;
+    }
+
+    public double Bill        => Sum(State.bill, MONTHLY); // цього місяця, без податку на прибуток
+    public double ProfitTax   => State.bill[(int)Expense.Profit]; // набігло від останньої сплати
+    public double MonthlyDebt => Sum(State.debt, MONTHLY);
+    public double TotalDebt   => Sum(State.debt, COUNT);
+    public double Owed        => Bill + ProfitTax + TotalDebt;
+    public bool   HasDebt     => TotalDebt > 0;
+
+    // Мала гілка платить податок на прибуток раз на рік, середня щокварталу
+    public bool IsMedium => Math.Max(State.yearIncome, State.lastYearIncome) > MEDIUM_INCOME;
+    private int TaxPeriod => IsMedium ? QUARTER : YEAR;
+
+    // month: скільки місяців минуло від початку гри. 1 = платити наприкінці цього місяця
+    public int MonthsToTax(int month) => TaxPeriod - month % TaxPeriod;
+
+    // Скільки спишеться наприкінці цього місяця
+    public double Due(int month) => Bill + TotalDebt + (MonthsToTax(month) == 1 ? ProfitTax : 0);
 
     public double WorkFactor
     {
@@ -69,32 +96,47 @@ public class Expenses
     public void Charge(double income, bool ownsPremises)
     {
         if (income <= 0) return;
-        State.income += income;
-        for (int i = 0; i < COUNT; i++)
-            if (i != (int)(ownsPremises ? Expense.Rent : Expense.Tax))
-                State.bill[i] += income * Shares[i];
+        State.income     += income;
+        State.yearIncome += income;
+        double profit = income;
+        for (int i = 0; i < MONTHLY; i++)
+        {
+            if (i == (int)(ownsPremises ? Expense.Rent : Expense.Tax)) continue;
+            State.bill[i] += income * Shares[i];
+            profit        -= income * Shares[i];
+        }
+        State.bill[(int)Expense.Profit] += profit * Share(Expense.Profit);
     }
 
-    // Кінець місяця: усе стає боргом, який гілка одразу гасить, якщо має гроші
-    public void CloseMonth()
+    // Кінець місяця: усе стає боргом, який гілка одразу гасить, якщо має гроші.
+    // from, to: скільки місяців минуло до розрахунку й після. Без гравця їх могло минути кілька
+    public void CloseMonth(int from, int to)
     {
+        bool taxDue = to / TaxPeriod > from / TaxPeriod;
         State.lastIncome = State.income;
         State.lastCost   = Bill;
         State.income     = 0;
+        double growth = Math.Pow(DEBT_GROWTH, Math.Min(to - from, MAX_GROWTH_MONTHS));
         for (int i = 0; i < COUNT; i++)
         {
-            State.debt[i] = State.debt[i] * DEBT_GROWTH + State.bill[i];
-            State.bill[i] = 0;
+            State.debt[i] *= growth;
+            if (i == (int)Expense.Profit && !taxDue) continue; // ще набігає
+            State.debt[i] += State.bill[i];
+            State.bill[i]  = 0;
         }
+        if (to / YEAR == from / YEAR) return;
+        State.lastYearIncome = State.yearIncome;
+        State.yearIncome     = 0;
     }
 
     public void Forgive(Expense expense) => State.debt[(int)expense] = 0;
+    public void ForgiveMonthly()         => Array.Clear(State.debt, 0, MONTHLY);
     public void ForgiveAll()             => Array.Clear(State.debt, 0, COUNT);
 
-    static double Sum(double[] values)
+    static double Sum(double[] values, int count)
     {
         double sum = 0;
-        foreach (double value in values) sum += value;
+        for (int i = 0; i < count; i++) sum += values[i];
         return sum;
     }
 }

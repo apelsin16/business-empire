@@ -1963,7 +1963,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9000001957888
-    m_Localized: "Income tax, {0:0}%"
+    m_Localized: "Dividend tax, {0:0}%"
     m_Metadata:
       m_Items: []
   - m_Id: 9000001961984
@@ -2975,7 +2975,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000221187
-    m_Localized: "A business doesn\u2019t only earn, it also spends: wages, power, supplies, repairs, rent. The month bar at the top shows when to pay. Save up towards the end of the month, or your income will drop."
+    m_Localized: "A business doesn\u2019t only earn, it also spends: wages, power, supplies, repairs, rent. Once a year, or every quarter for big branches, there is profit tax too. The month bar at the top shows when to pay. Save up towards the end of the month, or your income will drop."
     m_Metadata:
       m_Items: []
   - m_Id: 9100000225283
@@ -3076,6 +3076,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9100000323587
     m_Localized: "{0} min"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000327683
+    m_Localized: "Profit tax"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000331779
+    m_Localized: "{0:0}% of profit, due in {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000335875
+    m_Localized: "{0:0}% of profit, due this month"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000339971
+    m_Localized: "Profit tax is paid once a year, or every quarter once yearly revenue is over {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000344067
+    m_Localized: "In {0}, with profit tax"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000348163
+    m_Localized: "The branch owes {0} for bills and taxes. Leave it that money."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000352259
+    m_Localized: "{0} year"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000356355
+    m_Localized: "{0} years"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000360451
+    m_Localized: "{0} years"
     m_Metadata:
       m_Items: []
   references:

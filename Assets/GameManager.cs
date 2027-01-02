@@ -19,9 +19,9 @@ public class GameManager : MonoBehaviour
     public const double INHERITANCE = 10000;
 
     // Скільки доларів коштує друга, третя … дванадцята гілка, хоч би яку відкривали. Підібрано розрахунком: три гілки
-    // в перший день, далі нова що день-два, остання приблизно на 20-й день. Місячні витрати враховано
+    // в перший день, далі нова що день-два, остання приблизно на 20-й день. Місячні витрати й податок на прибуток враховано
     private static readonly double[] BranchCosts =
-        { 70e3, 2e6, 13e6, 200e6, 1.3e9, 5.5e9, 15e9, 35e9, 75e9, 120e9, 180e9 };
+        { 70e3, 2e6, 13e6, 180e6, 1.1e9, 4.8e9, 13e9, 30e9, 65e9, 105e9, 155e9 };
 
     public double NextBranchCost => BranchCosts[Math.Max(0, Math.Min(OpenBranchCount, BranchCosts.Length) - 1)];
 
@@ -54,6 +54,7 @@ public class GameManager : MonoBehaviour
     // Коли закінчиться місяць (unix), 0 = жодної гілки ще немає
     public long NextPayday { get; set; }
     public long MonthStart { get; set; }
+    public int MonthsPassed { get; set; } // від початку гри, рік має 12
     public long SecondsToPayday => Math.Max(0, NextPayday - Now);
 
     // Яка частина місяця минула, 0…1. Місяць спільний для всіх гілок
@@ -311,14 +312,17 @@ public class GameManager : MonoBehaviour
             NextPayday = now + Expenses.MONTH;
         }
         if (now < NextPayday) return null;
-        NextPayday += ((now - NextPayday) / Expenses.MONTH + 1) * Expenses.MONTH;
+        long months = (now - NextPayday) / Expenses.MONTH + 1;
+        NextPayday += months * Expenses.MONTH;
+        int from = MonthsPassed;
+        MonthsPassed += (int)months;
         MonthStart = NextPayday - Expenses.MONTH;
 
         var payday = new Payday();
         foreach (var branch in branches)
         {
             if (!branch.IsOpen) continue;
-            payday.paid += branch.EndMonth();
+            payday.paid += branch.EndMonth(from, MonthsPassed);
             if (branch.Expenses.HasDebt) payday.unpaid++;
         }
         return payday.paid > 0 || payday.unpaid > 0 ? payday : null;
@@ -331,7 +335,7 @@ public class GameManager : MonoBehaviour
         {
             double due = 0;
             foreach (var branch in branches)
-                if (branch.IsOpen) due += branch.Expenses.Due;
+                if (branch.IsOpen) due += branch.Expenses.Due(MonthsPassed);
             if (due > 0) Toast.Show(Loc.T("month_ending", Loc.Money(due)));
         }
         _monthEnding = ending;
@@ -572,7 +576,8 @@ public class GameManager : MonoBehaviour
         branch.isUnlocked  = true;
         branch.branchMoney = INHERITANCE;
         MonthStart = Now;
-        NextPayday = Now + Expenses.FIRST_MONTH;
+        NextPayday = Now + Expenses.MONTH;
+        MonthsPassed = 0;
         Events.StartOver(Now, InspectionGap); // відлік подій іде від цієї миті, а не від запуску гри
         SetCurrentBranch(branch);
         NotifyBusinessesChanged();
@@ -604,6 +609,7 @@ public class GameManager : MonoBehaviour
         personalMoney = dollars = 0;
         HasFreeBonus  = false;
         NextPayday    = MonthStart = 0;
+        MonthsPassed  = 0;
         Finds.State.boostUntil = 0;
 
         Elections.Init(null);
