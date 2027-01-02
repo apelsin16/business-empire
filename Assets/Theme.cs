@@ -32,6 +32,7 @@ public static class Theme
     public static readonly Color Money     = Hex("#FFC72C");
     public static readonly Color Accent    = Hex("#1B4FB4");
     public static readonly Color Positive  = Hex("#17663A");
+    public static readonly Color Warning   = Hex("#FF8A5C"); // кінець місяця, на темній шапці
     public static readonly Color Alert     = Hex("#C9202F"); // кружок із числом нового
     public static readonly Color SignTop    = Hex("#FFDF7A"); // літери на вивісках
     public static readonly Color SignBottom = Hex("#F2A51E");
@@ -39,6 +40,7 @@ public static class Theme
     public static readonly ButtonStyle Earn     = new ButtonStyle("#FFC72C", "#D99A00", "#14284B");
     public static readonly ButtonStyle Spend    = new ButtonStyle("#1B4FB4", "#123A88", "#FFFFFF");
     public static readonly ButtonStyle Quiet    = new ButtonStyle("#E4EBF4", "#BFCCDD", "#14284B");
+    public static readonly ButtonStyle Danger   = new ButtonStyle("#C9202F", "#8F1420", "#FFFFFF"); // борги
     public static readonly ButtonStyle Disabled = new ButtonStyle("#DDE6F0", "#C6D2E0", "#506384");
 
     private const float SPRITE_RADIUS = 39.5f; // межа 79 px при 200 px на одиницю

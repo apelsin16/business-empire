@@ -29,6 +29,12 @@ public static class EventsMenu
     [MenuItem(ROOT + "Кращий бізнес району")] static void Award()   => Trigger("award");
     [MenuItem(ROOT + "Вигідний постачальник")] static void Supplier() => Trigger("supplier");
 
+    [MenuItem("Бізнес по-українськи/Закінчити місяць")]
+    static void FinishMonth()
+    {
+        if (IsPlaying()) GameManager.Instance.FinishMonth();
+    }
+
     [MenuItem("Бізнес по-українськи/Зняти весь захист")]
     static void ClearProtections()
     {

@@ -5,7 +5,10 @@ using UnityEngine.UI;
 // Шапка: гроші відкритої гілки, усі гроші разом, діаманти, місце серед багатіїв і налаштування
 public class HeaderUI : MonoBehaviour
 {
-    public const float HEIGHT = 162f;
+    public const float HEIGHT = MONTH_TOP + MonthBar.HEIGHT + 12f;
+
+    private const float MONTH_TOP   = 152f;
+    private const float GEAR_CENTER = 81f;
 
     public const string SHOP = "ShopButton";
 
@@ -40,13 +43,15 @@ public class HeaderUI : MonoBehaviour
         _moneyText.font = Theme.Bold;
         UIFactory.ShrinkToFit(_moneyText, 48);
         _totalText = Text(bottom, 32, UIFactory.AUTO, Theme.OnInk);
+
+        MonthBar.Create(transform, MONTH_TOP, SIDE);
     }
 
     void BuildGear()
     {
         var button = UIFactory.Create("SettingsButton", transform, typeof(Image), typeof(Button));
-        button.anchorMin = button.anchorMax = button.pivot = new Vector2(1, 0.5f);
-        button.anchoredPosition = new Vector2(-SIDE, 0);
+        button.anchorMin = button.anchorMax = button.pivot = Vector2.one;
+        button.anchoredPosition = new Vector2(-SIDE, GEAR / 2 - GEAR_CENTER);
         button.sizeDelta        = new Vector2(GEAR, GEAR);
         UIFactory.Round(button.GetComponent<Image>(), Theme.Tab, 30);
         button.GetComponent<Button>().onClick.AddListener(SettingsPopup.Show);

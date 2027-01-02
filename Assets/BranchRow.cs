@@ -46,7 +46,9 @@ public class BranchRow : MonoBehaviour
     }
 
     void Refresh() =>
-        _caption.text = _branch.IsOpen
+        _caption.text = _branch.IsOpen && _branch.Expenses.HasDebt
+            ? $"{Loc.Money(_branch.branchMoney)}\n<color=#C9202F>{Loc.T("expenses_debt", Loc.Money(_branch.Expenses.TotalDebt))}</color>"
+            : _branch.IsOpen
             ? $"{Loc.Money(_branch.branchMoney)}\n{Loc.T("legendary_in_branch", _branch.LegendaryCount, _branch.Businesses.Count)}"
             : Loc.T("branch_open", Loc.Dollars(GameManager.Instance.NextBranchCost));
 }

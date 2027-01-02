@@ -33,6 +33,7 @@ public class BusinessState
     public bool   hasManager;
     public ManagerMood mood;
     public int    tillLevel;    // скільки разів розширено касу
+    public bool   ownsPremises; // приміщення викуплено: замість оренди невеликий податок
 
     // Бонуси синергій і подій, їх виставляє GameManager.RefreshBonuses
     public double incomeFactor      = 1;
@@ -114,6 +115,33 @@ public class BusinessState
         int result = (int)Math.Min(MaxCustomers - customers, Math.Max(0, count));
         if (result > 0 && CustomersCost(result) > money) result--; // похибка логарифма
         return result;
+    }
+
+    // ---- Приміщення ----
+
+    // Однакова ціна, хоч скільки зараз клієнтів: маленькому бізнесу зависока, великий окупить за день
+    public double PremisesCost
+    {
+        get
+        {
+            const int TARGET = 2;
+            if (data.cycleTime <= 0) return 0;
+            double factor = 1;
+            for (int i = 0; i <= TARGET; i++) factor *= TargetFactors[i];
+            return Expenses.PremisesCost(data.baseIncome * data.targets[TARGET] * factor / data.cycleTime);
+        }
+    }
+
+    public double MonthlyRent => IncomePerSecond * Expenses.MONTH * Expenses.Share(Expense.Rent);
+
+    // За скільки місяців окупиться викуп із теперішнім доходом
+    public int PremisesPayback
+    {
+        get
+        {
+            double saving = IncomePerSecond * Expenses.MONTH * Expenses.Saving;
+            return saving > 0 ? (int)Math.Min(999, Math.Ceiling(PremisesCost / saving)) : 999;
+        }
     }
 
     // ---- Дохід ----

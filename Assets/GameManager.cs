@@ -19,9 +19,9 @@ public class GameManager : MonoBehaviour
     public const double INHERITANCE = 10000;
 
     // Скільки доларів коштує друга, третя … дванадцята гілка, хоч би яку відкривали. Підібрано розрахунком: три гілки
-    // в перший день, далі нова що день-два, остання приблизно на 20-й день
+    // в перший день, далі нова що день-два, остання приблизно на 20-й день. Місячні витрати враховано
     private static readonly double[] BranchCosts =
-        { 100e3, 3e6, 20e6, 300e6, 2e9, 9e9, 25e9, 60e9, 130e9, 220e9, 350e9 };
+        { 70e3, 2e6, 13e6, 200e6, 1.3e9, 5.5e9, 15e9, 35e9, 75e9, 120e9, 180e9 };
 
     public double NextBranchCost => BranchCosts[Math.Max(0, Math.Min(OpenBranchCount, BranchCosts.Length) - 1)];
 
@@ -51,6 +51,18 @@ public class GameManager : MonoBehaviour
 
     public bool TutorialDone { get; set; }
 
+    // Коли закінчиться місяць (unix), 0 = жодної гілки ще немає
+    public long NextPayday { get; set; }
+    public long MonthStart { get; set; }
+    public long SecondsToPayday => Math.Max(0, NextPayday - Now);
+
+    // Яка частина місяця минула, 0…1. Місяць спільний для всіх гілок
+    public double MonthPart => NextPayday <= MonthStart ? 0
+        : Math.Max(0, Math.Min(1, (double)(Now - MonthStart) / (NextPayday - MonthStart)));
+
+    // Остання третина: час відкладати гроші, а не розширюватися
+    public bool IsMonthEnding => MonthPart >= 2 / 3.0;
+
     public static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
     // Події — UI підписується і оновлюється тільки при змінах
@@ -71,6 +83,8 @@ public class GameManager : MonoBehaviour
     private DateTime? _pausedAt;
     private OfflineIncome _offline = new OfflineIncome();
     private bool _managersMissOwner;
+    private bool _monthEnding; // чи попереджали вже про кінець цього місяця
+    private Payday _payday; // місяць скінчився, поки гравця не було
 
     void Awake()
     {
@@ -122,6 +136,12 @@ public class GameManager : MonoBehaviour
             }
             if (Bank.Expire(Now)) OnEventsChanged();
             SyncCouncil();
+            if (EndMonth(Now) is Payday payday)
+            {
+                OnEventsChanged();
+                Toast.Show(OfflinePopup.PaydayText(payday));
+            }
+            WarnMonthEnding();
         }
 
         foreach (var branch in branches)
@@ -155,6 +175,8 @@ public class GameManager : MonoBehaviour
     void ReturnAfter(double seconds)
     {
         ApplyOffline(seconds); // ще зі старим настроєм
+        _payday = EndMonth(Now) ?? _payday;
+        if (_payday != null) RefreshBonuses(Now);
         MissOwner(seconds);
     }
 
@@ -202,8 +224,10 @@ public class GameManager : MonoBehaviour
 
     void ShowOfflinePopup()
     {
-        if (_offline.total > 0 && _offline.seconds >= MIN_POPUP_SECONDS) OfflinePopup.Show(_offline);
+        if (_offline.total > 0 && _offline.seconds >= MIN_POPUP_SECONDS) OfflinePopup.Show(_offline, _payday);
+        else if (_payday != null) Toast.Show(OfflinePopup.PaydayText(_payday));
         _offline = new OfflineIncome();
+        _payday  = null;
     }
 
     void OnApplicationQuit()
@@ -267,10 +291,67 @@ public class GameManager : MonoBehaviour
             double factor = Sale.IncomeFactor * Finds.IncomeFactor(now) * Elections.IncomeFactor(key, now) * Bank.IncomeFactor(key, now);
             foreach (var business in branch.Businesses)
             {
-                business.incomeFactor *= factor;
+                business.incomeFactor *= factor * branch.Expenses.WorkFactor; // без зарплати чи світла працюють гірше
                 business.cashFactor    = factor;
             }
         }
+    }
+
+    // ---- Місячні витрати ----
+
+    // null, якщо місяць ще триває. Кілька місяців без гравця рахуємо як один: дохід за них теж обмежений
+    Payday EndMonth(long now)
+    {
+        if (OpenBranchCount == 0) return null;
+        // Збереження без витрат або годинник на пристрої перевели назад
+        if (NextPayday == 0 || NextPayday > now + Expenses.MONTH)
+        {
+            MonthStart = now;
+            NextPayday = now + Expenses.MONTH;
+        }
+        if (now < NextPayday) return null;
+        NextPayday += ((now - NextPayday) / Expenses.MONTH + 1) * Expenses.MONTH;
+        MonthStart = NextPayday - Expenses.MONTH;
+
+        var payday = new Payday();
+        foreach (var branch in branches)
+        {
+            if (!branch.IsOpen) continue;
+            payday.paid += branch.EndMonth();
+            if (branch.Expenses.HasDebt) payday.unpaid++;
+        }
+        return payday.paid > 0 || payday.unpaid > 0 ? payday : null;
+    }
+
+    void WarnMonthEnding()
+    {
+        bool ending = OpenBranchCount > 0 && IsMonthEnding;
+        if (ending && !_monthEnding)
+        {
+            double due = 0;
+            foreach (var branch in branches)
+                if (branch.IsOpen) due += branch.Expenses.Due;
+            if (due > 0) Toast.Show(Loc.T("month_ending", Loc.Money(due)));
+        }
+        _monthEnding = ending;
+    }
+
+    // Для меню перевірки: місяць закінчується зараз
+    public void FinishMonth() => NextPayday = Now;
+
+    public void PayDebts(Branch branch)
+    {
+        if (branch.PayDebts()) OnEventsChanged();
+    }
+
+    public void PayDebt(Branch branch, Expense expense)
+    {
+        if (branch.PayDebt(expense)) OnEventsChanged();
+    }
+
+    public void BuyPremises(Branch branch, BusinessState business)
+    {
+        if (branch.BuyPremises(business)) SaveSystem.Save();
     }
 
     // ---- Знахідки ----
@@ -482,6 +563,8 @@ public class GameManager : MonoBehaviour
         if (OpenBranchCount > 0) return;
         branch.isUnlocked  = true;
         branch.branchMoney = INHERITANCE;
+        MonthStart = Now;
+        NextPayday = Now + Expenses.FIRST_MONTH;
         Events.StartOver(Now, InspectionGap); // відлік подій іде від цієї миті, а не від запуску гри
         SetCurrentBranch(branch);
         NotifyBusinessesChanged();
@@ -512,6 +595,7 @@ public class GameManager : MonoBehaviour
         currentBranch = null;
         personalMoney = dollars = 0;
         HasFreeBonus  = false;
+        NextPayday    = MonthStart = 0;
         Finds.State.boostUntil = 0;
 
         Elections.Init(null);
