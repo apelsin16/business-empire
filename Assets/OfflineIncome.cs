@@ -17,6 +17,6 @@ public class OfflineIncome
 
     public void PayAgain()
     {
-        foreach (var part in _byBranch) part.Key.AddMoney(part.Value);
+        foreach (var part in _byBranch) part.Key.AddRevenue(part.Value);
     }
 }

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: logistic_company
   baseIncome: 2100
-  customerCost: 600000
+  customerCost: 120000
   customerCostGrowth: 1.12
   targets: 14000000320000004b00000064000000
   cycleTime: 15
-  unlockCost: 2000000
+  unlockCost: 400000
   cashRegisterMax: 210000
-  managerHireCost: 100000
+  managerHireCost: 20000
   collectionCostPercent: 0.05

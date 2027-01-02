@@ -38,6 +38,7 @@ public class BusinessState
     // Бонуси синергій і подій, їх виставляє GameManager.RefreshBonuses
     public double incomeFactor      = 1;
     public double customerCostFactor = 1;
+    public double profitFactor      = 1; // див. Branch.ProfitFactor
     public double cashFactor        = 1; // знахідки збільшують і касу, інакше більший дохід у неї не вмістився б
 
     // Наслідки подій: до якого часу (unix), 0 = не діє
@@ -165,7 +166,7 @@ public class BusinessState
         get
         {
             if (!NeedsBonus || data.cycleTime <= 0) return 0;
-            double perSecond = FullIncomePerCycle / data.cycleTime;
+            double perSecond = FullIncomePerCycle / data.cycleTime * profitFactor;
             return mood == ManagerMood.Strike
                 ? Math.Max(STRIKE_BONUS_MIN, perSecond * STRIKE_BONUS_SECONDS)
                 : Math.Max(SAD_BONUS_MIN, perSecond * SAD_BONUS_SECONDS);

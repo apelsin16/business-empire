@@ -34,24 +34,24 @@ public class Luxury
     // а останній крок хатинки дорожчий за останню гілку
     public static readonly LuxuryItem[] Vehicles =
     {
-        new LuxuryItem("classic", 30e3, 2e6, 20e6, 200e6),
-        new LuxuryItem("sport",   5e6, 100e6, 500e6, 3e9),
-        new LuxuryItem("jet",     60e9),
+        new LuxuryItem("classic", 30e3, 1.2e6, 6e6, 30e6),
+        new LuxuryItem("sport",   3e6, 15e6, 70e6, 300e6),
+        new LuxuryItem("jet",     5e9),
     };
 
     public static readonly LuxuryItem[] Homes =
     {
-        new LuxuryItem("villa_italy",     1.5e9),
-        new LuxuryItem("villa_miami",     5e9),
-        new LuxuryItem("castle_france",   8e9),
-        new LuxuryItem("penthouse_ny",    15e9),
-        new LuxuryItem("penthouse_dubai", 25e9),
-        new LuxuryItem("castle_england",  45e9),
+        new LuxuryItem("villa_italy",     180e6),
+        new LuxuryItem("villa_miami",     500e6),
+        new LuxuryItem("castle_france",   800e6),
+        new LuxuryItem("penthouse_ny",    1.4e9),
+        new LuxuryItem("penthouse_dubai", 2.3e9),
+        new LuxuryItem("castle_england",  4e9),
     };
 
     public static readonly LuxuryItem[] Building =
     {
-        new LuxuryItem("hut", 2e9, 20e9, 100e9, 500e9),
+        new LuxuryItem("hut", 250e6, 1.8e9, 8e9, 40e9),
     };
 
     public LuxuryState State { get; private set; } = new LuxuryState();

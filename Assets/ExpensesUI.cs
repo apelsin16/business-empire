@@ -59,9 +59,10 @@ public class ExpensesUI : MonoBehaviour
         // Дохід упав: скільки від нього лишилося, видно одразу
         _caption.text = expenses.WorkFactor < 1
             ? Loc.T("expenses_slow", (1 - expenses.WorkFactor) * 100)
-            : lacking > 0 ? Loc.T("expenses_lacking", Loc.Money(lacking))
+            : lacking > 0 && !_branch.KeepsReserve ? Loc.T("expenses_lacking", Loc.Money(lacking))
+            : _branch.KeepsReserve ? Loc.T("expenses_free", Loc.Money(_branch.FreeMoney), Loc.Duration(GameManager.Instance.SecondsToPayday))
             : Loc.T(withTax ? "expenses_when_tax" : "expenses_when", Loc.Duration(GameManager.Instance.SecondsToPayday));
-        _caption.color = expenses.WorkFactor < 1 || lacking > 0 ? Theme.Alert : Theme.Muted;
+        _caption.color = expenses.WorkFactor < 1 || lacking > 0 && !_branch.KeepsReserve ? Theme.Alert : Theme.Muted;
         _button.SetStyle(debt ? Theme.Danger : Theme.Quiet);
         UIFactory.SetLabel(_button, Loc.T(debt ? "expenses_settle" : "expenses_details"));
     }

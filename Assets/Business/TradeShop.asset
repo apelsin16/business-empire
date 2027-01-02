@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: trade_shop
   baseIncome: 70
-  customerCost: 7000
+  customerCost: 3500
   customerCostGrowth: 1.08
   targets: 140000003c0000006400000096000000
   cycleTime: 3
-  unlockCost: 23000
+  unlockCost: 12000
   cashRegisterMax: 7000
-  managerHireCost: 8800
+  managerHireCost: 4400
   collectionCostPercent: 0.05

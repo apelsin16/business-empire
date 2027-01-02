@@ -97,7 +97,7 @@ public class ManagersScreenUI : MonoBehaviour
         foreach (var view in _branches)
         {
             view.header.SetActive(view.branch.IsOpen);
-            view.money.text = Loc.Money(view.branch.branchMoney);
+            view.money.text = Loc.Money(view.branch.FreeMoney);
         }
 
         foreach (var row in _rows)
@@ -116,9 +116,9 @@ public class ManagersScreenUI : MonoBehaviour
             row.hired.gameObject.SetActive(row.state.hasManager && !row.state.NeedsBonus);
             row.bonus.gameObject.SetActive(row.state.NeedsBonus);
             UIFactory.SetLabel(row.bonus, $"{Loc.T("manager_bonus")}\n{MoodPopup.BonusPrice(row.state)}");
-            row.bonus.interactable = row.branch.branchMoney >= GameManager.Instance.GetBonusCost(row.state);
+            row.bonus.interactable = row.branch.FreeMoney >= GameManager.Instance.GetBonusCost(row.state);
             UIFactory.SetLabel(row.hire, $"{Loc.T("hire")}\n{Loc.Money(row.state.ManagerCost)}");
-            row.hire.interactable = row.branch.branchMoney >= row.state.ManagerCost;
+            row.hire.interactable = row.branch.FreeMoney >= row.state.ManagerCost;
         }
     }
 }

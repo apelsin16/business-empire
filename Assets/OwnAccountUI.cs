@@ -24,7 +24,7 @@ public class OwnAccountUI : MonoBehaviour
     private int _from;
     private int _share = FinancesScreenUI.Shares.Length - 1;
 
-    private double Amount => System.Math.Floor(_branches[_from].branchMoney * FinancesScreenUI.Shares[_share]);
+    private double Amount => System.Math.Floor(_branches[_from].FreeMoney * FinancesScreenUI.Shares[_share]);
 
     public static void Create(Transform list, Branch[] branches)
     {
@@ -108,8 +108,11 @@ public class OwnAccountUI : MonoBehaviour
         _withdraw.interactable = amount > 0;
 
         double owed = _branches[_from].Expenses.Owed;
-        bool lacking = amount > 0 && _branches[_from].branchMoney - amount < owed;
-        _owed.gameObject.SetActive(lacking);
+        bool keeps   = _branches[_from].KeepsReserve && owed > 0;
+        bool lacking = !keeps && amount > 0 && _branches[_from].branchMoney - amount < owed;
+        _owed.gameObject.SetActive(lacking || keeps);
+        _owed.color = keeps ? Theme.Muted : Theme.Alert;
+        if (keeps) _owed.text = Loc.T("own_reserved", Loc.Money(owed));
         if (lacking) _owed.text = Loc.T("own_owed", Loc.Money(owed));
 
         UIFactory.SetLabel(_exchange, $"{Loc.T("own_exchange", Loc.Dollars(gm.personalMoney / OwnAccount.DOLLAR_RATE))}" +

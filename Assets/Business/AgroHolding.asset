@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: agro_holding
   baseIncome: 20000
-  customerCost: 700000
+  customerCost: 140000
   customerCostGrowth: 1.12
   targets: 14000000320000004b00000064000000
   cycleTime: 120
-  unlockCost: 2300000
+  unlockCost: 470000
   cashRegisterMax: 2000000
-  managerHireCost: 120000
+  managerHireCost: 23000
   collectionCostPercent: 0.05

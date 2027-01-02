@@ -56,7 +56,7 @@ public class GameEvents
     private const string FIRST_EVENT         = "tv";     // коротка, тож не збиває темпу гри
     private const double FIRST_MIN_DAYS      = 20 / 1440.0; // за 20–40 хвилин після відкриття першої гілки
     private const double FIRST_MAX_DAYS      = 40 / 1440.0;
-    private const double FINE_INCOME_SECONDS = 30 * 60;  // штраф не менший за пів години доходу гілки
+    private const double FINE_INCOME_SECONDS = 30 * 60;  // штраф не менший за пів години доходу гілки (у великої менша маржа, тож і частка менша)
     private const double REPAIR_INCOME_SECONDS = 10 * 60; // ремонт після аварії дешевший
     private const int JOURNAL_SIZE = 20;
 
@@ -196,7 +196,7 @@ public class GameEvents
     {
         if (!CanPayFine()) return false;
         var occurrence = State.pending;
-        PendingBranch().SpendMoney(occurrence.fine);
+        PendingBranch().PayFine(occurrence.fine);
         AddToJournal(occurrence, now, IsAccident(occurrence) ? "outcome_repaired" : "outcome_paid");
         State.hasPending = false;
         CloseSchemes(occurrence);
@@ -224,7 +224,7 @@ public class GameEvents
             occurrence.fine *= BRIBE_PENALTY;
             return BribeResult.Refused;
         }
-        PendingBranch().SpendMoney(BribeCost);
+        PendingBranch().PayFine(BribeCost);
         AddToJournal(occurrence, now, "outcome_bribed");
         State.hasPending = false;
         return BribeResult.Taken;
@@ -469,6 +469,7 @@ public class GameEvents
         double income = 0;
         foreach (var business in branch.Businesses)
             if (business.isUnlocked) income += business.BaseIncomePerSecond;
+        income *= branch.ProfitFactor;
         return definition.accident
             ? Math.Round(Math.Max(definition.baseFine, income * REPAIR_INCOME_SECONDS))
             : Math.Round(Math.Max(definition.baseFine, income * FINE_INCOME_SECONDS) * (1 + schemes) * _synergies.FineFactor * FineFactor);

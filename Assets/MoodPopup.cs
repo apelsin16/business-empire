@@ -23,7 +23,7 @@ public static class MoodPopup
             Object.Destroy(root);
         });
         UIFactory.SetLabel(bonus, $"{Loc.T("manager_bonus")}: {BonusPrice(business)}");
-        bonus.interactable = branch.branchMoney >= gm.GetBonusCost(business);
+        bonus.interactable = branch.FreeMoney >= gm.GetBonusCost(business);
 
         var later = UIFactory.Button(panel, () => Object.Destroy(root));
         later.SetStyle(Theme.Quiet);

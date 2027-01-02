@@ -26,7 +26,7 @@ public class FinancesScreenUI : MonoBehaviour
     private int _to = 1;
     private int _share = 1;
 
-    private double Amount => System.Math.Floor(_branches[_from].branchMoney * Shares[_share]);
+    private double Amount => System.Math.Floor(_branches[_from].FreeMoney * Shares[_share]);
 
     void Awake() => _content = UIFactory.ScrollList(transform);
 

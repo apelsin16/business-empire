@@ -16,7 +16,8 @@ public class ExpensesState
     public double lastYearIncome;
 }
 
-// Витрати гілки. Це частка виручки, тому рахунок ніколи не більший за зароблене. Нічого не знає про UI
+// Витрати гілки. Це частка виручки, тому рахунок ніколи не більший за зароблене: що більша гілка,
+// то більша частка йде на зарплати, світло, закупи й ремонт і то менша маржа. Нічого не знає про UI
 public class Expenses
 {
     public const int  COUNT         = 7;
@@ -32,6 +33,31 @@ public class Expenses
     private const double BUYOUT_MONTHS = (double)DAY / MONTH; // за стільки місяців окупиться викуп бізнесу, що досяг третьої цілі
 
     private static readonly double[] Shares = { 0.07, 0.03, 0.07, 0.04, 0.08, 0.015, 0.18 }; // остання частка від прибутку, а не від виручки
+
+    // Маржа до податку на прибуток, якщо всі приміщення свої. Падає рівномірно зі зростанням виручки,
+    // тож кожен новий клієнт усе одно додає прибутку
+    public const  double MAX_MARGIN    = 0.775;
+    public const  double MIN_MARGIN    = 0.10;
+    private const double SMALL_REVENUE = 240;  // до такої виручки маржа найбільша. Рахуємо в доходах першого клієнта гілки
+    private const double BIG_REVENUE   = 60e3; // від такої найменша: усі бізнеси відкрито, в останньому кілька десятків клієнтів
+    public const  double RESERVE_MARGIN = 0.3; // з меншою маржею гілка сама відкладає гроші на рахунки:
+                                               // інакше один місяць боргу з'їдав би прибуток за пів доби
+
+    // revenue: у скільки разів виручка гілки більша за дохід її першого клієнта
+    public static double MarginFor(double revenue)
+    {
+        if (revenue <= SMALL_REVENUE) return MAX_MARGIN;
+        double part = Math.Min(1, Math.Log(revenue / SMALL_REVENUE) / Math.Log(BIG_REVENUE / SMALL_REVENUE));
+        return MAX_MARGIN * Math.Pow(MIN_MARGIN / MAX_MARGIN, part);
+    }
+
+    // Частка виручки за такої маржі. Оренда й податки від розміру гілки не залежать
+    public static double Share(Expense expense, double margin)
+    {
+        double share = Share(expense);
+        return expense >= Expense.Rent ? share
+            : share * (1 - Share(Expense.Tax) - margin) / (1 - Share(Expense.Tax) - MAX_MARGIN);
+    }
 
     // Що лишається від доходу, поки за це винні
     private static readonly double[] WorkFactors = { 0.5, 0.7, 0.7, 0.8, 1, 1, 1 };
@@ -93,7 +119,7 @@ public class Expenses
     }
 
     // Бізнес приніс гроші: частка з них піде на рахунки
-    public void Charge(double income, bool ownsPremises)
+    public void Charge(double income, bool ownsPremises, double margin = MAX_MARGIN)
     {
         if (income <= 0) return;
         State.income     += income;
@@ -102,8 +128,9 @@ public class Expenses
         for (int i = 0; i < MONTHLY; i++)
         {
             if (i == (int)(ownsPremises ? Expense.Rent : Expense.Tax)) continue;
-            State.bill[i] += income * Shares[i];
-            profit        -= income * Shares[i];
+            double cost = income * Share((Expense)i, margin);
+            State.bill[i] += cost;
+            profit        -= cost;
         }
         State.bill[(int)Expense.Profit] += profit * Share(Expense.Profit);
     }

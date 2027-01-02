@@ -203,7 +203,7 @@ public class BusinessCard : MonoBehaviour
     void Attract()
     {
         int before = _state.TargetsReached;
-        if (!_branch.AttractCustomers(_state, BuyMode.Count(_state, _branch.branchMoney))) return;
+        if (!_branch.AttractCustomers(_state, BuyMode.Count(_state, _branch.FreeMoney))) return;
         int reached = _state.TargetsReached;
         if (reached == before) return;
 
@@ -334,7 +334,7 @@ public class BusinessCard : MonoBehaviour
         UIFactory.SetLabel(_collect, Loc.T(_state.hasManager ? "manager" : "collect"));
         RefreshCustomers();
         UIFactory.SetLabel(_expand, $"{Loc.T("till_expand")}\n{Loc.Money(_state.TillCost)}");
-        _expand.interactable = _branch.branchMoney >= _state.TillCost;
+        _expand.interactable = _branch.FreeMoney >= _state.TillCost;
 
         _art.Show(_state);
         _dark.SetActive(_branch.Expenses.State.debt[(int)Expense.Power] > 0);
@@ -355,7 +355,7 @@ public class BusinessCard : MonoBehaviour
         double cost = _state.PremisesCost;
         UIFactory.SetLabel(_premises, $"{Loc.T("premises_buy", Loc.Money(cost))}\n<size=85%>"
             + Loc.T("premises_payback", Loc.Money(_state.MonthlyRent), Loc.Term(_state.PremisesPayback)) + "</size>");
-        _premises.interactable = _branch.branchMoney >= cost;
+        _premises.interactable = _branch.FreeMoney >= cost;
     }
 
     void RefreshCustomers()
@@ -374,10 +374,10 @@ public class BusinessCard : MonoBehaviour
         _target.text = Loc.T("target_next", Loc.Customers(_state.data.targets[reached] - _state.customers),
             BusinessState.TargetFactors[reached]);
 
-        int count   = BuyMode.Count(_state, _branch.branchMoney);
+        int count   = BuyMode.Count(_state, _branch.FreeMoney);
         double cost = _state.CustomersCost(count);
         UIFactory.SetLabel(_attract, $"+{Loc.Customers(count)}\n{Loc.Money(cost)}");
-        _attract.interactable = _branch.branchMoney >= cost;
+        _attract.interactable = _branch.FreeMoney >= cost;
     }
 
     void RefreshCash()
@@ -421,7 +421,7 @@ public class BusinessCard : MonoBehaviour
                 Loc.T(blocking.data.businessName), Loc.Customers(blocking.OpensNextAt));
 
         _unlock.gameObject.SetActive(blocking == null);
-        _unlock.interactable = _branch.branchMoney >= _state.data.unlockCost;
+        _unlock.interactable = _branch.FreeMoney >= _state.data.unlockCost;
         UIFactory.SetLabel(_unlock, $"{Loc.T("unlock")}\n{Loc.Money(_state.data.unlockCost)}");
     }
 }

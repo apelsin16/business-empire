@@ -90,7 +90,7 @@ public class ProtectionScreenUI : MonoBehaviour
         var payer  = GameManager.Instance.currentBranch;
         long now   = GameManager.Now;
 
-        _payer.text = Loc.T("protection_payer", payer.GetLocalizedName(), Loc.Money(payer.branchMoney));
+        _payer.text = Loc.T("protection_payer", payer.GetLocalizedName(), Loc.Money(payer.FreeMoney));
         foreach (var row in _protections)
         {
             string id   = row.definition.id;
@@ -99,7 +99,7 @@ public class ProtectionScreenUI : MonoBehaviour
             row.buy.gameObject.SetActive(!active);
             row.active.gameObject.SetActive(active);
             double cost = events.ProtectionCost(row.definition);
-            row.buy.interactable = payer.branchMoney >= cost;
+            row.buy.interactable = payer.FreeMoney >= cost;
             UIFactory.SetLabel(row.buy, $"{Loc.Money(cost)}\n<size=85%>" +
                 (row.definition.days > 0 ? Loc.T("days", row.definition.days) : Loc.T("forever")) + "</size>");
             if (active)

@@ -3111,6 +3111,18 @@ MonoBehaviour:
     m_Key: years_many
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000364547
+    m_Key: expenses_margin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000368643
+    m_Key: expenses_free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000372739
+    m_Key: own_reserved
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

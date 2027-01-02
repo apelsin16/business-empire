@@ -57,7 +57,7 @@ public class ExpensesPopup : MonoBehaviour
         for (int i = 0; i < Expenses.COUNT; i++) _lines.Add(BuildLine(panel, (Expense)i));
 
         var rule = UIFactory.Text(panel, 28);
-        rule.text      = Loc.T("profit_rule", Loc.Money(Expenses.MEDIUM_INCOME));
+        rule.text      = Loc.T("expenses_margin", _branch.ActualMargin * 100, Expenses.MIN_MARGIN * 100) + "\n" + Loc.T("profit_rule", Loc.Money(Expenses.MEDIUM_INCOME));
         rule.color     = Theme.Muted;
         rule.alignment = TextAlignmentOptions.Center;
 
@@ -89,7 +89,7 @@ public class ExpensesPopup : MonoBehaviour
     // "7% виручки" або "18% прибутку, сплата через 7 місяців"
     string ShareText(Expense expense)
     {
-        double share = Expenses.Share(expense) * 100;
+        double share = Expenses.Share(expense, _branch.Margin) * 100;
         if (expense != Expense.Profit) return Loc.T("expense_share", share);
         int months = _branch.Expenses.MonthsToTax(GameManager.Instance.MonthsPassed);
         return months == 1 ? Loc.T("profit_now", share) : Loc.T("profit_later", share, Loc.Months(months));
