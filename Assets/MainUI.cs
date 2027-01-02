@@ -32,6 +32,14 @@ public class MainUI : MonoBehaviour
     public GameObject ShowProtection() =>
         _nav.ShowScreen(MANAGERS_SCREEN).GetComponent<TeamScreenUI>().ShowProtection();
 
+    // Картка з виводом грошей і обміном на долари перша в списку, тож прокручуємо вгору
+    public void ShowExchange()
+    {
+        var list = _nav.ShowScreen(FINANCES_SCREEN).GetComponentInChildren<ScrollRect>();
+        list.StopMovement();
+        list.content.anchoredPosition = Vector2.zero;
+    }
+
     void Build(int screen)
     {
         var background = UIFactory.Create("Background", transform, typeof(Image));

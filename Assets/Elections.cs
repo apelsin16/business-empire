@@ -45,7 +45,13 @@ public class ElectionsState
     public List<int> kept     = new List<int>(); // які з них уже виконано
     public List<string> boosted = new List<string>(); // гілки з подвоєним доходом
     public List<int> askedQuestions = new List<int>();
+    public int calledLevel;    // до якої ради вже кликало вікно; 0: після останніх виборів ще не кликало
+    public long callAt;        // коли покликати ще раз
+    public bool collecting;    // гравець погодився, але на фонд поки бракує
 }
+
+// Яке вікно про вибори пора показати
+public enum ElectionCall { None, Coming, Again, Ready }
 
 public enum CampaignScene { Map, QuizIntro, Quiz, Debate, Yard, Dirt, DirtEnd, Outcome, End }
 public enum ElectionAction { Wheat, Quiz, Debate, Yard, Project, Tv, Poster, Walk }
@@ -60,7 +66,7 @@ public class Elections
     public const int  LEVELS        = 4;
     public const int  DAYS          = 10;
     public const int  QUIZ_SECONDS  = 15;
-    public const int  MANDATE_DAYS  = 3;
+    public const int  MANDATE_DAYS  = 1; // доба в грі = 5 років, як строк ради
     public const int  WHEAT_GAIN    = 12;
     public const int  WHEAT_SCANDAL = 15;
     public const int  YARD_PROMISE  = 4;
@@ -84,9 +90,9 @@ public class Elections
     // Скільки відкритих гілок відкриває шлях до ради
     public static readonly int[] Branches = { 2, 4, 7, 10 };
 
-    // Ціна одиниці фонду в доларах. Звичайний фонд у 100 одиниць коштує близько 5% наступної гілки,
+    // Ціна одиниці фонду в доларах. Звичайний фонд у 100 одиниць коштує близько 2% наступної гілки,
     // тож кожна рада в десятки разів дорожча за попередню
-    private static readonly double[] Units = { 1.5e3, 150e3, 15e6, 150e6 };
+    private static readonly double[] Units = { 500, 50e3, 5e6, 50e6 };
 
     // Скромний, звичайний і щедрий фонд
     public static readonly int[] Funds = { 60, 100, 160 };
@@ -142,6 +148,36 @@ public class Elections
         return level > 0 && !State.hasCampaign && now >= State.retryAt && level > State.level;
     }
 
+    // ---- Запрошення вікном поверх гри ----
+
+    public static double MinFund(int level) => Dollars(level, Funds[0]);
+
+    public ElectionCall CallFor(int branches, double dollars, long now)
+    {
+        if (!CanRun(branches, now)) return ElectionCall.None;
+        int level = LevelFor(branches);
+        if (State.calledLevel == level)
+        {
+            if (State.collecting) return dollars >= MinFund(level) ? ElectionCall.Ready : ElectionCall.None;
+            if (now < State.callAt) return ElectionCall.None;
+        }
+        // Остання кампанія лишається в стані: чи балотувалися вже до цієї ради
+        return State.campaign.level == level ? ElectionCall.Again : ElectionCall.Coming;
+    }
+
+    // Погодився без грошей на фонд: покличемо, щойно назбирає. Інакше нагадаємо за добу
+    public void AnswerCall(int level, bool join, double dollars, long now)
+    {
+        State.calledLevel = level;
+        State.callAt      = now + DAY;
+        State.collecting  = join && dollars < MinFund(level);
+    }
+
+    // Скільки доларів ще бракує тому, хто погодився й збирає на фонд; 0: не збирає або вже назбирав
+    public double Missing(int branches, double dollars, long now) =>
+        State.collecting && CanRun(branches, now) && State.calledLevel == LevelFor(branches)
+            ? Math.Max(0, MinFund(State.calledLevel) - dollars) : 0;
+
     public int BrokenPromises => State.promises.Count - State.kept.Count;
 
     // work: що додала чи забрала робота на сесіях минулого мандата
@@ -166,6 +202,8 @@ public class Elections
         var places  = Shuffle(Range(DAYS - 2));
         for (int i = 0; i < special.Count; i++) campaign.days[places[i] + 1] = special[i] + 1;
 
+        State.calledLevel = 0; // про наступні вибори знову скаже вікно
+        State.collecting  = false;
         State.campaign    = campaign;
         State.hasCampaign = true;
         State.promises.Clear();

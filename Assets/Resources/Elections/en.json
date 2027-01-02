@@ -632,6 +632,62 @@
    "text": "You can run now"
   },
   {
+   "key": "call_coming",
+   "text": "Elections are coming!"
+  },
+  {
+   "key": "call_again",
+   "text": "Elections again!"
+  },
+  {
+   "key": "call_ready",
+   "text": "It’s election time!"
+  },
+  {
+   "key": "call_fund",
+   "text": "Campaign fund: from {0}.\nYou have {1}."
+  },
+  {
+   "key": "call_ready_text",
+   "text": "You have saved enough for the campaign fund: {0}."
+  },
+  {
+   "key": "call_ask",
+   "text": "Will you take part?"
+  },
+  {
+   "key": "call_join",
+   "text": "Take part"
+  },
+  {
+   "key": "call_save",
+   "text": "Yes, get dollars"
+  },
+  {
+   "key": "call_exchange",
+   "text": "Get dollars"
+  },
+  {
+   "key": "call_missing",
+   "text": "The campaign fund is {0} short. Withdraw money from a branch and exchange it for dollars."
+  },
+  {
+   "key": "call_no",
+   "text": "Not this time"
+  },
+  {
+   "key": "call_later",
+   "text": "Later"
+  },
+  {
+   "key": "call_hint",
+   "text": "Changed your mind? Elections are at the top of Businesses."
+  },
+  {
+   "key": "collecting",
+   "text": "Saving for the fund: from {0}"
+  },
+  {
    "key": "going",
    "text": "Campaign under way, day {0} of {1}"
   },
@@ -1141,7 +1197,7 @@
   },
   {
    "key": "won_text",
-   "text": "You got {0}%. The mandate lasts {1} days."
+   "text": "You got {0}%. The mandate lasts a day, which is 5 years in the game."
   },
   {
    "key": "lost",

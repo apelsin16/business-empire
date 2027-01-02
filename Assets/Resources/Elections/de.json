@@ -632,6 +632,62 @@
    "text": "Sie können antreten"
   },
   {
+   "key": "call_coming",
+   "text": "Bald sind Wahlen!"
+  },
+  {
+   "key": "call_again",
+   "text": "Wieder Wahlen!"
+  },
+  {
+   "key": "call_ready",
+   "text": "Jetzt wird gewählt!"
+  },
+  {
+   "key": "call_fund",
+   "text": "Wahlkampfkasse: ab {0}.\nSie haben {1}."
+  },
+  {
+   "key": "call_ready_text",
+   "text": "Sie haben genug für die Wahlkampfkasse: {0}."
+  },
+  {
+   "key": "call_ask",
+   "text": "Machen Sie mit?"
+  },
+  {
+   "key": "call_join",
+   "text": "Mitmachen"
+  },
+  {
+   "key": "call_save",
+   "text": "Ja, Dollar besorgen"
+  },
+  {
+   "key": "call_exchange",
+   "text": "Dollar besorgen"
+  },
+  {
+   "key": "call_missing",
+   "text": "Für die Wahlkampfkasse fehlen {0}. Heben Sie Geld von einer Branche ab und tauschen Sie es in Dollar."
+  },
+  {
+   "key": "call_no",
+   "text": "Diesmal nicht"
+  },
+  {
+   "key": "call_later",
+   "text": "Später"
+  },
+  {
+   "key": "call_hint",
+   "text": "Anders überlegt? Die Wahlen stehen oben bei den Betrieben."
+  },
+  {
+   "key": "collecting",
+   "text": "Sie sparen für die Kasse: ab {0}"
+  },
+  {
    "key": "going",
    "text": "Wahlkampf läuft, Tag {0} von {1}"
   },
@@ -1141,7 +1197,7 @@
   },
   {
    "key": "won_text",
-   "text": "Sie haben {0}%. Das Mandat gilt {1} Tage."
+   "text": "Sie haben {0}%. Das Mandat gilt einen Tag, das sind 5 Jahre im Spiel."
   },
   {
    "key": "lost",

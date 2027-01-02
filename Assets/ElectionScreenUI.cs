@@ -146,6 +146,11 @@ public class ElectionScreenUI : StoryScreenUI
             Price(tile, Loc.Dollars(cost));
         }
         Note(fund, T("wallet", Loc.Dollars(Game.dollars)), Theme.Muted);
+        if (Game.dollars < Elections.MinFund(level)) MainButton(T("call_exchange"), () =>
+        {
+            Close();
+            ElectionPopup.GetDollars();
+        });
     }
 
     void ShowBoosts()
@@ -458,7 +463,7 @@ public class ElectionScreenUI : StoryScreenUI
         Rating();
         var card = UIFactory.Card(_list);
         Heading(card, T(C.won ? "won" : "lost"));
-        Note(card, C.won ? T("won_text", C.you, Elections.MANDATE_DAYS) : T("lost_text", C.you), Theme.Ink);
+        Note(card, C.won ? T("won_text", C.you) : T("lost_text", C.you), Theme.Ink);
         if (C.won) Note(card, T("reward_" + C.level), Theme.Positive);
         if (C.refund > 0) Note(card, T("refund", Loc.Dollars(C.refund)), Theme.Muted);
         MainButton(T(C.won ? "to_mandate" : "next"), Next);
