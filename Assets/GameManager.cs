@@ -19,9 +19,9 @@ public class GameManager : MonoBehaviour
     public const double INHERITANCE = 10000;
 
     // Скільки доларів коштує друга, третя … дванадцята гілка, хоч би яку відкривали. Підібрано розрахунком: три гілки
-    // в перший день, далі нова що день-два, остання приблизно на 16-й день
+    // в перший день, далі нова що день-два, остання приблизно на 20-й день
     private static readonly double[] BranchCosts =
-        { 100e3, 3e6, 20e6, 300e6, 2e9, 10e9, 30e9, 70e9, 150e9, 250e9, 400e9 };
+        { 100e3, 3e6, 20e6, 300e6, 2e9, 9e9, 25e9, 60e9, 130e9, 220e9, 350e9 };
 
     public double NextBranchCost => BranchCosts[Math.Max(0, Math.Min(OpenBranchCount, BranchCosts.Length) - 1)];
 

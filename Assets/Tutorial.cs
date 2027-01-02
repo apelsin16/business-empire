@@ -120,7 +120,7 @@ public class Tutorial : MonoBehaviour
         switch (key)
         {
             case "tutorial_business": return Loc.T(key, Loc.T(gm.currentBranch.Businesses[0].data.businessName));
-            case "tutorial_customers": return Loc.T(key, Loc.Customers(gm.currentBranch.Businesses[0].FirstTarget));
+            case "tutorial_customers": return Loc.T(key, Loc.Customers(gm.currentBranch.Businesses[0].OpensNextAt));
             case "tutorial_account":  return Loc.T(key, OwnAccount.TAXES * 100);
             case "tutorial_branches": return Loc.T(key, Loc.Dollars(gm.NextBranchCost));
             default:                  return Loc.T(key);

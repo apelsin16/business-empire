@@ -58,7 +58,9 @@ public class BusinessState
 
     // ---- Клієнти й цілі ----
 
-    public int FirstTarget  => data.targets[0];
+    // На скількох клієнтах можна відкрити наступний бізнес гілки: на другій цілі
+    public int  OpensNextAt => data.targets[1];
+    public bool OpensNext   => isUnlocked && customers >= OpensNextAt;
     public int MaxCustomers => data.targets[data.targets.Length - 1];
 
     // Скільки цілей уже досягнуто
