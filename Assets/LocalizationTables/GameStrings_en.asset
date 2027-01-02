@@ -3115,11 +3115,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9100000364547
-    m_Localized: "Margin now: {0:0.#}%. The bigger the branch, the smaller it gets: {1:0}% for the biggest ones that own all their premises."
+    m_Localized: "Margin now: {0:0.#}%. The bigger the branch, the smaller the margin, down to {1:0}%. Rent takes a little more."
     m_Metadata:
       m_Items: []
   - m_Id: 9100000368643
-    m_Localized: "Set aside. Free: {0}, paid in {1}"
+    m_Localized: "Free: {0}, paid in {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 9100000372739
