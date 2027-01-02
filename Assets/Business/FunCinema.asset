@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: fun_cinema
   baseIncome: 440
-  customerCost: 7300
+  customerCost: 3700
   customerCostGrowth: 1.08
   targets: 140000003c0000006400000096000000
   cycleTime: 18
-  unlockCost: 24000
+  unlockCost: 12000
   cashRegisterMax: 44000
-  managerHireCost: 9200
+  managerHireCost: 4600
   collectionCostPercent: 0.05

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: food_cafe
   baseIncome: 100
-  customerCost: 6000
+  customerCost: 3000
   customerCostGrowth: 1.08
   targets: 140000003c0000006400000096000000
   cycleTime: 5
-  unlockCost: 20000
+  unlockCost: 10000
   cashRegisterMax: 10000
-  managerHireCost: 7500
+  managerHireCost: 3800
   collectionCostPercent: 0.05

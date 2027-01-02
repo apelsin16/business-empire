@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: fuel_network
   baseIncome: 240
-  customerCost: 7200
+  customerCost: 3600
   customerCostGrowth: 1.08
   targets: 140000003c0000006400000096000000
   cycleTime: 10
-  unlockCost: 24000
+  unlockCost: 12000
   cashRegisterMax: 24000
-  managerHireCost: 9000
+  managerHireCost: 4500
   collectionCostPercent: 0.05

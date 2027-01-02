@@ -19,9 +19,9 @@ public class GameManager : MonoBehaviour
     public const double INHERITANCE = 10000;
 
     // Скільки доларів коштує друга, третя … дванадцята гілка, хоч би яку відкривали. Підібрано розрахунком: три гілки
-    // в перший день, далі нова що день-два, остання приблизно на 20-й день. Місячні витрати й податок на прибуток враховано
+    // в перший день, далі нова що день-два, остання приблизно на 21-й день. Витрати, менша маржа великих гілок і податок враховані
     private static readonly double[] BranchCosts =
-        { 70e3, 2e6, 13e6, 180e6, 1.1e9, 4.8e9, 13e9, 30e9, 65e9, 105e9, 155e9 };
+        { 100e3, 1.2e6, 6e6, 30e6, 150e6, 500e6, 1.2e9, 2.7e9, 5.5e9, 9e9, 13e9 };
 
     public double NextBranchCost => BranchCosts[Math.Max(0, Math.Min(OpenBranchCount, BranchCosts.Length) - 1)];
 
@@ -291,10 +291,12 @@ public class GameManager : MonoBehaviour
         {
             string key = branch.data.branchNameKey;
             double factor = Sale.IncomeFactor * Finds.IncomeFactor(now) * Elections.IncomeFactor(key, now) * Bank.IncomeFactor(key, now);
+            double profit = branch.ProfitFactor;
             foreach (var business in branch.Businesses)
             {
                 business.incomeFactor *= factor * branch.Expenses.WorkFactor; // без зарплати чи світла працюють гірше
                 business.cashFactor    = factor;
+                business.profitFactor  = profit;
             }
         }
     }
@@ -335,7 +337,8 @@ public class GameManager : MonoBehaviour
         {
             double due = 0;
             foreach (var branch in branches)
-                if (branch.IsOpen) due += branch.Expenses.Due(MonthsPassed);
+                if (branch.IsOpen && !branch.KeepsReserve) // великі відкладають самі
+                    due += branch.Expenses.Due(MonthsPassed);
             if (due > 0) Toast.Show(Loc.T("month_ending", Loc.Money(due)));
         }
         _monthEnding = ending;
@@ -365,7 +368,7 @@ public class GameManager : MonoBehaviour
     public Parcel OpenParcel()
     {
         var parcel = Finds.Open(Now, currentBranch.IncomePerSecond);
-        if (parcel.kind == ParcelKind.Cash) currentBranch.AddMoney(parcel.cash);
+        if (parcel.kind == ParcelKind.Cash) currentBranch.AddRevenue(parcel.cash);
         else NotifyBusinessesChanged(); // дохід змінився
         OnFindsChanged?.Invoke();
         SaveSystem.Save();

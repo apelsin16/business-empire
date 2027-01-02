@@ -3114,6 +3114,18 @@ MonoBehaviour:
     m_Localized: "{0} Jahre"
     m_Metadata:
       m_Items: []
+  - m_Id: 9100000364547
+    m_Localized: "Marge jetzt: {0:0.#}%. Je gr\u00f6\u00dfer die Branche, desto kleiner die Marge, bis auf {1:0}%. Miete kostet noch etwas mehr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000368643
+    m_Localized: "Frei: {0}, Zahlung in {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9100000372739
+    m_Localized: "Die Branche hat {0} f\u00fcr Rechnungen und Steuern zur\u00fcckgelegt."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

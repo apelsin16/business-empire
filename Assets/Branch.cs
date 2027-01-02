@@ -87,6 +87,44 @@ public class Branch : MonoBehaviour
         }
     }
 
+    // Частка виручки, що лишається після місячних рахунків, якщо всі приміщення свої.
+    // Від бонусів не залежить: прискорення не має робити гілку менш вигідною
+    public double Margin
+    {
+        get
+        {
+            var first = Businesses.Count > 0 ? Businesses[0].data : null;
+            if (first == null || first.cycleTime <= 0 || first.baseIncome <= 0) return Expenses.MAX_MARGIN;
+            double income = 0;
+            foreach (var business in Businesses)
+                if (business.isUnlocked) income += business.BaseIncomePerSecond;
+            return Expenses.MarginFor(income * first.cycleTime / first.baseIncome);
+        }
+    }
+
+    // З урахуванням орендованих приміщень
+    public double ActualMargin
+    {
+        get
+        {
+            double rented = 0, all = 0;
+            foreach (var business in Businesses)
+            {
+                if (!business.isUnlocked) continue;
+                all += business.BaseIncomePerSecond;
+                if (!business.ownsPremises) rented += business.BaseIncomePerSecond;
+            }
+            return Margin - (all > 0 ? Expenses.Saving * rented / all : 0);
+        }
+    }
+
+    // У скільки разів менше гілка заробляє з кожної гривні, ніж маленька: штрафи й премії рахують від прибутку
+    public double ProfitFactor => Margin / Expenses.MAX_MARGIN;
+
+    // Гроші, які можна витратити, переказати чи вивести. Більша гілка відкладає на рахунки й податки сама
+    public bool   KeepsReserve => Margin < Expenses.RESERVE_MARGIN;
+    public double FreeMoney    => KeepsReserve ? System.Math.Max(0, branchMoney - Expenses.Owed) : branchMoney;
+
     // Викликає GameManager для всіх гілок, незалежно від того, яка на екрані
     public void Tick(double dt)
     {
@@ -111,8 +149,20 @@ public class Branch : MonoBehaviour
     // Частка від виручки бізнесу записується в рахунки, самі гроші спишуться наприкінці місяця
     double Charge(BusinessState business, double income)
     {
-        Expenses.Charge(income, business.ownsPremises);
+        Expenses.Charge(income, business.ownsPremises, Margin);
         return income;
+    }
+
+    // Виручка не від одного бізнесу: пакунок, подвоєний дохід. За неї теж платять рахунки
+    public void AddRevenue(double amount)
+    {
+        double total = 0, margin = Margin;
+        foreach (var business in Businesses)
+            if (business.isUnlocked) total += business.BaseIncomePerSecond;
+        foreach (var business in Businesses)
+            if (business.isUnlocked && total > 0)
+                Expenses.Charge(amount * business.BaseIncomePerSecond / total, business.ownsPremises, margin);
+        AddMoney(amount);
     }
 
     // ---- Рахунки за місяць ----
@@ -232,7 +282,10 @@ public class Branch : MonoBehaviour
         GameManager.Instance?.NotifyMoneyChanged();
     }
 
-    public bool SpendMoney(double amount)
+    public bool SpendMoney(double amount) => FreeMoney >= amount && PayFine(amount);
+
+    // Штраф беруть з усіх грошей, навіть відкладених
+    public bool PayFine(double amount)
     {
         if (branchMoney < amount) return false;
         branchMoney -= amount;
@@ -243,8 +296,7 @@ public class Branch : MonoBehaviour
     // Переказ в іншу гілку з прогресивним податком
     public bool TransferTo(Branch target, double amount)
     {
-        if (target == null || target == this || !target.IsOpen || !IsOpen || amount <= 0 || branchMoney < amount) return false;
-        branchMoney -= amount;
+        if (target == null || target == this || !target.IsOpen || !IsOpen || amount <= 0 || !SpendMoney(amount)) return false;
         target.AddMoney(TransferTax.GetReceived(amount, GameManager.Instance.Synergies.TaxFactor));
         return true;
     }

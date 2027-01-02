@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: hotel_four_star
   baseIncome: 7700
-  customerCost: 730000
+  customerCost: 150000
   customerCostGrowth: 1.12
   targets: 14000000320000004b00000064000000
   cycleTime: 45
-  unlockCost: 2400000
+  unlockCost: 490000
   cashRegisterMax: 770000
-  managerHireCost: 120000
+  managerHireCost: 24000
   collectionCostPercent: 0.05

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   businessName: it_corporation
   baseIncome: 68000
-  customerCost: 88000000
+  customerCost: 4400000
   customerCostGrowth: 1.2
   targets: 0a000000140000002300000032000000
   cycleTime: 60
-  unlockCost: 250000000
+  unlockCost: 12000000
   cashRegisterMax: 6800000
-  managerHireCost: 1500000
+  managerHireCost: 75000
   collectionCostPercent: 0.05
